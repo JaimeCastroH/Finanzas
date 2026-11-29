@@ -827,6 +827,16 @@ html.discreto :is(#qSub, #qMsg, #visaTxt, .wtot, .tuparte, .devln .v, .fbig smal
 html.discreto .fx .t .fsub { filter: none !important; }
 html.discreto :is(.fx .t .fsub .sub, .cam-mg, #devTit, #devHint, #qHint) { filter: blur(7px); }
 @media (max-width: 999px) { body[data-tab="deudas"] .app .duo { display: none; } }
+/* ===== .63 · Grupos (opción A, elegida el 28 nov): paneles sin borde, línea fina entre renglones, títulos de grupo y acciones en pastilla ===== */
+:root[data-paleta="tinta"] .glabel { font-size: 13px; font-weight: 400; color: #808085; letter-spacing: .02em; margin: 8px 0 -10px; padding: 0 4px; }
+.glabel:has(+ [hidden]) { display: none; }
+.duo > .glabel { grid-column: 1 / -1; margin-bottom: -2px; }
+:root[data-paleta="tinta"] .duo { gap: 12px !important; }
+:root[data-paleta="tinta"] :is(.duo > .tile, #sobre, #pagos, #fijos, #debts, #camino, #hist) { background: #151517 !important; border-radius: 20px !important; padding: 16px 18px !important; }
+:root[data-paleta="tinta"] :is(#pagos .pay, #fijos .fx, #debts .debt, #hist .mvw) + :is(.pay, .fx, .debt, .mvw) { border-top: 1px solid #232326 !important; }
+:root[data-paleta="tinta"] .mini:not(.ghost):not(.chk) { background: #1F1F22 !important; color: #F2F2F0 !important; padding: 7px 14px !important; margin: 0 !important; border-radius: 99px !important; font-size: 13px !important; font-weight: 500 !important; line-height: 1.1; }
+:root[data-paleta="tinta"] .libre .lnk { background: #1F1F22; color: #F2F2F0; padding: 6px 12px; border-radius: 99px; display: inline-block; margin-top: 6px; }
+:root[data-paleta="tinta"] #hist .mvw .mov { background: #151517; } /* el renglón (que tapa «Borrar» al deslizar) del mismo gris que su panel */
 </style>
 </head>
 <body data-tab="inicio">
@@ -892,6 +902,7 @@ html.discreto :is(.fx .t .fsub .sub, .cam-mg, #devTit, #devHint, #qHint) { filte
   <div class="msg" id="qMsg" role="status" data-t="inicio"></div>
 
   <section class="duo" aria-label="Saldos" data-t="inicio deudas">
+    <h2 class="glabel" data-t="inicio">Tu dinero</h2>
     <div class="tile" data-t="inicio">
       <div class="row"><span class="lbl">Cuenta</span><button class="mini" type="button" id="ajAdd" aria-expanded="false" aria-controls="ajForm">Ajustar</button></div>
       <b id="tCuenta">—</b>
@@ -902,6 +913,7 @@ html.discreto :is(.fx .t .fsub .sub, .cam-mg, #devTit, #devHint, #qHint) { filte
       <b id="tAhorro">—</b>
       <span class="libre"><button class="lnk" type="button" id="ahOut" aria-expanded="false" aria-controls="ahForm">Pasar a mi cuenta →</button></span>
     </div>
+    <h2 class="glabel" data-t="inicio">Esta quincena</h2>
     <div class="tile" id="emerg" data-t="inicio" role="group" aria-label="Gastos varios" hidden>
       <div class="row"><span class="lbl">Gastos varios</span></div>
       <div class="ebar" aria-hidden="true"><div class="wtrack sm"><div class="wfill" id="eFill"></div><div class="wtip" id="eTip">—</div></div></div>
@@ -917,6 +929,7 @@ html.discreto :is(.fx .t .fsub .sub, .cam-mg, #devTit, #devHint, #qHint) { filte
       <b id="tDeuda">—</b>
     </div>
   </section>
+  <h2 class="glabel" data-t="inicio">Lo que viene</h2>
   <section class="card ecard sobre" id="sobre" data-t="inicio" aria-label="Apartado para los próximos pagos grandes" hidden>
     <div class="ehead">
       <div class="ic k-pago"><svg aria-hidden="true"><use href="#i-pago"/></svg></div>
@@ -2824,7 +2837,7 @@ html.discreto :is(.fx .t .fsub .sub, .cam-mg, #devTit, #devHint, #qHint) { filte
   // ---------- Actualización automática ----------
   // El ícono de inicio del iPhone guarda su propia copia de la página. Al abrir la app se compara esta versión
   // con la publicada en GitHub y, si cambió, se descarga la nueva y se recarga una sola vez.
-  const VERSION = '2026-11-03.62';
+  const VERSION = '2026-11-03.63';
   $('ver').textContent = 'Versión ' + VERSION;
   let revisadoEn = 0;
   async function revisarVersion() {
