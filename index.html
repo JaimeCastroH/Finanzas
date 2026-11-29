@@ -837,6 +837,19 @@ html.discreto :is(.fx .t .fsub .sub, .cam-mg, #devTit, #devHint, #qHint) { filte
 :root[data-paleta="tinta"] .mini:not(.ghost):not(.chk) { background: #1F1F22 !important; color: #F2F2F0 !important; padding: 7px 14px !important; margin: 0 !important; border-radius: 99px !important; font-size: 13px !important; font-weight: 500 !important; line-height: 1.1; }
 :root[data-paleta="tinta"] .libre .lnk { background: #1F1F22; color: #F2F2F0; padding: 6px 12px; border-radius: 99px; display: inline-block; margin-top: 6px; }
 :root[data-paleta="tinta"] #hist .mvw .mov { background: #151517; } /* el renglón (que tapa «Borrar» al deslizar) del mismo gris que su panel */
+/* ===== .64 · centrado vertical en los paneles ===== */
+/* Cuenta y Ahorro: el renglón se alineaba por la línea de base del número grande y quedaba bajo; «Pasar a mi cuenta» tenía margen negativo abajo. */
+:root[data-paleta="tinta"] .duo > .tile:not(.desk-only) { align-items: center; }
+:root[data-paleta="tinta"] .duo > .tile > b { line-height: 1.15; }
+:root[data-paleta="tinta"] .duo > .tile .libre:has(.lnk) { line-height: 1; padding-top: 10px; }
+:root[data-paleta="tinta"] .duo > .tile .libre .lnk { margin: 0 !important; display: inline-flex; align-items: center; }
+/* Renglones de Pagos, Gastos fijos y Deudas: mismo espacio arriba y abajo de lo que se ve (el monto traía aire de más arriba). */
+:root[data-paleta="tinta"] #pagos .pay { padding-top: 12px !important; padding-bottom: 12px !important; }
+:root[data-paleta="tinta"] #fijos .fx { padding-top: 9px !important; padding-bottom: 13px !important; }
+:root[data-paleta="tinta"] :is(.pay, .fx) .r b { line-height: 1.1; }
+:root[data-paleta="tinta"] #fijos .mini.chk { margin-top: 6px; }
+:root[data-paleta="tinta"] .debt :is(.amt, .name) { line-height: 1.15; }
+:root[data-paleta="tinta"] #debts .debt + .debt { padding-top: 9px !important; }
 </style>
 </head>
 <body data-tab="inicio">
@@ -2837,7 +2850,7 @@ html.discreto :is(.fx .t .fsub .sub, .cam-mg, #devTit, #devHint, #qHint) { filte
   // ---------- Actualización automática ----------
   // El ícono de inicio del iPhone guarda su propia copia de la página. Al abrir la app se compara esta versión
   // con la publicada en GitHub y, si cambió, se descarga la nueva y se recarga una sola vez.
-  const VERSION = '2026-11-03.63';
+  const VERSION = '2026-11-03.64';
   $('ver').textContent = 'Versión ' + VERSION;
   let revisadoEn = 0;
   async function revisarVersion() {
