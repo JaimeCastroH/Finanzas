@@ -818,6 +818,15 @@ html.discreto :is(#qSub, #qMsg, #visaTxt, .wtot, .tuparte, .devln .v, .fbig smal
 :root[data-paleta="tinta"] #fijos .mini.chk { width: 34px; height: 34px; min-height: 0; padding: 0; border-radius: 50%; background: #1B1B1D !important; color: #808085 !important; font-size: 16px; display: inline-grid; place-items: center; margin-top: 4px; } /* .60: círculo ✓ */
 :root[data-paleta="tinta"] #fijos .mini.chk::after { content: ''; position: absolute; inset: -5px; } /* zona de toque de 44 px */
 :root[data-paleta="tinta"] #fijos .mini.chk { position: relative; }
+/* ===== .62: arreglos de la revisión del 28 nov ===== */
+:root[data-paleta="tinta"] { --franja: #2A2A2D; }
+:root[data-paleta="tinta"] .cerr-s i:not(.on), :root[data-paleta="tinta"] .rt { background: var(--franja); }
+:root[data-paleta="tinta"] #fijos .mini.chk { margin-bottom: 0; } /* el círculo ✓ ya no se mete en el renglón de abajo */
+.toast span { white-space: normal; overflow: visible; text-overflow: clip; overflow-wrap: anywhere; } /* el aviso ya no corta el monto */
+.sr:focus-visible { position: static; width: auto; height: auto; clip: auto; white-space: normal; outline: 2px solid var(--ink); outline-offset: 2px; border-radius: 6px; padding: 4px 8px; }
+html.discreto .fx .t .fsub { filter: none !important; }
+html.discreto :is(.fx .t .fsub .sub, .cam-mg, #devTit, #devHint, #qHint) { filter: blur(7px); }
+@media (max-width: 999px) { body[data-tab="deudas"] .app .duo { display: none; } }
 </style>
 </head>
 <body data-tab="inicio">
@@ -893,7 +902,7 @@ html.discreto :is(#qSub, #qMsg, #visaTxt, .wtot, .tuparte, .devln .v, .fbig smal
       <b id="tAhorro">—</b>
       <span class="libre"><button class="lnk" type="button" id="ahOut" aria-expanded="false" aria-controls="ahForm">Pasar a mi cuenta →</button></span>
     </div>
-    <div class="tile" id="emerg" data-t="inicio" aria-label="Gastos varios" hidden>
+    <div class="tile" id="emerg" data-t="inicio" role="group" aria-label="Gastos varios" hidden>
       <div class="row"><span class="lbl">Gastos varios</span></div>
       <div class="ebar" aria-hidden="true"><div class="wtrack sm"><div class="wfill" id="eFill"></div><div class="wtip" id="eTip">—</div></div></div>
       <span class="libre" id="eSub"></span>
@@ -1011,10 +1020,10 @@ html.discreto :is(#qSub, #qMsg, #visaTxt, .wtot, .tuparte, .devln .v, .fbig smal
     <label class="aj-row"><div><b>Modo discreto</b><span>Oculta los montos. También con el ojo de arriba.</span></div><input type="checkbox" class="sw" id="discretoIn"></label>
     <label class="aj-row"><div><b>Bloquear con Face ID</b><span id="lockInfo">Pide Face ID (o tu código) al abrir la app.</span></div><input type="checkbox" class="sw" id="lockIn"></label>
     <form class="aj-row aj-col" id="claveForm" novalidate><div><b>Clave del puente</b><span>Solo si la cambias en Apps Script. Se guarda en este teléfono.</span></div>
-      <div class="aj-act"><input type="password" id="claveIn" placeholder="Pega la clave nueva" autocomplete="off"><button class="mini" type="submit">Guardar</button></div><span class="msg" id="claveMsg"></span></form>
+      <div class="aj-act"><input type="password" id="claveIn" placeholder="Pega la clave nueva" autocomplete="off"><button class="mini" type="submit">Guardar</button></div><span class="msg" id="claveMsg" role="status"></span></form>
   </div>
 </div>
-<div class="lock" id="lock" hidden><div class="lock-in"><div class="lock-sello">残</div><p>Tus finanzas están bloqueadas</p><button class="btn" type="button" id="lockBtn">Desbloquear</button><p class="lock-msg" id="lockMsg"></p></div></div>
+<div class="lock" id="lock" hidden><div class="lock-in"><div class="lock-sello">残</div><p>Tus finanzas están bloqueadas</p><button class="btn" type="button" id="lockBtn">Desbloquear</button><p class="lock-msg" id="lockMsg" role="status"></p></div></div>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" hidden>
   <div class="sheet-inner">
     <div class="grab-zone" id="grab" aria-hidden="true"><div class="grab"></div></div>
@@ -1074,7 +1083,7 @@ html.discreto :is(#qSub, #qMsg, #visaTxt, .wtot, .tuparte, .devln .v, .fbig smal
     { id: 'interes', label: 'Intereses', oculto: true }, // interés real del estado de cuenta; lo anota Claude
     { id: 'pendiente', label: 'Por clasificar', oculto: true } // cobro leído de un SMS del banco
   ];
-  const MEDIO = { visa: 'Visa', cuenta: 'Débito', atl: 'Atlántida', amex_rev: 'AMEX', amex_ole: 'AMEX OLE', siman: 'Simán' };
+  const MEDIO = { visa: 'Visa', cuenta: 'Débito', atl: 'Atlántida', amex_rev: 'AMEX', amex_ole: 'AMEX OLE', siman: 'Simán', prestamo: 'Préstamo' };
   const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
   const MES3 = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
   const DIAS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
@@ -1197,10 +1206,13 @@ html.discreto :is(#qSub, #qMsg, #visaTxt, .wtot, .tuparte, .devln .v, .fbig smal
     $('yaAbone').checked = true; showFields();
     $('devBtn').hidden = !(editing && editing.tipo === 'gasto' && ['comida', 'gasolina', 'otros', 'varios', 'previsto'].includes(editing.categoria));
     $('form').hidden = false; $('devForm').hidden = true;
-    $('scrim').hidden = false; $('sheet').hidden = false; $('app').inert = true; $('fab').inert = true;
+    const ae = document.activeElement; if (ae && ae !== document.body && !$('sheet').contains(ae)) volverA = ae; // .62
+    $('scrim').hidden = false; $('sheet').hidden = false; $('app').inert = true; $('tabs').inert = true;
     setTimeout(() => $('monto').focus(), 50);
   };
-  const closeSheet = () => { $('app').inert = false; $('fab').inert = false; $('scrim').hidden = true; $('sheet').hidden = true; $('sheet').style.transform = ''; editing = null; $('fab').focus(); };
+  let volverA = null;
+  const closeSheet = () => { $('app').inert = false; $('tabs').inert = false; $('scrim').hidden = true; $('sheet').hidden = true; $('sheet').style.transform = ''; editing = null;
+    const v = volverA; volverA = null; (v && v.isConnected && !v.closest('[inert]') ? v : $('fab')).focus({ preventScroll: true }); };
   // Arrastrar la pestañita (o el título) hacia abajo cierra el panel en el teléfono.
   (() => {
     const sh = $('sheet'); let y0 = null, dy = 0;
@@ -1357,7 +1369,7 @@ html.discreto :is(#qSub, #qMsg, #visaTxt, .wtot, .tuparte, .devln .v, .fbig smal
       // Cargos fijos que el banco suma a esta deuda cada mes (Config → cargos), p. ej. el seguro del OLE en la AMEX el día 15.
       // «mientras»: solo se cobra si esa otra deuda todavía tiene saldo.
       const cargoAl = (f) => { let t = 0; const b = parse(base);
-        for (const cg of ((cfg.cargos || {})[d.id] || [])) for (let k = 0; k < 60; k++) {
+        for (const cg of (Array.isArray((cfg.cargos || {})[d.id]) ? cfg.cargos[d.id] : [])) for (let k = 0; k < 60; k++) {
           const fc = iso(new Date(b.getFullYear(), b.getMonth() + k, Math.min(num(cg.dia) || 15, lastDay(b.getFullYear(), b.getMonth() + k))));
           if (fc > f) break; if (fc <= base) continue;
           if (cg.mientras && saldoSimple(cg.mientras, fc) <= 0.005) continue;
@@ -1375,7 +1387,7 @@ html.discreto :is(#qSub, #qMsg, #visaTxt, .wtot, .tuparte, .devln .v, .fbig smal
         const b = parse(base); let est = 0;
         for (let k = 0; k < 240; k++) {
           const c = new Date(b.getFullYear(), b.getMonth() + k, Math.min(dia, lastDay(b.getFullYear(), b.getMonth() + k)));
-          const f = iso(c); if (f <= base) continue;
+          const f = iso(c); if (f <= base || (it.desde && f < it.desde)) continue; // .62: «desde» en intereses
           const mes = f.slice(0, 7);
           const real = movs.find((m) => m.tipo === 'gasto' && m.categoria === 'interes' && m.pago_id === 'int-' + d.id + '-' + mes);
           if (f > hoy) { proximo = { fecha: f, monto: round2(Math.max(0, saldo + est) * tasa) }; break; }
@@ -1800,10 +1812,10 @@ html.discreto :is(#qSub, #qMsg, #visaTxt, .wtot, .tuparte, .devln .v, .fbig smal
     const pendBase = pend.filter((p) => !esPlan(p));
     const ini = pendBase.length ? pendBase.map((p) => p.fecha.slice(0, 7)).sort().pop() : hoy.slice(0, 7);
     const filas = []; let fin = null, sobra = 0, inicial = null;
-    for (let k = 0; k < 36; k++) {
+    for (let k = 0; k < 60; k++) {
       const md = new Date(d0.getFullYear(), d0.getMonth() + k, 1), mes = iso(md).slice(0, 7);
       for (const p of pendBase.filter((x) => x.fecha.slice(0, 7) === mes)) for (const pt of (p.partes || [])) if (pt.a in bal) bal[pt.a] = Math.max(0, bal[pt.a] - num(pt.monto));
-      for (const id of plan.orden) { const it = (cfg.intereses || {})[id]; if (!it) continue; const corte = mes + '-' + String(num(it.corte) || 12).padStart(2, '0'); if (corte > hoy) bal[id] *= 1 + num(it.mensual) / 100; }
+      for (const id of plan.orden) { const it = (cfg.intereses || {})[id]; if (!it) continue; const corte = mes + '-' + String(num(it.corte) || 12).padStart(2, '0'); if (corte > hoy && (!it.desde || corte >= it.desde)) bal[id] *= 1 + num(it.mensual) / 100; }
       for (const [id, lista] of Object.entries(cfg.cargos || {})) { if (!(id in bal) || !Array.isArray(lista)) continue;
         for (const cg of lista) { const f = mes + '-' + String(Math.min(num(cg.dia) || 15, lastDay(md.getFullYear(), md.getMonth()))).padStart(2, '0');
           if (f > hoy && (!cg.mientras || (bal[cg.mientras] || 0) > 0.005)) bal[id] += num(cg.monto); } }
@@ -1834,8 +1846,8 @@ html.discreto :is(#qSub, #qMsg, #visaTxt, .wtot, .tuparte, .devln .v, .fbig smal
     if (fin) {
       const aTiempo = !meta || fin <= meta; pie.classList.add(aTiempo ? 'ok' : 'bad');
       pie.append(document.createTextNode('Siguiendo el plan quedas libre en '), el('b', null, MESES[fin.getMonth()] + ' ' + fin.getFullYear()),
-        document.createTextNode(aTiempo ? ' · a tiempo' + (sobra > 1 ? ', con ~' + fmt0(sobra) + ' de margen.' : ', justo.') : ' · después de la meta.'));
-    } else pie.textContent = 'Con el plan actual no se llega a cero en 3 años.';
+        ...(aTiempo ? (sobra > 1 ? [document.createTextNode(' · a tiempo, con '), el('span', 'cam-mg', '~' + fmt0(sobra)), document.createTextNode(' de margen.')] : [document.createTextNode(' · a tiempo, justo.')]) : [document.createTextNode(' · después de la meta.')]));
+    } else pie.textContent = 'Con el plan actual no se llega a cero en 5 años.';
     $('camino').replaceChildren(...out, pie);
   }
 
@@ -1845,7 +1857,7 @@ html.discreto :is(#qSub, #qMsg, #visaTxt, .wtot, .tuparte, .devln .v, .fbig smal
     foto();
     // .60: el foco entra a Ajustes al abrir y vuelve a la foto al cerrar; Escape cierra.
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('ajustes').hidden) abrir(false); });
-    const abrir = (v) => { if (v) setTimeout(() => $('ajustesClose').focus(), 30); else if (!$('ajustes').hidden) setTimeout(() => $('avatarBtn').focus(), 30); $('ajustes').hidden = !v; $('scrim').hidden = !v; $('app').inert = v; $('fab').inert = v; if (v) { $('discretoIn').checked = document.documentElement.classList.contains('discreto'); $('lockIn').checked = !!store.get('fj_lock'); $('claveMsg').textContent = ''; } };
+    const abrir = (v) => { if (v) setTimeout(() => $('ajustesClose').focus(), 30); else if (!$('ajustes').hidden) setTimeout(() => $('avatarBtn').focus(), 30); $('ajustes').hidden = !v; $('scrim').hidden = !v; $('app').inert = v; $('tabs').inert = v; if (v) { $('discretoIn').checked = document.documentElement.classList.contains('discreto'); $('lockIn').checked = !!store.get('fj_lock'); $('claveMsg').textContent = ''; } };
     $('avatarBtn').addEventListener('click', () => abrir(true));
     $('ajustesClose').addEventListener('click', () => abrir(false));
     $('scrim').addEventListener('click', () => { if (!$('ajustes').hidden) abrir(false); });
@@ -1876,7 +1888,8 @@ html.discreto :is(#qSub, #qMsg, #visaTxt, .wtot, .tuparte, .devln .v, .fbig smal
       } catch (e) { $('lockIn').checked = false; $('lockInfo').textContent = 'No se activó. Intenta de nuevo.'; }
     });
     // .58: el candado además vuelve inerte todo lo demás; antes solo lo tapaba.
-    const candado = (on) => { $('lock').hidden = !on; document.querySelectorAll('body > *:not(#lock):not(script):not(style)').forEach((e) => { e.inert = on; }); };
+    const candado = (on) => { $('lock').hidden = !on; document.querySelectorAll('body > *:not(#lock):not(script):not(style)').forEach((e) => { e.inert = on; });
+      if (!on && (!$('sheet').hidden || !$('ajustes').hidden)) { $('app').inert = true; $('tabs').inert = true; } }; // .62
     const bloquear = () => { if (store.get('fj_lock')) { candado(true); $('lockMsg').textContent = ''; } };
     $('lockBtn').addEventListener('click', async () => {
       try {
@@ -1892,8 +1905,8 @@ html.discreto :is(#qSub, #qMsg, #visaTxt, .wtot, .tuparte, .devln .v, .fbig smal
       e.preventDefault(); const v = $('claveIn').value.trim();
       if (v.length < 8) { $('claveMsg').textContent = 'Pega la clave completa.'; return; }
       const kEnlace = new URLSearchParams(location.hash.slice(1)).get('k'); // .61: la clave que trae la dirección del ícono es la vieja
-      if (kEnlace && kEnlace !== v) store.set('fj_k_no', kEnlace);
-      store.set('fj_k', v); store.set('fj_k_manual', '1'); $('claveMsg').textContent = 'Guardada. Recargando…'; setTimeout(() => location.reload(), 600);
+      if (kEnlace && kEnlace !== v) store.set('fj_k_pend', kEnlace); // .62: pasa a fj_k_no cuando la clave nueva funcione
+      store.set('fj_k_mala', ''); store.set('fj_k', v); store.set('fj_k_manual', '1'); $('claveMsg').textContent = 'Guardada. Recargando…'; setTimeout(() => location.reload(), 600);
     });
   }
 
@@ -2016,7 +2029,10 @@ html.discreto :is(#qSub, #qMsg, #visaTxt, .wtot, .tuparte, .devln .v, .fbig smal
       const row = el('div', 'fx' + (viejo ? ' atras' : ''));
       const t = el('div', 't'); const n = el('div');
       n.append(el('span', 'badge ' + (f.auto ? 'b-auto' : 'b-yo'), f.auto ? 'AUTO' : 'TÚ'), document.createTextNode(f.nombre));
-      t.append(n, el('div', null, (viejo ? 'Sin marcar de ' + MESES[parse(ms + '-01').getMonth()] + ' · ' : '') + (MEDIO[f.medio] || 'Débito') + (f.dia ? (f.auto ? ' · se cobra el ' : ' · el ') + f.dia : '') + (f.nota ? ' · ' + f.nota : '')));
+      const fsub = el('div', 'fsub'); // .62: «Sin marcar de …» aparte, para que el modo discreto solo oculte el resto
+      if (viejo) fsub.append(el('span', 'smr', 'Sin marcar de ' + MESES[parse(ms + '-01').getMonth()] + ' · '));
+      fsub.append(el('span', 'sub', (MEDIO[f.medio] || 'Débito') + (f.dia ? (f.auto ? ' · se cobra el ' : ' · el ') + f.dia : '') + (f.nota ? ' · ' + f.nota : '')));
+      t.append(n, fsub);
       const r = el('div', 'r'); r.append(el('b', null, fmt(num(f.monto))));
       const btn = el('button', 'mini chk', '✓'); btn.type = 'button'; btn.setAttribute('aria-label', 'Marcar ' + f.nombre + (viejo ? ' de ' + MESES[parse(ms + '-01').getMonth()] : '') + ' como pagado');
       btn.addEventListener('click', async () => {
@@ -2138,7 +2154,11 @@ html.discreto :is(#qSub, #qMsg, #visaTxt, .wtot, .tuparte, .devln .v, .fbig smal
   function cerrarMov() { if (!movAbierto) return; movAbierto.classList.remove('abierto'); movAbierto.querySelector('.mov').style.transform = ''; movAbierto = null; }
   // Con un renglón abierto, el primer toque en otro lado solo lo cierra (como en Mail del iPhone).
   let tragarClic = 0;
-  document.addEventListener('pointerdown', (e) => { if (movAbierto && !movAbierto.contains(e.target)) { cerrarMov(); tragarClic = Date.now(); } }, true);
+  document.addEventListener('pointerdown', (e) => { if (movAbierto && !movAbierto.isConnected) movAbierto = null; // .62
+    if (movAbierto && !movAbierto.contains(e.target)) { cerrarMov(); tragarClic = Date.now(); } }, true);
+  // .62: si el toque que cerró el renglón se volvió scroll, no hay clic que tragar.
+  document.addEventListener('pointercancel', () => { tragarClic = 0; }, true);
+  document.addEventListener('scroll', () => { if (tragarClic) tragarClic = 0; }, { passive: true, capture: true });
   document.addEventListener('click', (e) => { if (tragarClic && Date.now() - tragarClic < 700) { tragarClic = 0; e.stopPropagation(); e.preventDefault(); } }, true);
   function deslizable(w, row) {
     let x0 = null, y0 = 0, dx = 0, base = 0, activo = false, movio = false;
@@ -2314,6 +2334,7 @@ html.discreto :is(#qSub, #qMsg, #visaTxt, .wtot, .tuparte, .devln .v, .fbig smal
   // Cada rebanada toma un color distinto del tema: acento, positivo y color de botones
   const REP_COL = ['var(--rep1, var(--acento-txt))', 'var(--rep2, var(--ok))', 'var(--rep3, var(--brand))', 'var(--rep4, rgba(var(--acento-rgb),.45))', 'var(--rep5, rgba(var(--ok-rgb),.4))', 'var(--rep6, rgba(255,255,255,.2))'];
   let repSel = null, repAbierta = null;
+  let repFoco = null;
   function renderReportes() {
     const box = $('rep'); if (!box) return;
     const movs = state.movs || [];
@@ -2330,9 +2351,10 @@ html.discreto :is(#qSub, #qMsg, #visaTxt, .wtot, .tuparte, .devln .v, .fbig smal
     const cab = mk('div', 'rmes');
     const ant = mk('button'); ant.type = 'button'; ant.textContent = '‹'; ant.setAttribute('aria-label', 'Mes anterior'); ant.disabled = sel <= primero;
     const sig = mk('button'); sig.type = 'button'; sig.textContent = '›'; sig.setAttribute('aria-label', 'Mes siguiente'); sig.disabled = enCurso;
-    const tt = mk('div'); tt.innerHTML = '<b>' + n.largo[0].toUpperCase() + n.largo.slice(1) + ' ' + n.y + '</b><span>' + (enCurso ? 'en curso' : '') + '</span>';
-    ant.addEventListener('click', () => { repSel = repSuma(sel, -1); repAbierta = null; renderReportes(); });
-    sig.addEventListener('click', () => { repSel = repSuma(sel, 1); repAbierta = null; renderReportes(); });
+    const tt = mk('div'); tt.setAttribute('aria-live', 'polite'); tt.innerHTML = '<b>' + n.largo[0].toUpperCase() + n.largo.slice(1) + ' ' + n.y + '</b><span>' + (enCurso ? 'en curso' : '') + '</span>';
+    ant.dataset.f = 'ant'; sig.dataset.f = 'sig';
+    ant.addEventListener('click', () => { repSel = repSuma(sel, -1); repAbierta = null; repFoco = 'ant'; renderReportes(); });
+    sig.addEventListener('click', () => { repSel = repSuma(sel, 1); repAbierta = null; repFoco = 'sig'; renderReportes(); });
     cab.append(ant, tt, sig);
 
     // Anillo
@@ -2345,7 +2367,7 @@ html.discreto :is(#qSub, #qMsg, #visaTxt, .wtot, .tuparte, .devln .v, .fbig smal
       const R = 88, C = 2 * Math.PI * R, ancho = 10;
       const svg = document.createElementNS(NS, 'svg'); svg.setAttribute('viewBox', '0 0 200 200'); svg.setAttribute('role', 'img'); svg.setAttribute('aria-label', 'Gastos del mes por categoría');
       const circ = (r, stroke, w, extra) => { const c = document.createElementNS(NS, 'circle'); Object.entries({ cx: 100, cy: 100, r, stroke, 'stroke-width': w, ...(extra || {}) }).forEach(([k, x]) => c.setAttribute(k, x)); svg.append(c); return c; };
-      circ(R, 'rgba(236,227,210,.08)', ancho); // franja tenue, como las barras
+      circ(R, 'var(--franja, rgba(236,227,210,.08))', ancho); // franja tenue, como las barras
       let off = 0, i = 0;
       s.forEach((x) => {
         x.color = x.alerta ? 'var(--warn)' : REP_COL[Math.min(i++, REP_COL.length - 1)];
@@ -2372,7 +2394,8 @@ html.discreto :is(#qSub, #qMsg, #visaTxt, .wtot, .tuparte, .devln .v, .fbig smal
         const pct = Math.round(x.v / total * 100);
         b.innerHTML = '<span class="rsw" style="background:' + x.color + '"></span><span class="n"></span><span class="p">' + pct + '%</span><span class="rv">' + repDl(x.v, 2) + '</span>';
         b.querySelector('.n').textContent = x.nombre;
-        b.addEventListener('click', () => { repAbierta = repAbierta === clave ? null : clave; renderReportes(); });
+        b.dataset.f = 'cat:' + clave;
+        b.addEventListener('click', () => { repAbierta = repAbierta === clave ? null : clave; repFoco = 'cat:' + clave; renderReportes(); });
         cats.append(b);
         if (repAbierta === clave) {
           const det = mk('div', 'rdet');
@@ -2407,13 +2430,16 @@ html.discreto :is(#qSub, #qMsg, #visaTxt, .wtot, .tuparte, .devln .v, .fbig smal
       const lb = mk('span', 'lb'); lb.textContent = d.m === mesHoy ? 'en curso' : repNombre(d.m).corto;
       const q = mk('span', 'rq' + (d.quedo < 0 ? ' neg' : '')); q.textContent = fmt0(d.quedo);
       b.append(col, lb, q);
-      b.addEventListener('click', () => { if (repSel !== d.m) { repSel = d.m; repAbierta = null; renderReportes(); } });
+      b.dataset.f = 'mes:' + d.m;
+      b.addEventListener('click', () => { if (repSel !== d.m) { repSel = d.m; repAbierta = null; repFoco = 'mes:' + d.m; renderReportes(); } });
       bars.append(b);
     });
     const nota = mk('p', 'rnota'); nota.textContent = 'Bajo cada mes, lo que te quedó en la cuenta: ingresos menos compras de contado, pagos de tarjetas y deudas, y salidas. Las compras con tarjeta cuentan cuando las pagas. Lo que pasas del ahorro a tu cuenta se suma como ingreso.';
     hist.append(bars, nota);
 
     box.replaceChildren(cab, dist, cats, hist);
+    if (repFoco) { const f = [...box.querySelectorAll('[data-f]')].find((x) => x.dataset.f === repFoco); repFoco = null; // .62
+      if (f && !f.disabled) f.focus({ preventScroll: true }); else { const o = box.querySelector('.rmes button:not(:disabled)'); if (o) o.focus({ preventScroll: true }); } }
   }
 
   function render() {
@@ -2456,7 +2482,7 @@ html.discreto :is(#qSub, #qMsg, #visaTxt, .wtot, .tuparte, .devln .v, .fbig smal
       // Barra: lo que usaste de la quincena; el globito dice cuánto te queda o cuánto te pasaste.
       const eu = Math.max(0, Math.min(1, c.emergUsed / eLim));
       $('eFill').style.width = 'calc(' + (eu * 100) + '% - ' + (eu * 4).toFixed(2) + 'px)';
-      $('eTip').textContent = eLeft < 0 ? '+' + fmt(-eLeft) : 'Te quedan ' + fmt(eLeft);
+      $('eTip').textContent = eLeft < 0 ? 'Te pasaste ' + fmt(-eLeft) : 'Te quedan ' + fmt(eLeft);
       ponerTip($('eTip'), eu);
       $('emerg').setAttribute('aria-label', 'Gastos varios: ' + (eLeft < 0 ? 'te pasaste por ' + fmt(-eLeft) : 'te quedan ' + fmt(eLeft)));
       $('eSub').textContent = 'Usaste ' + fmt(c.emergUsed) + ' de ' + fmt0(eLim);
@@ -2492,7 +2518,7 @@ html.discreto :is(#qSub, #qMsg, #visaTxt, .wtot, .tuparte, .devln .v, .fbig smal
     if (segD) { segD.classList.toggle('aviso', faltaInt); segD.setAttribute('aria-label', faltaInt ? 'Deudas: falta anotar un interés' : 'Deudas'); }
 
     renderCamino(c);
-    const IDS = ['amex_rev', 'amex_ole', 'siman', 'atl_cuotas'];
+    const IDS = ['amex_rev', 'amex_ole', 'siman', 'atl_cuotas', 'prestamo'].filter((id) => c.debts.some((x) => x.id === id)); // .62: con el préstamo
     const cerr = IDS.filter((id) => { const d = c.debts.find((x) => x.id === id); return d && d.saldo <= 0.004; }).length;
     { const cam = $('camino'); if (!cam.hidden) { const r = el('div', 'cerr'); const segs = el('div', 'cerr-s');
       IDS.forEach((id, i) => segs.append(el('i', i < cerr ? 'on' : null)));
@@ -2523,12 +2549,12 @@ html.discreto :is(#qSub, #qMsg, #visaTxt, .wtot, .tuparte, .devln .v, .fbig smal
       const bx = el('div', 'hmore');
       if (sig) {
         const b = el('button', null, sig === ayer ? 'Ver ayer' : 'Ver el ' + short(sig)); b.type = 'button';
-        b.addEventListener('click', () => { histDias++; render(); });
+        b.addEventListener('click', () => { histDias++; render(); const nb = $('hist').querySelector('.hmore button'); if (nb) nb.focus({ preventScroll: true }); });
         bx.append(b);
       }
       if (histDias > 1) {
         const b = el('button', 'menos', 'Ver menos'); b.type = 'button';
-        b.addEventListener('click', () => { histDias = 1; render(); $('hist').scrollIntoView({ block: 'nearest' }); });
+        b.addEventListener('click', () => { histDias = 1; render(); $('hist').scrollIntoView({ block: 'nearest' }); const nb = $('hist').querySelector('.hmore button'); if (nb) nb.focus({ preventScroll: true }); });
         bx.append(b);
       }
       out.push(bx);
@@ -2538,7 +2564,7 @@ html.discreto :is(#qSub, #qMsg, #visaTxt, .wtot, .tuparte, .devln .v, .fbig smal
 
   // ---------- Signo de dólar en rojo ----------
   // Los montos se escriben como texto; aquí se envuelve el "$" en un span para pintarlo.
-  const CON_DOLAR = '#weekLeft, #tCuenta, #sVal, #tAhorro, #tDeuda, .pay .r b, .fx .r b, .debt .amt, .mov .v, .tcard td.n, .sfoot.srow b, .cerr .intv';
+  const CON_DOLAR = '#weekLeft, #tCuenta, #sVal, #tAhorro, #tDeuda, .pay .r b, .fx .r b, .debt .amt, .mov .v, .tcard td.n, .sfoot.srow b, .cerr .intv, #pvVal, .fbig b, .bx .top b, .devln .v, .rdet b';
   function dolares(root) {
     (root || document).querySelectorAll(CON_DOLAR).forEach((e) => {
       if (e.querySelector('.dl') || !e.textContent.includes('$')) return;
@@ -2582,13 +2608,15 @@ html.discreto :is(#qSub, #qMsg, #visaTxt, .wtot, .tuparte, .devln .v, .fbig smal
     if (apiOk && p.get('k')) {
       const tenia = store.get('fj_api');
       if (tenia && tenia !== p.get('api')) {
-        if (confirm('Este enlace conecta la app con otra hoja, distinta de la que ya tienes. ¿Reemplazar la conexión?')) {
-          store.set('fj_api', p.get('api')); store.set('fj_k', p.get('k')); store.set('fj_k_manual', ''); store.set('fj_firma', '');
+        let pendientes = 0; try { pendientes = JSON.parse(localStorage.getItem('fj_cola') || '[]').length; } catch (e) {}
+        if (pendientes) alert('Este enlace conecta la app con otra hoja, pero tienes ' + pendientes + (pendientes === 1 ? ' cambio' : ' cambios') + ' sin subir a la tuya. Abre la app con señal para que se suban y vuelve a abrir el enlace.');
+        else if (confirm('Este enlace conecta la app con otra hoja, distinta de la que ya tienes. ¿Reemplazar la conexión?')) {
+          store.set('fj_api', p.get('api')); store.set('fj_k', p.get('k')); store.set('fj_k_manual', ''); store.set('fj_firma', ''); store.set('fj_k_mala', ''); try { localStorage.removeItem('fj_datos'); } catch (e) {}
         }
       } else if (!store.get('fj_k_manual')) { store.set('fj_api', p.get('api')); store.set('fj_k', p.get('k')); }
       // .60: si la clave se cambió a mano, un enlace con otra clave pregunta (antes se ignoraba y no había cómo volver al enlace).
       // Si dices que no, esa clave no se vuelve a preguntar (el ícono de inicio abre siempre con el mismo enlace).
-      else if (p.get('k') !== store.get('fj_k') && p.get('k') !== store.get('fj_k_no')) {
+      else if (p.get('k') !== store.get('fj_k') && p.get('k') !== store.get('fj_k_no') && p.get('k') !== store.get('fj_k_pend')) {
         if (confirm('Este enlace trae una clave distinta de la que guardaste en Ajustes. Si no acabas de recibir un enlace nuevo, toca Cancelar. ¿Usar la clave del enlace?')) {
           store.set('fj_api', p.get('api')); store.set('fj_k', p.get('k')); store.set('fj_k_manual', ''); store.set('fj_firma', '');
         } else store.set('fj_k_no', p.get('k'));
@@ -2597,7 +2625,7 @@ html.discreto :is(#qSub, #qMsg, #visaTxt, .wtot, .tuparte, .devln .v, .fbig smal
   })();
   const q0 = new URLSearchParams(location.hash.slice(1));
   const API = store.get('fj_api') || q0.get('api'), KEY = store.get('fj_k') || q0.get('k');
-  const cache = { get: () => { try { return JSON.parse(localStorage.getItem('fj_datos') || 'null'); } catch (e) { return null; } }, set: (d) => { try { localStorage.setItem('fj_datos', JSON.stringify(d)); } catch (e) {} } };
+  const cache = { get: () => { try { return JSON.parse(localStorage.getItem('fj_datos') || 'null'); } catch (e) { return null; } }, set: (d) => { try { localStorage.setItem('fj_datos', JSON.stringify(d)); return true; } catch (e) { return false; } } };
   iniciarAjustes();
 
   function aplicar(d) {
@@ -2638,6 +2666,10 @@ html.discreto :is(#qSub, #qMsg, #visaTxt, .wtot, .tuparte, .devln .v, .fbig smal
   // .60: con la clave equivocada o el puente bloqueado no se reintenta solo cada 15 a 30 segundos (eso alarga el bloqueo):
   // se vuelve a intentar al abrir de nuevo la app.
   let claveMala = false;
+  // .62: la clave que el puente rechazó no se reintenta al volver a la app; y la del enlace del ícono se marca como vieja
+  // solo cuando la clave nueva de Ajustes funciona (antes una clave mal escrita dejaba el enlace bueno marcado como viejo).
+  const claveRechazada = () => { store.set('fj_k_mala', KEY || ''); if (store.get('fj_k_pend')) store.set('fj_k_pend', ''); };
+  const claveAceptada = () => { if (store.get('fj_k_mala')) store.set('fj_k_mala', ''); const p = store.get('fj_k_pend'); if (p) { store.set('fj_k_no', p); store.set('fj_k_pend', ''); } };
   const leerCola = () => { try { return JSON.parse(localStorage.getItem('fj_cola') || '[]'); } catch (e) { return []; } };
   let colaMem = leerCola();
   // .60: si el teléfono no tiene espacio, se libera la copia de los datos (se vuelve a leer de la hoja) y, si aun así no cabe, se avisa.
@@ -2647,7 +2679,8 @@ html.discreto :is(#qSub, #qMsg, #visaTxt, .wtot, .tuparte, .devln .v, .fbig smal
     try { localStorage.removeItem('fj_datos'); localStorage.setItem('fj_cola', txt); if (tenia) avisar(notaDatos()); return; } catch (e) {}
     sinEspacio = true; avisar(notaDatos()); } };
   // .60: ninguna llamada espera para siempre: a los 25 segundos se da por fallida (como sin señal) y se reintenta después.
-  const conTiempo = (url, op) => { const ac = new AbortController(); const t = setTimeout(() => ac.abort(), 25000); return fetch(url, { ...op, signal: ac.signal }).finally(() => clearTimeout(t)); };
+  const conTiempo = (url, op) => { const ac = new AbortController(); const t = setTimeout(() => ac.abort(), 25000);
+    return fetch(url, { ...op, signal: ac.signal }).then((r) => r.text()).then((txt) => ({ json: () => JSON.parse(txt) })).finally(() => clearTimeout(t)); }; // .62
   const nuevoId = () => Array.from(crypto.getRandomValues(new Uint8Array(10)), (b) => b.toString(16).padStart(2, '0')).join('');
   const limpiar = (d) => { const o = {}; Object.keys(d).forEach((k) => { if (d[k] !== undefined && d[k] !== null) o[k] = d[k]; }); return o; };
 
@@ -2712,7 +2745,8 @@ html.discreto :is(#qSub, #qMsg, #visaTxt, .wtot, .tuparte, .devln .v, .fbig smal
   // Se lee por POST: la clave va dentro del mensaje y no queda en la dirección ni en registros.
   // Con «firma», el puente responde sinCambios si tus datos no cambiaron desde la última lectura (no se descargan otra vez).
   let firma = store.get('fj_firma');
-  const guardarFirma = (j) => { if (j && j.firma) { firma = j.firma; store.set('fj_firma', firma); } };
+  // .62: la firma solo vale si la copia se guardó; con la copia vieja y la firma nueva la app creía tener datos frescos.
+  const guardarFirma = (j, guardada) => { if (!j || !j.firma) return; firma = guardada === false ? null : j.firma; store.set('fj_firma', firma || ''); };
   async function leerHoja(conFirma) {
     const cuerpo = { k: KEY, accion: 'leer' };
     if (conFirma && firma && cache.get()) cuerpo.firma = firma;
@@ -2723,12 +2757,14 @@ html.discreto :is(#qSub, #qMsg, #visaTxt, .wtot, .tuparte, .devln .v, .fbig smal
   const errorClave = (e) => e === 'clave' ? 'La clave no coincide. Revísala en Ajustes o abre de nuevo tu enlace de configuración.'
     : e === 'bloqueado' ? 'El puente se bloqueó unos minutos por claves equivocadas. Espera y vuelve a abrir la app.'
     : e === 'config' ? 'Falta la clave en Apps Script (Propiedades del script).' : '';
-  async function subir() {
+  // .62: con dos ventanas abiertas (computadora), solo una sube la cola a la vez.
+  function subir() { if (navigator.locks && API && !enviando && cola.get().length) return navigator.locks.request('fj_subir', { ifAvailable: true }, (l) => (l ? subirYa() : null)); return subirYa(); }
+  async function subirYa() {
     if (!API || enviando || !cola.get().length) return;
     if (fallo) {
       // Si el último envío falló, puede que sí haya llegado: se relee la hoja antes de reenviar.
       enviando = 'lectura';
-      try { const j = await leerHoja(false); if (j.ok && j.datos) { guardarFirma(j); cache.set(j.datos); aplicar(j.datos); } } catch (e) { enviando = null; estadoCola(); return; }
+      try { const j = await leerHoja(false); if (j.ok && j.datos) { guardarFirma(j, cache.set(j.datos)); aplicar(j.datos); } } catch (e) { enviando = null; estadoCola(); return; }
       enviando = null;
     }
     while (cola.get().length) {
@@ -2740,13 +2776,13 @@ html.discreto :is(#qSub, #qMsg, #visaTxt, .wtot, .tuparte, .devln .v, .fbig smal
       catch (e) { enviando = null; fallo = true; errorHoja = false; estadoCola(); return; } // sin señal
       try { j = await r.json(); } catch (e) { j = { ok: false, error: 'servidor' }; }
       enviando = null;
-      if (!j.ok && errorClave(j.error)) { fallo = true; claveMala = true; avisar(errorClave(j.error)); return; }
+      if (!j.ok && errorClave(j.error)) { fallo = true; claveMala = true; if (j.error === 'clave') claveRechazada(); avisar(errorClave(j.error)); return; }
       if (!j.ok && j.error === 'servidor') { fallo = true; errorHoja = true; estadoCola(); return; } // se reintenta después
       fallo = false; errorHoja = false; version++;
       cola.set(cola.get().filter((x) => x.qid !== op.qid)); // si la hoja lo rechazó (p. ej. ya no existe), se descarta
       // ...pero se avisa, menos al borrar algo que ya no estaba (el resultado es el mismo).
       if (!j.ok && !(op.accion === 'borrar' && j.error === 'no_encontrado')) { rechazo = 'Tu hoja no aceptó un cambio' + (j.error === 'no_encontrado' ? ': ese movimiento ya no está en la hoja' : '') + '. Revisa Movimientos.'; rechazoHasta = Date.now() + 120000; avisar(rechazo); }
-      if (j.datos) { guardarFirma(j); cache.set(j.datos); aplicar(j.datos); } else { mezclar(); render(); }
+      if (j.datos) { guardarFirma(j, cache.set(j.datos)); aplicar(j.datos); } else { mezclar(); render(); }
     }
     estadoCola();
   }
@@ -2756,11 +2792,11 @@ html.discreto :is(#qSub, #qMsg, #visaTxt, .wtot, .tuparte, .devln .v, .fbig smal
     const v = version;
     try {
       const j = await leerHoja(true);
-      if (!j.ok) { if (errorClave(j.error)) claveMala = true; avisar(errorClave(j.error) || 'No se pudieron leer tus datos.'); return; }
-      claveMala = false;
+      if (!j.ok) { if (errorClave(j.error)) claveMala = true; if (j.error === 'clave') claveRechazada(); avisar(errorClave(j.error) || 'No se pudieron leer tus datos.'); return; }
+      claveMala = false; claveAceptada();
       if (v !== version || enviando || cola.get().length) return;
       if (j.sinCambios) { avisar(notaDatos()); frescos = true; frescoEn = Date.now(); return; }
-      aplicar(j.datos); guardarFirma(j); cache.set(j.datos); avisar(notaDatos()); frescos = true; frescoEn = Date.now(); // .58: primero se aplican; si fallan no se guardan como copia
+      aplicar(j.datos); guardarFirma(j, cache.set(j.datos)); avisar(notaDatos()); frescos = true; frescoEn = Date.now(); // .58: primero se aplican; si fallan no se guardan como copia
     } catch (e) { avisar('Sin conexión. Mostrando lo último guardado.'); }
   }
   // Misma forma que usaba la app antes; cada operación devuelve su qid para poder deshacerla.
@@ -2788,7 +2824,7 @@ html.discreto :is(#qSub, #qMsg, #visaTxt, .wtot, .tuparte, .devln .v, .fbig smal
   // ---------- Actualización automática ----------
   // El ícono de inicio del iPhone guarda su propia copia de la página. Al abrir la app se compara esta versión
   // con la publicada en GitHub y, si cambió, se descarga la nueva y se recarga una sola vez.
-  const VERSION = '2026-11-03.61';
+  const VERSION = '2026-11-03.62';
   $('ver').textContent = 'Versión ' + VERSION;
   let revisadoEn = 0;
   async function revisarVersion() {
@@ -2828,7 +2864,7 @@ html.discreto :is(#qSub, #qMsg, #visaTxt, .wtot, .tuparte, .devln .v, .fbig smal
     cargar();
     setInterval(() => { if (!document.hidden && !claveMala) cargar(); }, 30000);
     setInterval(() => { if (!document.hidden && !claveMala && cola.get().length && navigator.onLine) subir(); }, 15000);
-    document.addEventListener('visibilitychange', () => { if (!document.hidden) { claveMala = false; cargar(); } });
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) { if (KEY && store.get('fj_k_mala') === KEY) return; claveMala = false; cargar(); } });
     window.addEventListener('online', () => { if (!claveMala) subir(); });
     // .60: si la app está abierta en dos pestañas, cada una ve los cambios pendientes de la otra.
     window.addEventListener('storage', (e) => { if (e.key === 'fj_cola') { colaMem = leerCola(); mezclar(); render(); estadoCola(); } });
