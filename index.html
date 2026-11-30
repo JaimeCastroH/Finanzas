@@ -850,6 +850,9 @@ html.discreto :is(.fx .t .fsub .sub, .cam-mg, #devTit, #devHint, #qHint) { filte
 :root[data-paleta="tinta"] #fijos .mini.chk { margin-top: 6px; }
 :root[data-paleta="tinta"] .debt :is(.amt, .name) { line-height: 1.15; }
 :root[data-paleta="tinta"] #debts .debt + .debt { padding-top: 9px !important; }
+/* .65 Cifras en SF Pro seminegrita (opción A, 29 nov) */
+:root[data-paleta="tinta"] .hero .big, :root[data-paleta="tinta"] .hero .big:is(*), :root[data-paleta="tinta"] .tile b, :root[data-paleta="tinta"] .tile > b, :root[data-paleta="tinta"] .pvrow b, :root[data-paleta="tinta"] .rtot, :root[data-paleta="tinta"] .rcat .rv, :root[data-paleta="tinta"] .ev b, :root[data-paleta="tinta"] .sfoot.srow b, :root[data-paleta="tinta"] .mov .v, :root[data-paleta="tinta"] .debt .amt, :root[data-paleta="tinta"] .pay .r b, :root[data-paleta="tinta"] .pay .d b, :root[data-paleta="tinta"] .fx .r b, :root[data-paleta="tinta"] .fbig b, :root[data-paleta="tinta"] .tcard td.n, :root[data-paleta="tinta"] .tsum b, :root[data-paleta="tinta"] .devln .v, :root[data-paleta="tinta"] .rcentro em i, :root[data-paleta="tinta"] .cam-r, :root[data-paleta="tinta"] .bx .top b, :root[data-paleta="tinta"] .rdet b, :root[data-paleta="tinta"] .amount input, :root[data-paleta="tinta"] .amount span { font-weight: 600 !important; }
+:root[data-paleta="tinta"] .hero .big, :root[data-paleta="tinta"] .hero .big:is(*) { font-weight: 600 !important; letter-spacing: -.045em !important; }
 </style>
 </head>
 <body data-tab="inicio">
@@ -2850,7 +2853,7 @@ html.discreto :is(.fx .t .fsub .sub, .cam-mg, #devTit, #devHint, #qHint) { filte
   // ---------- Actualización automática ----------
   // El ícono de inicio del iPhone guarda su propia copia de la página. Al abrir la app se compara esta versión
   // con la publicada en GitHub y, si cambió, se descarga la nueva y se recarga una sola vez.
-  const VERSION = '2026-11-03.64';
+  const VERSION = '2026-11-03.65';
   $('ver').textContent = 'Versión ' + VERSION;
   let revisadoEn = 0;
   async function revisarVersion() {
