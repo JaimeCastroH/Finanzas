@@ -839,6 +839,10 @@ html.discreto :is(.fx .t .fsub .sub, .cam-mg, #devTit, #devHint, #qHint) { filte
   .an-in { animation: an-tab .24s ease backwards; }
   .wtip { transition: left .7s cubic-bezier(.2, .8, .2, 1); }
 }
+/* .71 Etiqueta de la semana al pasarte y píldoras chicas en Deudas (29 nov) */
+:root[data-paleta="tinta"] .hero.bad::after { content: "Te pasaste esta semana"; }
+:root[data-paleta="tinta"] .hero.bad .wtip { visibility: hidden; }
+:root[data-paleta="tinta"] .debt .pill { height: auto; padding: 4px 10px; font-size: 12px; font-weight: 600; }
 </style>
 </head>
 <body data-tab="inicio">
@@ -2352,24 +2356,24 @@ html.discreto :is(.fx .t .fsub .sub, .cam-mg, #devTit, #devHint, #qHint) { filte
     Object.keys(t).forEach((k) => { if (t[k] < 0.005) delete t[k]; });
     return t;
   }
-  // .60: «quedó» es lo que te quedó en la cuenta: ingresos menos lo que salió de la cuenta ese mes
+  // .60: «quedó» es lo que te quedó en la cuenta: ingresos menos lo que salió de la cuenta ese mes. .71: también resta lo que pasas al ahorro
   // (compras de contado, pagos de tarjetas y deudas, y Salidas). Una compra con tarjeta cuenta cuando la pagas;
   // antes contaba al comprarla y otra vez al pagar la tarjeta. La barra de gastos sigue siendo lo que gastaste.
   function flujoMes(movs, mes) {
     const credito = new Set(((state.cfg && state.cfg.deudas) || []).map((d) => d.id));
-    let ing = 0, gas = 0, pag = 0, ret = 0, sal = 0, cont = 0;
+    let ing = 0, gas = 0, pag = 0, ret = 0, sal = 0, cont = 0, aho = 0;
     movs.forEach((m) => {
       const v = num(m.monto);
       if (m.tipo === 'gasto' && repMes(m.fecha) === mes) gas += v;
       else if (esDev(m) && repMes(fechaDev(m)) === mes) gas -= v;
       if (repMes(m.fecha) !== mes) return;
-      if (m.tipo === 'ahorro') { if (m.destino === 'retiro') ret += v; else if (m.destino === 'salida') sal += v; return; }
-      if (m.tipo === 'gasto') { if (!credito.has(m.medio)) cont += v; }
+      if (m.tipo === 'ahorro') { if (m.destino === 'retiro') ret += v; else if (m.destino === 'salida') sal += v; else if (m.desde !== 'externo') aho += v; return; } // .71: lo que pasas al ahorro desde tu cuenta
+      if (m.tipo === 'gasto') { if (!credito.has(m.medio) && m.medio !== 'sms') cont += v; } // .71: un cobro sin tarjeta cuenta al clasificarlo
       else if (esDev(m)) cont -= v;
       else if (m.tipo === 'ingreso') ing += v;
       else if (m.tipo === 'pago' && m.desde !== 'visa') pag += v;
     });
-    return { ing: round2(ing + ret), gas: round2(gas), pag: round2(pag + sal), ret: round2(ret), quedo: round2(ing + ret - cont - pag - sal) };
+    return { ing: round2(ing + ret), gas: round2(gas), pag: round2(pag + sal), ret: round2(ret), quedo: round2(ing + ret - cont - pag - sal - aho) };
   }
   // Las 5 categorías más grandes; si sobran dos o más, van juntas en «Resto». «Por clasificar» siempre aparte.
   function rebanadas(porCat) {
@@ -2486,7 +2490,7 @@ html.discreto :is(.fx .t .fsub .sub, .cam-mg, #devTit, #devHint, #qHint) { filte
       b.addEventListener('click', () => { if (repSel !== d.m) { repSel = d.m; repAbierta = null; repFoco = 'mes:' + d.m; renderReportes(); anunciarMes(); } });
       bars.append(b);
     });
-    const nota = mk('p', 'rnota'); nota.textContent = 'Bajo cada mes, lo que te quedó en la cuenta: ingresos menos compras de contado, pagos de tarjetas y deudas, y salidas. Las compras con tarjeta cuentan cuando las pagas. Lo que pasas del ahorro a tu cuenta se suma como ingreso.';
+    const nota = mk('p', 'rnota'); nota.textContent = 'Bajo cada mes, cuánto cambió tu cuenta: ingresos y lo que sacas del ahorro, menos compras de contado, pagos, salidas y lo que pasas al ahorro. Las compras con tarjeta cuentan cuando las pagas. Lo que pasas del ahorro a tu cuenta se suma como ingreso.';
     hist.append(bars, nota);
 
     box.replaceChildren(cab, dist, cats, hist);
@@ -2517,7 +2521,7 @@ html.discreto :is(.fx .t .fsub .sub, .cam-mg, #devTit, #devHint, #qHint) { filte
     const qf = Math.max(0, Math.min(1, c.weekSpent / lim));
     $('wFill').style.width = (qf * 100) + '%';
     $('wTip').textContent = left < 0 ? 'Te pasaste' : Math.round(qf * 100) + '% usado';
-    $('weekLeft').textContent = left < 0 ? '−' + fmt(-left) : fmt(left);
+    $('weekLeft').textContent = left < 0 ? fmt(-left) : fmt(left); // .71: la etiqueta dice «Te pasaste esta semana»
     renderSemana(c);
     $('wSub').textContent = 'gastado ' + fmt(c.weekSpent) + ' de ' + fmt0(num(state.cfg.limite_semana) || 55);
     const t = today();
@@ -2919,7 +2923,7 @@ html.discreto :is(.fx .t .fsub .sub, .cam-mg, #devTit, #devHint, #qHint) { filte
   // ---------- Actualización automática ----------
   // El ícono de inicio del iPhone guarda su propia copia de la página. Al abrir la app se compara esta versión
   // con la publicada en GitHub y, si cambió, se descarga la nueva y se recarga una sola vez.
-  const VERSION = '2026-11-03.70';
+  const VERSION = '2026-11-03.71';
   $('ver').textContent = 'Versión ' + VERSION;
   let revisadoEn = 0;
   async function revisarVersion() {
