@@ -34,10 +34,9 @@ body { margin: 0; }
   --num: -apple-system, "SF Pro Display", system-ui, sans-serif;
   color-scheme: dark;
 }
-[hidden] { display: none !important; }
 body { background: var(--bg); color: var(--ink); font-family: var(--font); font-size: 15px; line-height: 1.45; -webkit-font-smoothing: antialiased; }
 .app { max-width: 30rem; margin-inline: auto; padding-block: 18px 120px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: flex; flex-direction: column; gap: 16px; }
-h1, h2 { margin: 0; letter-spacing: -0.02em; }
+h2 { margin: 0; letter-spacing: -0.02em; }
 h2 { font-size: 17px; font-weight: 700; }
 .muted { color: var(--muted); }
 .small { font-size: 13px; }
@@ -52,7 +51,6 @@ h2 { font-size: 17px; font-weight: 700; }
 .fx .t div + div { font-size: 12px; color: var(--muted); }
 .fx .r { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
 .fx .r b { font-family: var(--num); font-weight: 800; font-variant-numeric: tabular-nums; }
-.fx.done { opacity: .55; }
 /* Gastos fijos: progreso, etiquetas y gasolina */
 .fbig { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
 .fbig > span:first-child { font-size: 13px; color: var(--muted); }
@@ -75,11 +73,10 @@ h2 { font-size: 17px; font-weight: 700; }
 .top-r { display: flex; align-items: center; gap: 10px; }
 .avatar-btn { border: 0; padding: 0; background: none; cursor: pointer; border-radius: 50%; }
 .avatar-ini { display: grid; place-items: center; background: var(--surface-2); color: var(--brand); font-weight: 800; font-size: 18px; }
-.avatar[hidden] { display: none; }
 .eye { width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface-2); color: var(--muted); display: grid; place-items: center; cursor: pointer; }
 .eye svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
 .eye .x { display: none; } html.discreto .eye .x { display: inline; } html.discreto .eye { color: var(--brand); }
-html.discreto :is(#weekLeft, #wSub, #eTip, .tile b, .fx .r b, .fbig b, .pay .r b, .mov .v, .debt .amt, .ev b, .ev span, .tcard td.n, .tsum b, .bx .top b, .libre b, .cam-r, .cam-pie b, #eSub, #sSub + *, .sfoot, .fx .t div + div) { filter: blur(7px); }
+html.discreto :is(#weekLeft, #wSub, #eTip, .tile b, .fx .r b, .fbig b, .pay .r b, .mov .v, .debt .amt, .ev b, .ev span, .tcard td.n, .tsum b, .bx .top b, .libre b, .cam-r, .cam-pie b, #eSub, .sfoot, .fx .t div + div) { filter: blur(7px); }
 :is(#weekLeft, .tile b, .mov .v, .debt .amt) { transition: filter .25s; }
 .aj-row { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 12px 0; border-top: 1px solid var(--line); cursor: pointer; }
 .aj-row > div:first-child { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
@@ -92,7 +89,6 @@ html.discreto :is(#weekLeft, #wSub, #eTip, .tile b, .fx .r b, .fbig b, .pay .r b
 .sw::after { content: ""; position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%; background: var(--ink); transition: transform .2s; }
 .sw:checked { background: var(--brand-2); } .sw:checked::after { transform: translateX(18px); }
 .lock { position: fixed; inset: 0; z-index: 100; background: #000; display: grid; place-items: center; text-align: center; padding: 24px; }
-.lock[hidden] { display: none; }
 .lock-in { display: flex; flex-direction: column; align-items: center; gap: 14px; }
 .lock-sello { width: 64px; height: 64px; border-radius: 16px; background: var(--red); color: #ece3d2; display: grid; place-items: center; font-family: "Shippori Mincho B1", serif; font-weight: 800; font-size: 38px; }
 .lock-msg { font-size: 12px; color: var(--muted); min-height: 1em; margin: 0; }
@@ -116,7 +112,6 @@ html.discreto :is(#weekLeft, #wSub, #eTip, .tile b, .fx .r b, .fbig b, .pay .r b
 
 /* Semana */
 .hero { border-radius: 28px; padding: 22px; background: linear-gradient(160deg, #201e1a 0%, #161512 100%); border: 1px solid var(--line); display: flex; flex-direction: column; gap: 16px; }
-.hero .big { font-size: clamp(34px, 10vw, 46px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; font-variant-numeric: tabular-nums; }
 .hero .note { font-size: 13px; color: var(--muted); margin: 4px 0 0; white-space: pre-line; line-height: 1.4; }
 .visa-alert { background: var(--warn-soft); color: var(--warn); border-radius: 14px; padding: 10px 12px; font-size: 13px; font-weight: 500; display: flex; align-items: center; gap: 10px; }
 .visa-alert span { flex: 1; min-width: 0; }
@@ -137,8 +132,6 @@ html.discreto :is(#weekLeft, #wSub, #eTip, .tile b, .fx .r b, .fbig b, .pay .r b
 .msg.err { color: var(--bad); } .msg.ok { color: var(--ok); }
 #qMsg { margin-block: -8px; }
 .msg.notice { white-space: pre-line;  color: var(--ok); border: 1px solid var(--green); border-radius: 14px; padding: 12px 14px; font-size: 14px; font-weight: 600; margin-block: 0; }
-@media (prefers-reduced-motion: no-preference) { .tile.flash { animation: flash 1.6s ease; } }
-@keyframes flash { 0%, 40% { border-color: var(--brand); box-shadow: 0 0 0 3px rgba(220, 201, 169, .22); } 100% { border-color: var(--line); box-shadow: none; } }
 
 /* Quincena y saldos */
 .qcard b { flex: 1; min-width: 0; }
@@ -229,7 +222,6 @@ form.stack { display: flex; flex-direction: column; gap: 16px; }
 .libre .lnk { background: none; border: 0; padding: 0; font: inherit; font-size: 12px; font-weight: 600; color: var(--sel); cursor: pointer; text-align: left; }
 .libre b { font-family: var(--num); font-size: 13px !important; font-weight: 800; color: var(--ink); letter-spacing: 0; }
 .abono { display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; border-radius: 14px; background: var(--surface-2); border: 1px solid var(--line); cursor: pointer; font-weight: 600; font-size: 14px; }
-.abono[hidden] { display: none; }
 .abono input { width: 20px; height: 20px; margin: 1px 0 0; accent-color: var(--brand); flex: none; }
 .abono small { display: block; font-weight: 400; font-size: 12px; color: var(--muted); }
 .gasin .abono { flex-basis: 100%; padding: 6px 10px; font-size: 13px; }
@@ -252,7 +244,6 @@ form.stack { display: flex; flex-direction: column; gap: 16px; }
 .sfoot.srow { display: flex; justify-content: space-between; align-items: baseline; color: var(--muted); font-size: 13px; }
 .sfoot.srow.ok, .sfoot.srow.bad { color: var(--muted); }
 .sfoot.srow b { font-family: var(--num); font-size: 22px; } .sfoot.srow.ok b { color: var(--ok); } .sfoot.srow.bad b { color: var(--bad); }
-.sfoot.bad { color: #e8a297; } .ecard.over .ev b { color: var(--bad); } .ecard.over .prog span { background: var(--bad); }
 .chip { position: relative; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 10px 4px; border-radius: 16px; background: var(--surface-2); border: 2px solid transparent; font-size: 12px; font-weight: 600; text-align: center; }
 .chip input { position: absolute; opacity: 0; pointer-events: none; }
 .chip .ic { width: 36px; height: 36px; border-radius: 12px; }
@@ -312,7 +303,6 @@ select:focus-visible, input:focus-visible { outline: 3px solid var(--brand-2); o
 .tcard td.k .tk { display: inline-flex; align-items: center; gap: 8px; }
 .tcard td.k .ic { width: 28px; height: 28px; border-radius: 9px; }
 .tcard td.k .ic svg { width: 15px; height: 15px; }
-.tcard td.w { font-weight: 600; }
 .tcard td.m, .tcard td.nt { color: var(--muted); }
 .tcard td.nt { max-width: 260px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .tcard th.n, .tcard td.n { text-align: right; }
@@ -333,7 +323,6 @@ select:focus-visible, input:focus-visible { outline: 3px solid var(--brand-2); o
 .blk { display: contents; }
 /* Teléfono en horizontal: todos los apartados fluyen en dos columnas que se equilibran solas */
 body { background: transparent; }
-:root { --surface: rgba(18,18,16,.40); --surface-2: rgba(255,250,240,.06); --line: rgba(236,227,210,.13); --tint: rgba(236,227,210,.08); --track: rgba(236,227,210,.10); }
 .hero, .card, .tile { position: relative; overflow: hidden; border-radius: 28px;
   /* Cristal claro: poco desenfoque y poco tinte, así las luces del fondo se ven a través del vidrio */
   background: linear-gradient(135deg, rgba(255,255,255,.09), rgba(255,255,255,.015) 45%, rgba(255,255,255,.05)), rgba(6,6,8,.22);
@@ -402,11 +391,6 @@ body[data-tab="pagos"] :is(#fijosHead, #fijos) { order: 2; }
 
 /* Cristal con jerarquía: todo es vidrio. La semana, la placa de pago y las pestañas llevan vidrio grueso;
    las demás tarjetas, vidrio fino. Hilo de luz solo arriba a la izquierda y abajo a la derecha. */
-.hero::before, .card::before, .tile::before, .tabs::before { display: block; content: ""; position: absolute; inset: 0; border-radius: inherit; padding: .6px; pointer-events: none; z-index: 2;
-  background: linear-gradient(140deg, rgba(255,255,255,.45), rgba(255,255,255,0) 20%, rgba(255,255,255,0) 80%, rgba(255,255,255,.25));
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); mask-composite: exclude; }
-.hero::before, .qcard::before, .tabs::before { padding: 1px;
-  background: linear-gradient(140deg, rgba(255,255,255,.9), rgba(255,255,255,0) 20%, rgba(255,255,255,0) 80%, rgba(255,255,255,.55)); }
 
 /* Semana: barra plana con contorno; el relleno va adentro con un pequeño margen y el dato en una píldora */
 .hero { padding: 22px 22px 20px; gap: 0; align-items: stretch; text-align: center; }
@@ -417,7 +401,6 @@ body[data-tab="pagos"] :is(#fijosHead, #fijos) { order: 2; }
 .wtip { position: absolute; bottom: calc(100% + 8px); left: 50%; transform: translateX(-50%); padding: 2px 9px; border-radius: 99px; font-size: 12px; font-weight: 700; white-space: nowrap; line-height: 1.35;
   color: var(--ink); background: rgba(20,19,18,.8); border: 1px solid rgba(236,227,210,.35); transition: left .5s ease; }
 .hero.bad .wtip { border-color: var(--bad); color: #f1a59a; }
-.hero .big, .hero .big:is(*) { font-size: clamp(40px, 12vw, 50px); line-height: 1; }
 .hero.bad .big { color: var(--bad); }
 .wsub { margin: 7px 0 0; font-size: 13px; color: var(--muted); }
 .hero .visa-alert { margin-top: 14px; text-align: left; }
@@ -440,13 +423,11 @@ body[data-tab="pagos"] :is(#fijosHead, #fijos) { order: 2; }
 .qchips label { position: relative; cursor: pointer; }
 .qchips input { position: absolute; opacity: 0; pointer-events: none; }
 .qchips span { display: flex; align-items: center; justify-content: center; gap: 6px; padding: 12px 8px; border-radius: 14px; background: var(--surface-2); border: 2px solid transparent; font-weight: 600; font-size: 14px; }
-.qchips span i { font-style: normal; font-family: "Shippori Mincho B1", serif; font-weight: 800; color: var(--brand); }
 .qchips label:has(input:checked) span { border-color: var(--green); background: rgba(236,227,210,.10); }
 .qchips label:has(input:focus-visible) span { outline: 3px solid var(--brand-2); }
 .qhint { margin: 0; font-size: 12.5px; color: var(--ok); background: rgba(var(--ok-rgb), .14); border-radius: 12px; padding: 9px 12px; }
 .opts-row { display: flex; flex-wrap: wrap; gap: 8px; }
 .pill { position: relative; display: inline-flex; align-items: center; gap: 4px; height: 38px; padding: 0 14px; border-radius: 99px; background: var(--surface-2); border: 1px solid var(--line); font: inherit; font-size: 14px; font-weight: 600; color: var(--ink); cursor: pointer; }
-.pill[hidden] { display: none; }
 .pill .pv { color: var(--muted); font-size: 11px; }
 .pill select, .pill select:is(*) { height: 36px; width: auto; padding: 0 20px 0 0; border: 0; background-color: transparent; background-position: right center; font: inherit; font-weight: 600; color: inherit; }
 #fechaPill input[type=date] { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; margin: 0; padding: 0; border: 0; }
@@ -467,7 +448,6 @@ body[data-tab="pagos"] :is(#fijosHead, #fijos) { order: 2; }
 /* Íconos Material Symbols (Rounded, trazo fino) y selección solo con color */
 .tabs button[aria-current="page"] { background: none; color: var(--sel); }
 .ic svg { width: 20px; height: 20px; }
-:root { --sel: #e0695b; --sel-ok: #9fbfa6; }
 .seg { background: none; padding: 0; gap: 2px; }
 .seg label:has(input:checked) { background: none; color: var(--sel); }
 .seg label:has(#tEntrada:checked) { color: var(--sel-ok); }
@@ -511,21 +491,17 @@ html, body { touch-action: manipulation; }
 .debt .prog span { background: var(--ok); }
 .sobre .prog span, .fprog span, .cam-bar span { background: var(--brand); }
 .fx.gas .fprog span, .cam-row.fin .cam-bar span { background: var(--ok); }
-.fx.gas.over .fprog span { background: var(--bad); }
 .hero.bad .wfill { background: var(--bad); }
 
 /* ===== Paletas de colores (Ajustes → Colores). Fondo siempre negro; cambian los acentos. ===== */
-:root { --glow: 184,58,45; --acento-rgb: 184,58,45; --ok-rgb: 138,169,145; --acento-txt: var(--red); }
 .dl, .amount span, .amount:focus-within span { color: var(--acento-txt); }
 
-/* ===== Temas de inspiración japonesa: cada uno tiñe el fondo, las luces, el texto y los acentos ===== */
 
 /* Íconos de gasto parejos: todos del color del tema sobre el mismo fondo (solo el elegido cambia al color de selección).
    Los pagos van en el color de acento y las entradas en el color positivo, para distinguirlos. */
 .ic, .k-comida, .k-gasolina, .k-otros, .k-varios, .k-previsto, .k-fijo, .k-salida, .k-ahorro, .k-interes { background: rgba(255,255,255,.06); color: var(--brand); }
 .k-pago { background: rgba(var(--acento-rgb), .22); color: var(--acento-txt); }
 .k-ingreso { background: rgba(var(--ok-rgb), .18); color: var(--ok); }
-.chip:has(input:checked) .ic { color: var(--sel); }
 
 /* Por clasificar: el botón de pago de deuda ocupa toda la fila */
 .bchips .bpago { grid-column: 1 / -1; }
@@ -600,11 +576,10 @@ html.discreto :is(.rtot, .rcentro em i, .rcat .rv, .rdet b, .rm .rq, .cerr .intv
 
 /* ===== Sin bordes: la separación es solo espacio y tono. Nada lleva contorno ni líneas divisorias. ===== */
 /* Tarjetas de cristal: se quita el hilo de luz; queda el vidrio */
-.hero::before, .card::before, .tile::before, .tabs::before, .qcard::before { display: none !important; }
 /* Líneas divisorias entre filas */
 .fx + .fx, .aj-row, .cam-pie, .fdone, .debt, .sheet, .bx + .bx, .filters, .tcard th, .tcard td, .tsum, .devs, .wlist { border-color: transparent !important; }
 /* Botones, campos, chips y píldoras: sin contorno, con un fondo apenas visible */
-.card, .tile, .hero, .pay, .fx.pay, .abono, .visa-alert, .msg.notice, .sync, .wtip, .pill, .chip, .qchips span, .bchips button,
+.card, .tile, .hero, .pay, .abono, .visa-alert, .msg.notice, .sync, .wtip, .pill, .chip, .qchips span, .bchips button,
 select, input[type=text], input[type=date], input[type=password], .gasin input, .bx .pie select { border-color: transparent !important; }
 .eye, .mini.ghost, .btn.ghost, .hmore button, .gasin .mini.ghost { border-color: transparent; background: rgba(236,227,210,.07); }
 .avatar { box-shadow: none; }
@@ -612,7 +587,6 @@ select, input[type=text], input[type=date], input[type=password], .gasin input, 
 .wtrack, .prog, .fprog, .cam-bar { border: 0; background: rgba(236,227,210,.08); }
 .prog, .fprog, .cam-bar { padding: 0; }
 .wfill, .wtrack.sm .wfill { left: 0; top: 0; bottom: 0; }
-/* Hilos de luz de 1 px dentro de los botones pequeños y arriba de los paneles */
 /* Ajustar y + Extra: se abren a todo el ancho, justo debajo de las placas Cuenta y Ahorro */
 body[data-tab] .app .duo > form.card[data-t] { grid-column: 1 / -1; }
 /* Foco en campos: sin contorno; el campo activo se aclara un poco */
@@ -627,34 +601,25 @@ body[data-tab] .app .duo > form.card[data-t] { grid-column: 1 / -1; }
 html.discreto :is(#pvVal, #pvSub b) { filter: blur(7px); }
 /* ===== .40 Estilo mate: superficies planas y grises (sin vidrio, luces ni grano), tarjeta de la semana alineada a la izquierda,
    números en Montserrat y pestañas sin caja. El gris toma un tinte leve de cada tema. ===== */
-:root { --m-bg: #1c1b1a; --m-card: #292826; --m-chip: #383633; }
 /* El fondo de la página va en el mismo gris: en el iPhone se asoma arriba (barra de estado) y abajo, donde la capa fija no llega */
-html { background: var(--m-bg); }
-#fondo { background: var(--m-bg); }
 .hero, .card, .tile, .qcard { background: var(--m-card); box-shadow: none !important; -webkit-backdrop-filter: none; backdrop-filter: none; border-radius: 32px; }
 .tile { border-radius: 28px; padding: 18px; }
 .hero > *, .card > *, .tile > *, .qcard > * { text-shadow: none; }
 .sheet { background: var(--m-card); -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; border: 0 !important; }
 /* En el teléfono el panel se prolonga hacia abajo con su mismo color, por si no llega al borde de la pantalla */
-@media (max-width: 999px) { .sheet { box-shadow: 0 120px 0 0 var(--m-card); } }
-.tcard th { background: var(--m-card); }
 .toast { background: var(--m-chip); border: 0; box-shadow: 0 10px 24px rgba(0,0,0,.35); -webkit-backdrop-filter: none; backdrop-filter: none; border-radius: 22px; }
-.eye, .avatar-btn .avatar { background: var(--m-card); }
 .wtip { background: var(--m-chip) !important; border: 0 !important; }
-.wtrack, .prog, .fprog, .cam-bar { background: var(--m-chip); }
 .mini.ghost, .btn.ghost, .hmore button, .gasin .mini.ghost { background: var(--m-chip); }
-.pay, .fx.pay { background: var(--m-chip); border: 0 !important; }
-.pay.soon { background: color-mix(in srgb, var(--warn) 16%, var(--m-chip)) !important; } .pay.late { background: color-mix(in srgb, var(--bad) 18%, var(--m-chip)) !important; }
 .visa-alert { border: 0 !important; border-radius: 20px; }
 /* Botones: todos en el color de botones del tema, también el + */
 .fab, .fab:is(*) { background: var(--brand) !important; color: var(--on-brand) !important; box-shadow: none; }
-/* Números en Montserrat, con el $ más pequeño y en el color de acento */
+/* Cifras: el $ más pequeño */
 .hero .big, .tile b, .rtot, .rcat .rv, .ev b, .sfoot.srow b, .mov .v, .debt .amt, .pay .r b, .pay .d b, .fx .r b, .fbig b, .tcard td.n, .tsum b, .devln .v, .rcentro em i, .amount input, .amount span { font-family: var(--num); font-weight: 700; letter-spacing: -.02em; }
 .dl { font-size: .78em; font-weight: 600; margin-right: .1em; vertical-align: .08em; }
 .hero .big .dl, .rtot .dl { font-size: .55em; margin-right: .18em; vertical-align: .32em; }
 .tile b .dl { font-size: .62em; vertical-align: .24em; }
 .amount span { font-size: clamp(24px, 7.5vw, 34px); align-self: center; margin-top: -12px; }
-.amount input { font-size: clamp(40px, 13.5vw, 62px); width: 4.6em !important; }
+.amount input { font-size: clamp(40px, 13.5vw, 62px); min-width: 4.6em; max-width: 100%; }
 .tile b { font-size: 26px; }
 .rtot { font-size: clamp(26px, 8.2vw, 34px); }
 /* Tarjeta de la semana: etiqueta arriba, monto grande a la izquierda y la barra debajo */
@@ -690,13 +655,7 @@ html { min-height: calc(100% + env(safe-area-inset-top, 0px)); }
 /* Reportes: puntos redondos */
 .rcat .rsw { border-radius: 50%; }
 /* ===== .44 Color de cada tema: fondo y tarjetas teñidos, y el acento en los detalles ===== */
-:root { --m-bg: #1B1716; --m-card: #29221F; --m-chip: #3A302B; }
-.hero::after { color: var(--acento-txt); }
-.hero.ok .wfill { background: var(--acento-txt); }
-.ic, .k-comida, .k-gasolina, .k-otros, .k-varios, .k-previsto, .k-fijo, .k-salida, .k-ahorro, .k-interes { background: rgba(var(--acento-rgb), .18); color: var(--acento-txt); }
-.tile .lbl { color: var(--brand); }
 .pay .d b { color: var(--acento-txt); }
-.tabs button[aria-current="page"] i { text-shadow: 0 0 18px rgba(var(--acento-rgb), .8); }
 
 /* ===== .46: Pagos y Deudas en una pestaña con selector, y el + al centro de la barra ===== */
 /* El + vive dentro de la barra, entre Movimientos y Pagos: sigue a la barra en todos los tamaños y no tapa nada. */
@@ -715,15 +674,14 @@ html { min-height: calc(100% + env(safe-area-inset-top, 0px)); }
 :root[data-paleta="tinta"] { color-scheme: dark; }
 :root[data-paleta="tinta"] {
   
-  --m-bg: #0C0C0D; --m-card: transparent; --m-chip: #1E1E20;
+  --m-card: transparent;
   --bg: #0C0C0D; --bg-base: #0C0C0D; --surface: #0C0C0D; --surface-2: #1E1E20;
-  --ink: #F4F4F2; --muted: #85858A; --line: transparent; --tint: #1E1E20; --track: #1E1E20;
+  --line: transparent; --tint: #1E1E20; --track: #1E1E20;
   --brand: #F4F4F2; --on-brand: #0C0C0D; --brand-2: #F4F4F2;
-  --red: #F4F4F2; --acento-txt: #85858A; --sel: #F4F4F2; --acento-rgb: 244,244,242; --glow: 244,244,242;
+  --red: #F4F4F2; --acento-txt: #85858A; --sel: #F4F4F2; --acento-rgb: 244,244,242;
   --ok: #7FD1A0; --ok-rgb: 127,209,160; --sel-ok: #7FD1A0;
   --bad: #FF6A55;
-  --font: -apple-system, "SF Pro Text", system-ui, sans-serif;
-  --num: -apple-system, "SF Pro Display", system-ui, sans-serif; }
+}
 :root[data-paleta="tinta"], :root[data-paleta="tinta"] #fondo { background: #0C0C0D; }
 :root[data-paleta="tinta"] .hero, :root[data-paleta="tinta"] .card, :root[data-paleta="tinta"] .tile, :root[data-paleta="tinta"] .qcard { background: transparent; border-radius: 0; padding-left: 8px; padding-right: 8px; }
 :root[data-paleta="tinta"] .sheet, :root[data-paleta="tinta"] .toast, :root[data-paleta="tinta"] .tcard th { background: #18181A; }
@@ -733,26 +691,17 @@ html { min-height: calc(100% + env(safe-area-inset-top, 0px)); }
 :root[data-paleta="tinta"] .eye, :root[data-paleta="tinta"] .avatar-btn .avatar { background: #1E1E20; }
 :root[data-paleta="tinta"] .hero { padding-top: 8px; padding-bottom: 8px; }
 :root[data-paleta="tinta"] .hero::after { left: 8px; top: 8px; color: var(--muted); }
-:root[data-paleta="tinta"] .hero .big, :root[data-paleta="tinta"] .hero .big:is(*) { font-size: 72px; font-weight: 600; letter-spacing: -.04em; }
 :root[data-paleta="tinta"] .hero .big, :root[data-paleta="tinta"] .tile b, :root[data-paleta="tinta"] .rtot, :root[data-paleta="tinta"] .rcat .rv, :root[data-paleta="tinta"] .ev b, :root[data-paleta="tinta"] .sfoot.srow b, :root[data-paleta="tinta"] .mov .v, :root[data-paleta="tinta"] .debt .amt, :root[data-paleta="tinta"] .pay .r b, :root[data-paleta="tinta"] .pay .d b, :root[data-paleta="tinta"] .fx .r b, :root[data-paleta="tinta"] .fbig b, :root[data-paleta="tinta"] .tcard td.n, :root[data-paleta="tinta"] .tsum b, :root[data-paleta="tinta"] .devln .v, :root[data-paleta="tinta"] .rcentro em i, :root[data-paleta="tinta"] .amount input, :root[data-paleta="tinta"] .amount span { font-weight: 600; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
-:root[data-paleta="tinta"] .tile .lbl { color: var(--muted); }
-:root[data-paleta="tinta"] .hero .wtrack { height: 4px; }
-:root[data-paleta="tinta"] .wtrack, :root[data-paleta="tinta"] .prog, :root[data-paleta="tinta"] .fprog, :root[data-paleta="tinta"] .cam-bar { height: 4px !important; }
 :root[data-paleta="tinta"] .hero.ok .wfill { background: var(--ink) !important; }
-:root[data-paleta="tinta"] .ic, :root[data-paleta="tinta"] .k-comida, :root[data-paleta="tinta"] .k-gasolina, :root[data-paleta="tinta"] .k-otros, :root[data-paleta="tinta"] .k-varios, :root[data-paleta="tinta"] .k-previsto, :root[data-paleta="tinta"] .k-fijo, :root[data-paleta="tinta"] .k-salida, :root[data-paleta="tinta"] .k-ahorro, :root[data-paleta="tinta"] .k-interes { background: #1E1E20; color: var(--ink); }
-:root[data-paleta="tinta"] .tabs button[aria-current="page"] i { text-shadow: none; }
 :root[data-paleta="tinta"] .tabs button[aria-current="page"] { color: var(--ink); }
-:root[data-paleta="tinta"] .app { gap: 28px; }
-:root[data-paleta="tinta"] { --rep1: #F4F4F2; --rep2: #A3A3A8; --rep3: #76767C; --rep4: #505056; --rep5: #38383D; --rep6: #26262A; }
 :root[data-paleta="tinta"] .pill.hot { background: var(--ink); color: #0C0C0D; }
-:root[data-paleta="tinta"] .pay, :root[data-paleta="tinta"] .fx.pay { background: transparent !important; padding-left: 8px; padding-right: 8px; }
+:root[data-paleta="tinta"] .pay { background: transparent !important; padding-left: 8px; padding-right: 8px; }
 /* ===== .56 Tinta · Libro: cifra de la semana enorme y delgada, saldos como renglones (nombre a la izquierda, cifra a la derecha),
    acciones como texto gris y el + discreto. Afina el bloque de Tinta de la .55. ===== */
 :root[data-paleta="tinta"] { --m-bg: #0B0B0C; --m-chip: #1B1B1D; --ink: #F2F2F0; --muted: #808085; --rep1: #F2F2F0; }
 :root[data-paleta="tinta"] .hero::after { content: "Te quedan esta semana"; text-transform: none; letter-spacing: 0; font-size: 15px; font-weight: 400; }
 :root[data-paleta="tinta"] .hero .big, :root[data-paleta="tinta"] .hero .big:is(*) { font-size: 96px; font-weight: 300; letter-spacing: -.055em; margin-top: 30px; line-height: 1; }
 :root[data-paleta="tinta"] .hero .big .dl { font-size: .3em; vertical-align: 1.5em; font-weight: 400; margin-right: .15em; }
-:root[data-paleta="tinta"] .hero .wtrack { height: 2px; }
 :root[data-paleta="tinta"] .wtrack, :root[data-paleta="tinta"] .prog, :root[data-paleta="tinta"] .fprog, :root[data-paleta="tinta"] .cam-bar { height: 2px !important; }
 :root[data-paleta="tinta"] .wtip { background: transparent !important; color: var(--muted); font-weight: 400; padding-right: 0; }
 :root[data-paleta="tinta"] .wmore, :root[data-paleta="tinta"] .lnk { color: var(--muted); font-weight: 400; }
@@ -765,7 +714,6 @@ html { min-height: calc(100% + env(safe-area-inset-top, 0px)); }
 :root[data-paleta="tinta"] .tile .lbl, :root[data-paleta="tinta"] .pvrow .lbl { text-transform: none; letter-spacing: 0; font-size: 17px; font-weight: 400; color: var(--ink); }
 :root[data-paleta="tinta"] .mini:not(.ghost) { background: transparent; color: var(--muted); font-weight: 400; padding: 0; font-size: 14px; }
 :root[data-paleta="tinta"] .hero .big, :root[data-paleta="tinta"] .tile b, :root[data-paleta="tinta"] .rtot, :root[data-paleta="tinta"] .rcat .rv, :root[data-paleta="tinta"] .ev b, :root[data-paleta="tinta"] .sfoot.srow b, :root[data-paleta="tinta"] .mov .v, :root[data-paleta="tinta"] .debt .amt, :root[data-paleta="tinta"] .pay .r b, :root[data-paleta="tinta"] .pay .d b, :root[data-paleta="tinta"] .fbig b, :root[data-paleta="tinta"] .rcentro em i, :root[data-paleta="tinta"] #pvVal { font-weight: 400; }
-:root[data-paleta="tinta"] .hero .big:is(*) { font-weight: 300; }
 :root[data-paleta="tinta"] h2, :root[data-paleta="tinta"] .et b, :root[data-paleta="tinta"] .pdseg button { font-weight: 500; }
 :root[data-paleta="tinta"] .ic { background: transparent; width: auto; color: var(--muted); }
 :root[data-paleta="tinta"] .app { gap: 22px; }
@@ -786,7 +734,6 @@ html.discreto :is(#qSub, #qMsg, #visaTxt, .wtot, .tuparte, .devln .v, .fbig smal
 /* Acciones: las principales en blanco y las secundarias en gris, las dos como texto. En los renglones de Inicio siguen en gris, junto al nombre.
    El relleno con margen negativo agranda la zona de toque sin mover nada. */
 :root[data-paleta="tinta"] .mini:not(.ghost) { color: var(--ink); font-weight: 500; padding: 12px 0; margin: -12px 0; }
-:root[data-paleta="tinta"] .tile .mini:not(.ghost) { color: var(--muted); font-weight: 400; }
 :root[data-paleta="tinta"] .mini.ghost { background: transparent; color: var(--muted); padding: 12px 0; margin: -12px 0; }
 :root[data-paleta="tinta"] .aj-act, :root[data-paleta="tinta"] .gasin { gap: 18px; }
 :root[data-paleta="tinta"] .lnk { padding: 10px 0; margin: -10px 0; }
@@ -802,7 +749,6 @@ html.discreto :is(#qSub, #qMsg, #visaTxt, .wtot, .tuparte, .devln .v, .fbig smal
 :root[data-paleta="tinta"] .hero .big, :root[data-paleta="tinta"] .hero .big:is(*) { font-size: min(96px, 22.4vw); }
 /* Centavos: en listas, donde la cifra ya es chica, se achican menos */
 :root[data-paleta="tinta"] :is(.mov .v, .devln .v, .tcard td.n, .fx .r b, .pay .r b, .debt .amt, .rcat .rv) .ct { font-size: .8em; }
-:root[data-paleta="tinta"] .fx .r b { font-weight: 400; }
 :root[data-paleta="tinta"] .ev b .dl { color: var(--acento-txt); }
 /* La parte vacía de las barras se distingue del fondo */
 :root[data-paleta="tinta"] .wtrack, :root[data-paleta="tinta"] .prog, :root[data-paleta="tinta"] .fprog, :root[data-paleta="tinta"] .cam-bar { background: #2A2A2D; }
@@ -1024,13 +970,13 @@ html.discreto :is(.fx .t .fsub .sub, .cam-mg, #devTit, #devHint, #qHint) { filte
     <button type="button" data-sub="deudas" aria-pressed="false">Deudas</button>
   </div>
   <div class="main-col">
-  <div class="section-head" data-kanji="新" id="bandHead" data-t="inicio" hidden><h2>Por clasificar</h2><span class="small muted" id="bandSub"></span></div>
+  <div class="section-head" id="bandHead" data-t="inicio" hidden><h2>Por clasificar</h2><span class="small muted" id="bandSub"></span></div>
   <section class="card" id="banda" aria-label="Cobros por clasificar" data-t="inicio" hidden></section>
 
-  <div class="section-head" data-kanji="固" id="fijosHead" data-t="pagos" hidden><h2>Gastos fijos</h2><span class="small muted" id="fijosSub"></span></div>
+  <div class="section-head" id="fijosHead" data-t="pagos" hidden><h2>Gastos fijos</h2><span class="small muted" id="fijosSub"></span></div>
   <section class="card" id="fijos" aria-label="Gastos fijos del mes" data-t="pagos" hidden></section>
 
-  <div class="section-head" data-kanji="記" data-t="movs"><h2>Movimientos</h2><span class="small muted" id="histCount"></span></div>
+  <div class="section-head" data-t="movs"><h2>Movimientos</h2><span class="small muted" id="histCount"></span></div>
   <section class="card" id="hist" aria-label="Movimientos" data-t="movs"><p class="empty">Cargando…</p></section>
   <section class="card tcard desk-only" aria-label="Tabla de movimientos" data-t="movs">
     <div class="filters">
@@ -1050,19 +996,19 @@ html.discreto :is(.fx .t .fsub .sub, .cam-mg, #devTit, #devHint, #qHint) { filte
   <div class="aside">
 
 
-  <div class="section-head" data-kanji="払" id="pagosHead" data-t="pagos"><h2>Próximos pagos</h2><span class="small muted">Toca «Pagué» al pagar</span></div>
+  <div class="section-head" id="pagosHead" data-t="pagos"><h2>Próximos pagos</h2><span class="small muted">Toca «Pagué» al pagar</span></div>
   <section class="card" id="pagos" aria-label="Próximos pagos" data-t="pagos"><p class="empty">Cargando…</p></section>
 
 
 
-  <div class="section-head" data-kanji="借" data-t="deudas"><h2>Tus deudas</h2><span class="small muted">En orden de ataque</span></div>
+  <div class="section-head" data-t="deudas"><h2>Tus deudas</h2><span class="small muted">En orden de ataque</span></div>
   <section class="card" id="debts" aria-label="Tus deudas" data-t="deudas"><p class="empty">Cargando…</p></section>
 
-  <div class="section-head" data-kanji="道" id="caminoHead" data-t="deudas" hidden><h2>Camino a cero</h2><span class="small muted" id="caminoSub"></span></div>
+  <div class="section-head" id="caminoHead" data-t="deudas" hidden><h2>Camino a cero</h2><span class="small muted" id="caminoSub"></span></div>
   <section class="card" id="camino" aria-label="Proyección para quedar sin deudas" data-t="deudas" hidden></section>
   </div>
   </div>
-  <div class="section-head" data-kanji="表" data-t="reportes"><h2>Reportes</h2></div>
+  <div class="section-head" data-t="reportes"><h2>Reportes</h2></div>
   <section id="rep" class="rep" data-t="reportes" aria-label="Reportes"></section>
 
   <footer class="pie">
@@ -1158,7 +1104,7 @@ html.discreto :is(.fx .t .fsub .sub, .cam-mg, #devTit, #devHint, #qHint) { filte
   const DIAS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
 
   const $ = (id) => document.getElementById(id);
-  const money = (v, dec) => (v < 0 ? '-$' : '$') + Math.abs(v).toLocaleString('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec });
+  const money = (v, dec) => (v < 0 ? '−$' : '$') + Math.abs(v).toLocaleString('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec });
   const fmt = (v) => money(v, 2);
   const fmt0 = (v) => money(Math.round(v), 0);
   const pad = (n) => String(n).padStart(2, '0');
@@ -1242,7 +1188,7 @@ html.discreto :is(.fx .t .fsub .sub, .cam-mg, #devTit, #devHint, #qHint) { filte
     const i = el && el.nodeType ? el : $('monto'), cs = getComputedStyle(i), t = i.value || i.placeholder || '0.00';
     lienzo.font = cs.fontWeight + ' ' + cs.fontSize + ' ' + cs.fontFamily;
     const ls = parseFloat(cs.letterSpacing) || 0;
-    i.style.width = Math.ceil(lienzo.measureText(t).width + ls * t.length + 10) + 'px';
+    i.style.width = Math.ceil(lienzo.measureText(t).width + Math.max(0, ls) * t.length + 12) + 'px'; // .70
   };
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(anchoMonto);
   $('monto').addEventListener('input', anchoMonto);
@@ -1266,7 +1212,7 @@ html.discreto :is(.fx .t .fsub .sub, .cam-mg, #devTit, #devHint, #qHint) { filte
   const animarTab = () => { tabAnim.forEach((e) => e.classList.remove('an-in')); tabAnim = cajas($('app')); void document.body.offsetWidth; tabAnim.forEach((e) => e.classList.add('an-in'));
     clearTimeout(animarTab.t); animarTab.t = setTimeout(() => { tabAnim.forEach((e) => e.classList.remove('an-in')); tabAnim = []; }, 320); };
   const vivo = document.createElement('p'); vivo.className = 'sr-vivo'; vivo.setAttribute('aria-live', 'polite'); document.body.append(vivo); // .68
-  const anunciarMes = () => { const b = document.querySelector('#rep .rmes b'); vivo.textContent = b ? b.textContent : ''; };
+  const anunciarMes = () => { const b = document.querySelector('#rep .rmes b'), e = document.querySelector('#rep .rmes span'); vivo.textContent = b ? b.textContent + (e && e.textContent ? ', ' + e.textContent : '') : ''; };
   const marcandoFijo = new Set(); // .68: fijos con el ✓ tocado que aún no se anotan
   const mostrar = (e) => { clearTimeout(salidas.get(e)); salidas.delete(e); e.classList.remove('an-sale'); e.hidden = false; };
   const ocultar = (e, ya) => {
@@ -1282,7 +1228,7 @@ html.discreto :is(.fx .t .fsub .sub, .cam-mg, #devTit, #devHint, #qHint) { filte
     if (editing) {
       $('monto').value = num(m.monto).toFixed(2); $('nota').value = m.nota || '';
       if (m.tipo === 'gasto') { setTipo('gasto'); const c = document.querySelector('input[name=cat][value="' + m.categoria + '"]') || document.querySelector('input[name=cat][value="otros"]'); c.checked = true; { const sm = $('medio'), mv = m.medio || 'visa'; if (![...sm.options].some((o) => o.value === mv)) sm.add(new Option(MEDIO[mv] || mv, mv)); sm.value = mv; } }
-      else if (m.tipo === 'pago') { setTipo('pago'); $('destinoPago').value = m.a; }
+      else if (m.tipo === 'pago') { setTipo('pago'); opcionDestino(m.a); $('destinoPago').value = m.a; }
       else setTipo(m.tipo === 'ingreso' ? 'entrada' : 'salida');
       $('sheetTitle').textContent = 'Editar';
     } else {
@@ -1300,7 +1246,8 @@ html.discreto :is(.fx .t .fsub .sub, .cam-mg, #devTit, #devHint, #qHint) { filte
     setTimeout(() => $('monto').focus(), 50);
   };
   let volverA = null;
-  const closeSheet = (como) => { if (salidas.has($('sheet'))) return; $('app').inert = false; $('tabs').inert = false; ocultar($('scrim')); ocultar($('sheet'), como === 'arrastre'); $('sheet').style.transform = ''; editing = null;
+  let cerrandoArrastre = false;
+  const closeSheet = (como) => { if (salidas.has($('sheet')) || (cerrandoArrastre && como !== 'arrastre')) return; cerrandoArrastre = false; $('app').inert = false; $('tabs').inert = false; ocultar($('scrim')); ocultar($('sheet'), como === 'arrastre'); $('sheet').style.transform = ''; editing = null;
     const v = volverA; volverA = null; (v && v.isConnected && !v.closest('[inert]') ? v : $('fab')).focus({ preventScroll: true }); };
   // Arrastrar la pestañita (o el título) hacia abajo cierra el panel en el teléfono.
   (() => {
@@ -1309,7 +1256,7 @@ html.discreto :is(.fx .t .fsub .sub, .cam-mg, #devTit, #devHint, #qHint) { filte
     const move = (e) => { if (y0 === null) return; dy = Math.max(0, e.clientY - y0); sh.style.transform = 'translateY(' + dy + 'px)'; };
     const end = () => {
       if (y0 === null) return; y0 = null; sh.classList.add('drag-anim');
-      if (dy > Math.min(140, sh.offsetHeight * 0.25)) { sh.style.transform = 'translateY(100%)'; setTimeout(() => { sh.classList.remove('drag-anim'); closeSheet('arrastre'); }, 200); }
+      if (dy > Math.min(140, sh.offsetHeight * 0.25)) { cerrandoArrastre = true; sh.style.transform = 'translateY(100%)'; setTimeout(() => { sh.classList.remove('drag-anim'); closeSheet('arrastre'); }, 200); }
       else sh.style.transform = '';
     };
     ['grab', 'sheetHead'].forEach((id) => { const z = $(id);
@@ -1618,7 +1565,6 @@ html.discreto :is(.fx .t .fsub .sub, .cam-mg, #devTit, #devHint, #qHint) { filte
     const deu = num(qp.deuda), var_ = num(state.cfg.varios);
     msg.textContent = 'Entraron ' + fmt(monto) + '. ' + (vac > 0 ? 'Abona ' + fmt0(vac) + ' a tu ahorro' : 'Esta quincena el ahorro está en pausa y se queda en tu cuenta' + ((state.cfg.ahorro_pausa || {}).motivo ? ' (' + String(state.cfg.ahorro_pausa.motivo).toLowerCase() + ')' : '')) + (deu > 0 ? ' y aparta ' + fmt(deu) + ' para deuda' : '') + '.' +
       (var_ > 0 ? ' Tienes ' + fmt0(var_) + ' para gastos varios.' : '') + (qp.nota_deuda ? '\n' + qp.nota_deuda : '');
-    document.querySelectorAll('.duo .tile').forEach((t) => { t.classList.remove('flash'); void t.offsetWidth; t.classList.add('flash'); });
     setTimeout(() => { msg.textContent = ''; msg.className = 'msg'; }, 12000);
     renderQuincena();
   }
@@ -1731,7 +1677,7 @@ html.discreto :is(.fx .t .fsub .sub, .cam-mg, #devTit, #devHint, #qHint) { filte
       const r = el('div', 'r'); r.append(el('b', null, fmt(partsSum(p))));
       if (isDone) r.append(el('span', 'done-tag', '✓ Listo'));
       else {
-        const btn = el('button', 'mini', 'Pagué'); btn.type = 'button';
+        const btn = el('button', 'mini', 'Pagué'); btn.type = 'button'; btn.setAttribute('aria-label', 'Pagué ' + p.nombre + ' ' + fmt(partsSum(p)));
         btn.addEventListener('click', async () => {
           if (!db) return;
           const now = new Date().toISOString(); const qs = [];
@@ -1873,14 +1819,14 @@ html.discreto :is(.fx .t .fsub .sub, .cam-mg, #devTit, #devHint, #qHint) { filte
       const netas = cobros.filter((f) => f <= D).reduce((a, f) => a + ing - vacEn(f), 0);
       const pv = previstos(), prev = pv ? Math.max(0, pv.saldo) + cobros.filter((f) => f <= D && f >= pv.desde).length * pv.monto : 0;
       const saldo = c.cuenta + netas - c.visaPend - semana - gasolina - varios - fijos - pagos - prev;
-      return { D, nombres: pend.filter((p) => p.fecha === D).map((p) => p.nombre), monto: pend.filter((p) => p.fecha === D).reduce((a, p) => a + partsSum(p), 0), saldo };
+      return { D, saldo };
     });
   }
   // Agrupa cada apartado (título + tarjeta y sus formularios) para que en horizontal no se partan entre columnas.
   (function agrupar() {
     const env = (els) => { const els2 = els.filter(Boolean); if (!els2.length) return; const w = document.createElement('div'); w.className = 'blk'; els2[0].before(w); els2.forEach((e) => w.append(e)); };
     const side = document.querySelector('.side');
-    if (side) { const k = [...side.children]; const q = k.findIndex((e) => e.id === 'qForm'), d = k.findIndex((e) => e.classList.contains('duo'));
+    if (side) { const k = [...side.children]; const d = k.findIndex((e) => e.classList.contains('duo'));
       env(k.slice(0, d)); env([k[d]]); env([document.getElementById('sobre')]); // Ajustar y + Extra van dentro de la cuadrícula, justo después de la placa de Ahorro (a todo el ancho por CSS).
       const tAh = document.getElementById('ahAdd')?.closest('.tile'); if (tAh) tAh.after(document.getElementById('ajForm'), document.getElementById('ahForm')); }
     for (const col of document.querySelectorAll('.main-col, .aside')) {
@@ -2051,8 +1997,9 @@ html.discreto :is(.fx .t .fsub .sub, .cam-mg, #devTit, #devHint, #qHint) { filte
         abonoCb = el('input'); abonoCb.type = 'checkbox';
         // .69: marcada solo si lo que falta abonar de la Visa alcanza para este cobro. Si tus abonos ya lo cubren
         // (por ejemplo, abonaste antes de clasificarlo), viene desmarcada para no anotar el abono dos veces.
-        const crudo = state.movs.filter((x) => (x.tipo === 'gasto' && x.medio === 'visa') || (x.tipo === 'pago' && x.desde === 'visa' && x.a !== 'visa')).reduce((a, x) => a + num(x.monto), 0)
-          - state.movs.filter((x) => x.tipo === 'pago' && x.a === 'visa' && !x.pago_id).reduce((a, x) => a + num(x.monto), 0) + (m.medio === 'sms' ? num(m.monto) : 0);
+        const desdeB = (state.cfg && state.cfg.base_fecha) || '0000-00-00', mvB = state.movs.filter((x) => (x.fecha || '') >= desdeB);
+        const crudo = mvB.filter((x) => (x.tipo === 'gasto' && x.medio === 'visa') || (x.tipo === 'pago' && x.desde === 'visa' && x.a !== 'visa')).reduce((a, x) => a + num(x.monto), 0)
+          - mvB.filter((x) => x.tipo === 'pago' && x.a === 'visa' && !x.pago_id).reduce((a, x) => a + num(x.monto), 0) + (m.medio === 'sms' ? num(m.monto) : 0);
         const cubierto = crudo < num(m.monto) - 0.005;
         abonoCb.checked = bandejaAbono.has(m.id) ? bandejaAbono.get(m.id) : !cubierto;
         abonoCb.addEventListener('change', () => bandejaAbono.set(m.id, abonoCb.checked));
@@ -2060,7 +2007,7 @@ html.discreto :is(.fx .t .fsub .sub, .cam-mg, #devTit, #devHint, #qHint) { filte
         if (m.medio === 'sms') { ab.hidden = medioSel.value !== 'visa'; medioSel.addEventListener('change', () => { ab.hidden = medioSel.value !== 'visa'; }); }
         pie.append(ab);
       }
-      const del = el('button', 'del', 'No es mío / borrar'); del.type = 'button'; del.addEventListener('click', () => borrarMov(m));
+      const del = el('button', 'del', 'No es mío / borrar'); del.type = 'button'; del.setAttribute('aria-label', 'No es mío, borrar ' + (m._comercio || 'cobro') + ' ' + fmt(num(m.monto))); del.addEventListener('click', () => borrarMov(m));
       pie.append(del);
       const deuda = deudaDeComercio(m._comercio);
       if (deuda) {
@@ -2079,7 +2026,7 @@ html.discreto :is(.fx .t .fsub .sub, .cam-mg, #devTit, #devHint, #qHint) { filte
         chips.append(bp);
       }
       for (const [id, lbl] of opts) {
-        const b = el('button', id === sug && !deuda ? 'sug' : null, lbl); b.type = 'button';
+        const b = el('button', id === sug && !deuda ? 'sug' : null, lbl); b.type = 'button'; b.setAttribute('aria-label', lbl + ': ' + (m._comercio || 'cobro') + ' ' + fmt(num(m.monto)));
         b.addEventListener('click', async () => {
           if (!db) return;
           const medio = medioSel ? medioSel.value : m.medio;
@@ -2536,7 +2483,7 @@ html.discreto :is(.fx .t .fsub .sub, .cam-mg, #devTit, #devHint, #qHint) { filte
       const q = mk('span', 'rq' + (d.quedo < 0 ? ' neg' : '')); q.textContent = fmt0(d.quedo);
       b.append(col, lb, q);
       b.dataset.f = 'mes:' + d.m;
-      b.addEventListener('click', () => { if (repSel !== d.m) { repSel = d.m; repAbierta = null; repFoco = 'mes:' + d.m; renderReportes(); } });
+      b.addEventListener('click', () => { if (repSel !== d.m) { repSel = d.m; repAbierta = null; repFoco = 'mes:' + d.m; renderReportes(); anunciarMes(); } });
       bars.append(b);
     });
     const nota = mk('p', 'rnota'); nota.textContent = 'Bajo cada mes, lo que te quedó en la cuenta: ingresos menos compras de contado, pagos de tarjetas y deudas, y salidas. Las compras con tarjeta cuentan cuando las pagas. Lo que pasas del ahorro a tu cuenta se suma como ingreso.';
@@ -2547,13 +2494,16 @@ html.discreto :is(.fx .t .fsub .sub, .cam-mg, #devTit, #devHint, #qHint) { filte
       if (f && !f.disabled) f.focus({ preventScroll: true }); else { const o = box.querySelector('.rmes button:not(:disabled)'); if (o) o.focus({ preventScroll: true }); } }
   }
 
+  // .70: un pago a algo que no está en Deudas (carro, taller) se puede editar: su destino se agrega a la lista.
+  const opcionDestino = (a) => { const sel = $('destinoPago'); if (!a || [...sel.options].some((o) => o.value === a)) return;
+    const pg = ((state.cfg && state.cfg.pagos) || []).find((x) => (x.partes || []).some((q) => q.a === a)); sel.append(new Option(pg ? pg.nombre : a, a)); };
   function render() {
     const cfg = state.cfg;
     const sel = $('destinoPago');
     if (cfg && sel.options.length !== (cfg.deudas || []).length) {
       const keep = sel.value;
       sel.replaceChildren(...(cfg.deudas || []).slice().sort((a, b) => (a.orden || 9) - (b.orden || 9)).map((d) => new Option(d.nombre, d.id)));
-      if (keep) sel.value = keep;
+      if (keep) { opcionDestino(keep); sel.value = keep; }
     }
     renderQuincena(); renderPagos(); renderFijos(); renderBandeja(); renderReportes();
     const c = compute();
@@ -2565,9 +2515,8 @@ html.discreto :is(.fx .t .fsub .sub, .cam-mg, #devTit, #devHint, #qHint) { filte
     const hero = $('hero'); hero.classList.remove('ok', 'warn', 'bad'); hero.classList.add(left < 0 ? 'bad' : left < lim * 0.25 ? 'warn' : 'ok');
     // Barra: se va llenando con lo que gastas de la semana; el globito va en la punta del relleno.
     const qf = Math.max(0, Math.min(1, c.weekSpent / lim));
-    $('wFill').style.width = 'calc(' + (qf * 100) + '% - ' + (qf * 5).toFixed(2) + 'px)';
+    $('wFill').style.width = (qf * 100) + '%';
     $('wTip').textContent = left < 0 ? 'Te pasaste' : Math.round(qf * 100) + '% usado';
-    ponerTip($('wTip'), qf);
     $('weekLeft').textContent = left < 0 ? '−' + fmt(-left) : fmt(left);
     renderSemana(c);
     $('wSub').textContent = 'gastado ' + fmt(c.weekSpent) + ' de ' + fmt0(num(state.cfg.limite_semana) || 55);
@@ -2586,7 +2535,7 @@ html.discreto :is(.fx .t .fsub .sub, .cam-mg, #devTit, #devHint, #qHint) { filte
       ec.classList.toggle('over', eLeft < 0);
       // Barra: lo que usaste de la quincena; el globito dice cuánto te queda o cuánto te pasaste.
       const eu = Math.max(0, Math.min(1, c.emergUsed / eLim));
-      $('eFill').style.width = 'calc(' + (eu * 100) + '% - ' + (eu * 4).toFixed(2) + 'px)';
+      $('eFill').style.width = (eu * 100) + '%';
       $('eTip').textContent = eLeft < 0 ? 'Te pasaste ' + fmt(-eLeft) : 'Te quedan ' + fmt(eLeft);
       ponerTip($('eTip'), eu);
       $('emerg').setAttribute('aria-label', 'Gastos varios: ' + (eLeft < 0 ? 'te pasaste por ' + fmt(-eLeft) : 'te quedan ' + fmt(eLeft)));
@@ -2726,7 +2675,7 @@ html.discreto :is(.fx .t .fsub .sub, .cam-mg, #devTit, #devHint, #qHint) { filte
       barrasListas = true; if (!mov) return;
       const bs = [...document.querySelectorAll('#wFill, #eFill, #sBar, .prog span, .fprog span, .cam-bar span')].filter((b) => b.style.width);
       const w = bs.map((b) => b.style.width);
-      const ts = ['wTip', 'eTip'].map((id) => $(id)).filter((x) => x && x.style.left && x.offsetWidth), tl = ts.map((x) => x.style.left);
+      const ts = ['eTip'].map((id) => $(id)).filter((x) => x && x.style.left && x.offsetWidth), tl = ts.map((x) => x.style.left);
       bs.forEach((b) => { b.style.transition = 'none'; b.style.width = '0'; });
       ts.forEach((x) => { x.style.transition = 'none'; x.style.left = (x.offsetWidth / 2) + 'px'; });
       void document.body.offsetWidth;
@@ -2845,6 +2794,7 @@ html.discreto :is(.fx .t .fsub .sub, .cam-mg, #devTit, #devHint, #qHint) { filte
       nota: co && m.categoria !== 'pendiente' ? co[1].trim() : m.nota,
       _comercio: co ? co[1].trim() : (txt.slice(0, 40) || 'Cobro'), _tarjeta: tj ? tj[1].toUpperCase() + ' ' + tj[2] : '' };
   }
+  let crudos = new Map(); // .70: filas tal como vienen de la hoja (sin leerSms), para Deshacer
   function mezclar() {
     let movs = base.slice();
     for (const op of cola.get()) {
@@ -2852,6 +2802,7 @@ html.discreto :is(.fx .t .fsub .sub, .cam-mg, #devTit, #devHint, #qHint) { filte
       else if (op.accion === 'editar') movs = movs.map((m) => (m.id === op.mov.id ? op.mov : m));
       else if (op.accion === 'borrar') movs = movs.filter((m) => m.id !== op.mov.id);
     }
+    crudos = new Map(movs.map((m) => [m.id, m]));
     const todos = movs.map((m) => leerSms({ ...m, monto: num(m.monto) }));
     // Una fila escrita a mano sin fecha no se puede ubicar en ningún día: se deja fuera y se avisa.
     state.movs = todos.filter((m) => /^\d{4}-\d{2}-\d{2}/.test(String(m.fecha || '')));
@@ -2866,7 +2817,8 @@ html.discreto :is(.fx .t .fsub .sub, .cam-mg, #devTit, #devHint, #qHint) { filte
   }
   function encolar(accion, mov) {
     const qid = nuevoId();
-    const prev = accion === 'agregar' ? null : state.movs.find((m) => m.id === mov.id) || null;
+    const crudo = accion === 'agregar' ? null : crudos.get(mov.id);
+    const prev = accion === 'agregar' ? null : (crudo ? { ...crudo, monto: num(crudo.monto) } : state.movs.find((m) => m.id === mov.id) || null);
     const op = { qid, accion, mov: limpiar(mov) };
     hechos.set(qid, { ...op, prev });
     cola.set(cola.get().concat(op));
@@ -2907,7 +2859,7 @@ html.discreto :is(.fx .t .fsub .sub, .cam-mg, #devTit, #devHint, #qHint) { filte
     if (fallo) {
       // Si el último envío falló, puede que sí haya llegado: se relee la hoja antes de reenviar.
       enviando = 'lectura';
-      try { const j = await leerHoja(false); if (j.ok && j.datos) { guardarFirma(j, cache.set(j.datos)); aplicar(j.datos); } } catch (e) { enviando = null; estadoCola(); return; }
+      try { const j = await leerHoja(false); if (j.ok && j.datos) { aplicar(j.datos); guardarFirma(j, cache.set(j.datos)); } } catch (e) { enviando = null; estadoCola(); return; }
       enviando = null;
     }
     while (cola.get().length) {
@@ -2925,7 +2877,7 @@ html.discreto :is(.fx .t .fsub .sub, .cam-mg, #devTit, #devHint, #qHint) { filte
       cola.set(cola.get().filter((x) => x.qid !== op.qid)); // si la hoja lo rechazó (p. ej. ya no existe), se descarta
       // ...pero se avisa, menos al borrar algo que ya no estaba (el resultado es el mismo).
       if (!j.ok && !(op.accion === 'borrar' && j.error === 'no_encontrado')) { rechazo = 'Tu hoja no aceptó un cambio' + (j.error === 'no_encontrado' ? ': ese movimiento ya no está en la hoja' : '') + '. Revisa Movimientos.'; rechazoHasta = Date.now() + 120000; avisar(rechazo); }
-      if (j.datos) { guardarFirma(j, cache.set(j.datos)); aplicar(j.datos); } else { mezclar(); render(); }
+      if (j.datos) { aplicar(j.datos); guardarFirma(j, cache.set(j.datos)); } else { mezclar(); render(); }
     }
     estadoCola();
   }
@@ -2967,7 +2919,7 @@ html.discreto :is(.fx .t .fsub .sub, .cam-mg, #devTit, #devHint, #qHint) { filte
   // ---------- Actualización automática ----------
   // El ícono de inicio del iPhone guarda su propia copia de la página. Al abrir la app se compara esta versión
   // con la publicada en GitHub y, si cambió, se descarga la nueva y se recarga una sola vez.
-  const VERSION = '2026-11-03.69';
+  const VERSION = '2026-11-03.70';
   $('ver').textContent = 'Versión ' + VERSION;
   let revisadoEn = 0;
   async function revisarVersion() {

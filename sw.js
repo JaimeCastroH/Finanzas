@@ -1,7 +1,7 @@
 // Copia de la app para que abra sin señal. Siempre intenta la red primero.
 // No toca las llamadas a la hoja (Apps Script): esas pasan directo.
 const CACHE = 'finanzas-v2'; // v2: las letras ya van dentro de la app; se borra la copia vieja
-const BASE = ['./', 'index.html', 'manifest.json', 'icono.png'];
+const BASE = ['./', 'manifest.json', 'icono.png']; // la página se guarda como './' (antes también 'index.html': se descargaba dos veces)
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(BASE)).then(() => self.skipWaiting()));
@@ -23,7 +23,7 @@ self.addEventListener('fetch', (e) => {
   if (!propio) return;
 
   // La página se guarda sin parámetros (?api=, ?nocache=) para no repetir copias ni guardar la clave.
-  const navega = req.mode === 'navigate' || (propio && /\/(index\.html)?$/.test(url.pathname));
+  const navega = req.mode === 'navigate' || /\/(index\.html)?$/.test(url.pathname);
   const clave = navega ? './' : req;
 
   e.respondWith(
