@@ -2024,6 +2024,7 @@ html.discreto :is(.fx .t .fsub .sub, .cam-mg, #devTit, #devHint, #qHint) { filte
   // Fila del calendario de pagos que cuadra con ese pago (misma deuda, mismo monto, todavía sin pagar).
   const pagoDelCalendario = (deuda, monto) => (((state.cfg && state.cfg.pagos) || []).find((p) => !state.movs.some((m) => m.pago_id === p.id) && (p.partes || []).some((x) => x.a === deuda && Math.abs(num(x.monto) - monto) < 0.01)) || {}).id;
   const bandejaMedio = new Map(); // .60: tarjeta elegida en «Por clasificar» mientras no se clasifica
+  const bandejaAbono = new Map(); // .69: la casilla «Ya lo aboné» si la cambiaste a mano (la lista se redibuja cada 30 s)
   function renderBandeja() {
     const pend = state.movs.filter((m) => m.tipo === 'gasto' && (m.categoria === 'pendiente' || m.medio === 'sms')).sort((a, b) => (b.fecha || '').localeCompare(a.fecha || ''));
     $('bandHead').hidden = $('banda').hidden = !pend.length;
@@ -2047,8 +2048,15 @@ html.discreto :is(.fx .t .fsub .sub, .cam-mg, #devTit, #devHint, #qHint) { filte
         pie.append(medioSel);
       }
       if (m.medio === 'visa' || m.medio === 'sms') {
-        abonoCb = el('input'); abonoCb.type = 'checkbox'; abonoCb.checked = true;
-        const ab = el('label', 'abono'); ab.append(abonoCb, el('span', null, 'Ya lo aboné a la Visa'));
+        abonoCb = el('input'); abonoCb.type = 'checkbox';
+        // .69: marcada solo si lo que falta abonar de la Visa alcanza para este cobro. Si tus abonos ya lo cubren
+        // (por ejemplo, abonaste antes de clasificarlo), viene desmarcada para no anotar el abono dos veces.
+        const crudo = state.movs.filter((x) => (x.tipo === 'gasto' && x.medio === 'visa') || (x.tipo === 'pago' && x.desde === 'visa' && x.a !== 'visa')).reduce((a, x) => a + num(x.monto), 0)
+          - state.movs.filter((x) => x.tipo === 'pago' && x.a === 'visa' && !x.pago_id).reduce((a, x) => a + num(x.monto), 0) + (m.medio === 'sms' ? num(m.monto) : 0);
+        const cubierto = crudo < num(m.monto) - 0.005;
+        abonoCb.checked = bandejaAbono.has(m.id) ? bandejaAbono.get(m.id) : !cubierto;
+        abonoCb.addEventListener('change', () => bandejaAbono.set(m.id, abonoCb.checked));
+        const ab = el('label', 'abono'); ab.append(abonoCb, el('span', null, cubierto ? 'Ya lo aboné a la Visa · tus abonos ya lo cubren' : 'Ya lo aboné a la Visa'));
         if (m.medio === 'sms') { ab.hidden = medioSel.value !== 'visa'; medioSel.addEventListener('change', () => { ab.hidden = medioSel.value !== 'visa'; }); }
         pie.append(ab);
       }
@@ -2959,7 +2967,7 @@ html.discreto :is(.fx .t .fsub .sub, .cam-mg, #devTit, #devHint, #qHint) { filte
   // ---------- Actualización automática ----------
   // El ícono de inicio del iPhone guarda su propia copia de la página. Al abrir la app se compara esta versión
   // con la publicada en GitHub y, si cambió, se descarga la nueva y se recarga una sola vez.
-  const VERSION = '2026-11-03.68';
+  const VERSION = '2026-11-03.69';
   $('ver').textContent = 'Versión ' + VERSION;
   let revisadoEn = 0;
   async function revisarVersion() {
