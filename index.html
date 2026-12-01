@@ -852,6 +852,12 @@ html.discreto :is(.fx .t .fsub .sub, .cam-mg, #devTit, #devHint, #qHint) { filte
 ::view-transition-new(root) { animation: an-ojo .55s cubic-bezier(.4, 0, .2, 1); }
 @keyframes an-ojo { from { clip-path: circle(0 at var(--ox) var(--oy)); } to { clip-path: circle(var(--or) at var(--ox) var(--oy)); } }
 @media (prefers-reduced-motion: reduce) { .tabs .raya { transition: none; } }
+/* .73 Kanji tenue detrás de cada título de sección (vuelve el toque japonés de antes de Tinta, más suave) y grano fino solo en las superficies grises (30 nov) */
+:is(.section-head, h2.glabel)[data-kanji] { position: relative; isolation: isolate; }
+:is(.section-head, h2.glabel)[data-kanji]::before { content: attr(data-kanji); position: absolute; z-index: -1; left: -6px; top: 50%; transform: translateY(-74%) rotate(-6deg);
+  font-family: "Shippori Mincho B1", serif; font-weight: 800; font-size: 56px; line-height: 1; color: rgba(242,242,240,.06); pointer-events: none; }
+/* Solo donde hay fondo gris de verdad: en algo transparente el grano dibujaría un recuadro */
+:root[data-paleta="tinta"] :is(.tile, #sobre, #fijos, #hist, #pagos, #debts, #camino, .sheet, .toast, #tabs, .mini, #ahOut) { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%' height='100%' filter='url(%23n)'/%3E%3C/svg%3E") !important; background-size: 160px 160px !important; }
 </style>
 </head>
 <body data-tab="inicio">
@@ -917,7 +923,7 @@ html.discreto :is(.fx .t .fsub .sub, .cam-mg, #devTit, #devHint, #qHint) { filte
   <div class="msg" id="qMsg" role="status" data-t="inicio"></div>
 
   <section class="duo" aria-label="Saldos" data-t="inicio deudas">
-    <h2 class="glabel" data-t="inicio">Tu dinero</h2>
+    <h2 class="glabel" data-kanji="残" data-t="inicio">Tu dinero</h2>
     <div class="tile" data-t="inicio">
       <div class="row"><span class="lbl">Cuenta</span><button class="mini" type="button" id="ajAdd" aria-expanded="false" aria-controls="ajForm">Ajustar</button></div>
       <b id="tCuenta">—</b>
@@ -928,7 +934,7 @@ html.discreto :is(.fx .t .fsub .sub, .cam-mg, #devTit, #devHint, #qHint) { filte
       <b id="tAhorro">—</b>
       <span class="libre"><button class="lnk" type="button" id="ahOut" aria-expanded="false" aria-controls="ahForm">Pasar a mi cuenta →</button></span>
     </div>
-    <h2 class="glabel" data-t="inicio">Esta quincena</h2>
+    <h2 class="glabel" data-kanji="給" data-t="inicio">Esta quincena</h2>
     <div class="tile" id="emerg" data-t="inicio" role="group" aria-label="Gastos varios" hidden>
       <div class="row"><span class="lbl">Gastos varios</span></div>
       <div class="ebar" aria-hidden="true"><div class="wtrack sm"><div class="wfill" id="eFill"></div><div class="wtip" id="eTip">—</div></div></div>
@@ -944,7 +950,7 @@ html.discreto :is(.fx .t .fsub .sub, .cam-mg, #devTit, #devHint, #qHint) { filte
       <b id="tDeuda">—</b>
     </div>
   </section>
-  <h2 class="glabel" data-t="inicio">Lo que viene</h2>
+  <h2 class="glabel" data-kanji="払" data-t="inicio">Lo que viene</h2>
   <section class="card ecard sobre" id="sobre" data-t="inicio" aria-label="Apartado para los próximos pagos grandes" hidden>
     <div class="ehead">
       <div class="ic k-pago"><svg aria-hidden="true"><use href="#i-pago"/></svg></div>
@@ -983,13 +989,13 @@ html.discreto :is(.fx .t .fsub .sub, .cam-mg, #devTit, #devHint, #qHint) { filte
     <button type="button" data-sub="deudas" aria-pressed="false">Deudas</button>
   </div>
   <div class="main-col">
-  <div class="section-head" id="bandHead" data-t="inicio" hidden><h2>Por clasificar</h2><span class="small muted" id="bandSub"></span></div>
+  <div class="section-head" data-kanji="新" id="bandHead" data-t="inicio" hidden><h2>Por clasificar</h2><span class="small muted" id="bandSub"></span></div>
   <section class="card" id="banda" aria-label="Cobros por clasificar" data-t="inicio" hidden></section>
 
-  <div class="section-head" id="fijosHead" data-t="pagos" hidden><h2>Gastos fijos</h2><span class="small muted" id="fijosSub"></span></div>
+  <div class="section-head" data-kanji="固" id="fijosHead" data-t="pagos" hidden><h2>Gastos fijos</h2><span class="small muted" id="fijosSub"></span></div>
   <section class="card" id="fijos" aria-label="Gastos fijos del mes" data-t="pagos" hidden></section>
 
-  <div class="section-head" data-t="movs"><h2>Movimientos</h2><span class="small muted" id="histCount"></span></div>
+  <div class="section-head" data-kanji="記" data-t="movs"><h2>Movimientos</h2><span class="small muted" id="histCount"></span></div>
   <section class="card" id="hist" aria-label="Movimientos" data-t="movs"><p class="empty">Cargando…</p></section>
   <section class="card tcard desk-only" aria-label="Tabla de movimientos" data-t="movs">
     <div class="filters">
@@ -1009,19 +1015,19 @@ html.discreto :is(.fx .t .fsub .sub, .cam-mg, #devTit, #devHint, #qHint) { filte
   <div class="aside">
 
 
-  <div class="section-head" id="pagosHead" data-t="pagos"><h2>Próximos pagos</h2><span class="small muted">Toca «Pagué» al pagar</span></div>
+  <div class="section-head" data-kanji="払" id="pagosHead" data-t="pagos"><h2>Próximos pagos</h2><span class="small muted">Toca «Pagué» al pagar</span></div>
   <section class="card" id="pagos" aria-label="Próximos pagos" data-t="pagos"><p class="empty">Cargando…</p></section>
 
 
 
-  <div class="section-head" data-t="deudas"><h2>Tus deudas</h2><span class="small muted">En orden de ataque</span></div>
+  <div class="section-head" data-kanji="借" data-t="deudas"><h2>Tus deudas</h2><span class="small muted">En orden de ataque</span></div>
   <section class="card" id="debts" aria-label="Tus deudas" data-t="deudas"><p class="empty">Cargando…</p></section>
 
-  <div class="section-head" id="caminoHead" data-t="deudas" hidden><h2>Camino a cero</h2><span class="small muted" id="caminoSub"></span></div>
+  <div class="section-head" data-kanji="道" id="caminoHead" data-t="deudas" hidden><h2>Camino a cero</h2><span class="small muted" id="caminoSub"></span></div>
   <section class="card" id="camino" aria-label="Proyección para quedar sin deudas" data-t="deudas" hidden></section>
   </div>
   </div>
-  <div class="section-head" data-t="reportes"><h2>Reportes</h2></div>
+  <div class="section-head" data-kanji="表" data-t="reportes"><h2>Reportes</h2></div>
   <section id="rep" class="rep" data-t="reportes" aria-label="Reportes"></section>
 
   <footer class="pie">
@@ -2977,7 +2983,7 @@ html.discreto :is(.fx .t .fsub .sub, .cam-mg, #devTit, #devHint, #qHint) { filte
   // ---------- Actualización automática ----------
   // El ícono de inicio del iPhone guarda su propia copia de la página. Al abrir la app se compara esta versión
   // con la publicada en GitHub y, si cambió, se descarga la nueva y se recarga una sola vez.
-  const VERSION = '2026-11-03.72';
+  const VERSION = '2026-11-03.73';
   $('ver').textContent = 'Versión ' + VERSION;
   let revisadoEn = 0;
   async function revisarVersion() {
