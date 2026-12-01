@@ -854,12 +854,14 @@ html.discreto :is(.fx .t .fsub .sub, .cam-mg, #devTit, #devHint, #qHint) { filte
 @media (prefers-reduced-motion: reduce) { .tabs .raya { transition: none; } }
 /* .73 Kanji tenue detrás de cada título de sección (vuelve el toque japonés de antes de Tinta, más suave) y grano fino solo en las superficies grises (30 nov) */
 :is(.section-head, h2.glabel)[data-kanji] { position: relative; isolation: isolate; }
-:is(.section-head, h2.glabel)[data-kanji]::before { content: attr(data-kanji); position: absolute; z-index: -1; left: -6px; top: 50%; transform: translateY(-74%) rotate(-6deg);
+:is(.section-head, h2.glabel)[data-kanji]::before { content: attr(data-kanji); content: attr(data-kanji) / ""; position: absolute; z-index: -1; left: -6px; top: 50%; transform: translateY(-74%) rotate(-6deg);
   font-family: "Shippori Mincho B1", serif; font-weight: 800; font-size: 56px; line-height: 1; color: rgba(242,242,240,.06); pointer-events: none; }
 /* Solo donde hay fondo gris de verdad: en algo transparente el grano dibujaría un recuadro.
    .74: es una capa encima (::after) y no el fondo, para que los renglones con fondo propio (Movimientos, ✓, píldoras) queden parejos con la tarjeta */
-:root[data-paleta="tinta"] :is(.tile, #sobre, #fijos, #hist, #pagos, #debts, #camino, .sheet, .toast, #tabs)::after { content: ""; position: absolute; inset: 0; z-index: 2;
+:root[data-paleta="tinta"] :is(.tile, #sobre, #fijos, #hist, #pagos, #debts, #camino, .toast, #tabs)::after { content: ""; position: absolute; inset: 0; z-index: 2;
   border-radius: inherit; pointer-events: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%' height='100%' filter='url(%23n)'/%3E%3C/svg%3E") 0 0 / 160px 160px; }
+/* .75: los paneles se desplazan por dentro y la capa solo cubría lo visible; llevan el grano como fondo que baja con el contenido */
+:root[data-paleta="tinta"] .sheet { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%' height='100%' filter='url(%23n)'/%3E%3C/svg%3E"); background-size: 160px 160px; background-attachment: local; }
 </style>
 </head>
 <body data-tab="inicio">
@@ -2714,6 +2716,7 @@ html.discreto :is(.fx .t .fsub .sub, .cam-mg, #devTit, #devHint, #qHint) { filte
       if (!e.offsetParent || e.getBoundingClientRect().top > innerHeight) return;
       const p = partesCifra(e); if (!p) return;
       const fin = parseFloat(p[0].nodeValue.replace(/,/g, '') + p[1].textContent); if (!(fin > 0)) return;
+      if (/−|-/.test(e.textContent.split('$')[0])) return; // .75: un negativo no cuenta (mostraba «−$0.00» al empezar)
       const tarda = Math.min(i++, 8) * 40, c = { p, fin, raf: 0 }; contando.set(e, c); let t0 = 0;
       const paso = (now) => { if (!t0) t0 = now + tarda; const k = Math.max(0, Math.min(1, (now - t0) / 900));
         if (!p[0].isConnected) { contando.delete(e); return; }
@@ -2985,7 +2988,7 @@ html.discreto :is(.fx .t .fsub .sub, .cam-mg, #devTit, #devHint, #qHint) { filte
   // ---------- Actualización automática ----------
   // El ícono de inicio del iPhone guarda su propia copia de la página. Al abrir la app se compara esta versión
   // con la publicada en GitHub y, si cambió, se descarga la nueva y se recarga una sola vez.
-  const VERSION = '2026-11-03.74';
+  const VERSION = '2026-11-03.75';
   $('ver').textContent = 'Versión ' + VERSION;
   let revisadoEn = 0;
   async function revisarVersion() {
