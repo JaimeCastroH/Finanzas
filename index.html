@@ -836,13 +836,22 @@ html.discreto :is(.fx .t .fsub .sub, .cam-mg, #devTit, #devHint, #qHint) { filte
   #fab:active { scale: .92; }
   .tabs button:active { scale: .9; }
   :root[data-paleta="tinta"] .mini.chk.an-pop { animation: an-pop .3s ease both; background: #F2F2F0 !important; color: #0C0C0D !important; opacity: 1; }
-  .an-in { animation: an-tab .24s ease backwards; }
+  @keyframes an-cas { from { opacity: 0; transform: translateY(14px); filter: blur(6px); } to { opacity: 1; transform: none; filter: blur(0); } }
+  .an-in { animation: an-cas .5s cubic-bezier(.2, .8, .2, 1) backwards; animation-delay: calc(var(--i, 0) * 55ms); } /* .72: en cascada */
+  #rep .rb.an-crece { transition: height .7s cubic-bezier(.2, .8, .2, 1); transition-delay: calc(var(--i, 0) * 45ms); }
   .wtip { transition: left .7s cubic-bezier(.2, .8, .2, 1); }
 }
 /* .71 Etiqueta de la semana al pasarte y píldoras chicas en Deudas (29 nov) */
 :root[data-paleta="tinta"] .hero.bad::after { content: "Te pasaste esta semana"; }
 :root[data-paleta="tinta"] .hero.bad .wtip { visibility: hidden; }
 :root[data-paleta="tinta"] .debt .pill { height: auto; padding: 4px 10px; font-size: 12px; font-weight: 600; }
+/* .72 Rayita bajo la pestaña activa y ojo que oculta los montos con un círculo (30 nov) */
+.tabs .raya { position: absolute; top: 4px; left: 0; height: 2px; width: 18px; border-radius: 2px; background: var(--ink); pointer-events: none; opacity: 0;
+  transition: transform .45s cubic-bezier(.3, 1.4, .5, 1), opacity .2s; }
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+::view-transition-new(root) { animation: an-ojo .55s cubic-bezier(.4, 0, .2, 1); }
+@keyframes an-ojo { from { clip-path: circle(0 at var(--ox) var(--oy)); } to { clip-path: circle(var(--or) at var(--ox) var(--oy)); } }
+@media (prefers-reduced-motion: reduce) { .tabs .raya { transition: none; } }
 </style>
 </head>
 <body data-tab="inicio">
@@ -1211,10 +1220,25 @@ html.discreto :is(.fx .t .fsub .sub, .cam-mg, #devTit, #devHint, #qHint) { filte
   const espera = (ms) => new Promise((r) => setTimeout(r, ms));
   const salidas = new Map();
   const cajas = (raiz) => { const out = []; for (const e of raiz.children) { if (e.classList.contains('top') || e.hidden) continue; const d = getComputedStyle(e).display;
-    if (d === 'contents') out.push(...cajas(e)); else if (d !== 'none') out.push(e); } return out; };
+    if (d === 'none') continue; if (d === 'contents' || e.matches(ABRIR)) out.push(...cajas(e)); else out.push(e); } return out; };
+  const ABRIR = '.band, .side, .lower, .main-col, .aside, .duo, #rep, #hist, #pagos, #debts, #fijos'; // .72: se anima renglón por renglón
   let tabAnim = [];
-  const animarTab = () => { tabAnim.forEach((e) => e.classList.remove('an-in')); tabAnim = cajas($('app')); void document.body.offsetWidth; tabAnim.forEach((e) => e.classList.add('an-in'));
-    clearTimeout(animarTab.t); animarTab.t = setTimeout(() => { tabAnim.forEach((e) => e.classList.remove('an-in')); tabAnim = []; }, 320); };
+  // .72 Rayita que se desliza bajo la pestaña activa (la primera vez se pone sin animación).
+  const raya = document.createElement('span'); raya.className = 'raya'; raya.setAttribute('aria-hidden', 'true'); $('tabs').append(raya);
+  const moverRaya = (ya) => { const b = document.querySelector('#tabs [aria-current="page"]'); if (!b) { raya.style.opacity = '0'; return; }
+    const r = b.getBoundingClientRect(), t = $('tabs').getBoundingClientRect();
+    if (ya || !raya.style.opacity) raya.style.transition = 'none';
+    raya.style.opacity = '1'; raya.style.transform = 'translateX(' + (r.left - t.left + r.width / 2 - 9) + 'px)';
+    if (raya.style.transition) { void raya.offsetWidth; raya.style.transition = ''; } };
+  // .72: solo los renglones que se ven en pantalla, uno tras otro; las cifras grandes cuentan desde cero y en Reportes las barras crecen.
+  const animarTab = () => { tabAnim.forEach((e) => e.classList.remove('an-in'));
+    tabAnim = cajas($('app')).filter((e) => e.getBoundingClientRect().top < innerHeight); void document.body.offsetWidth;
+    tabAnim.forEach((e, i) => { e.style.setProperty('--i', Math.min(i, 12)); e.classList.add('an-in'); });
+    clearTimeout(animarTab.t); animarTab.t = setTimeout(() => { tabAnim.forEach((e) => e.classList.remove('an-in')); tabAnim = []; }, 1400);
+    contarCifras();
+    if (document.body.dataset.tab === 'reportes') { const bs = [...document.querySelectorAll('#rep .rb')], h = bs.map((b) => b.style.height);
+      bs.forEach((b, i) => { b.style.setProperty('--i', i); b.classList.add('an-crece'); b.style.transition = 'none'; b.style.height = '0'; });
+      void document.body.offsetWidth; bs.forEach((b, i) => { b.style.transition = ''; b.style.height = h[i]; }); } };
   const vivo = document.createElement('p'); vivo.className = 'sr-vivo'; vivo.setAttribute('aria-live', 'polite'); document.body.append(vivo); // .68
   const anunciarMes = () => { const b = document.querySelector('#rep .rmes b'), e = document.querySelector('#rep .rmes span'); vivo.textContent = b ? b.textContent + (e && e.textContent ? ', ' + e.textContent : '') : ''; };
   const marcandoFijo = new Set(); // .68: fijos con el ✓ tocado que aún no se anotan
@@ -1308,7 +1332,6 @@ html.discreto :is(.fx .t .fsub .sub, .cam-mg, #devTit, #devHint, #qHint) { filte
     if (t === 'pagos' || t === 'deudas') subPD = t;
     const otra = document.body.dataset.tab !== t;
     document.body.dataset.tab = t;
-    if (otra && MOV()) animarTab(); // .67; .68: anima las cajas visibles (en el teléfono los contenedores no tienen caja)
     const go = t === 'deudas' ? 'pagos' : t;
     document.querySelectorAll('#tabs [data-go]').forEach((b) => { if (b.dataset.go === go) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
     document.querySelectorAll('#pdSeg [data-sub]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.sub === t)));
@@ -1316,8 +1339,11 @@ html.discreto :is(.fx .t .fsub .sub, .cam-mg, #devTit, #devHint, #qHint) { filte
     if (gasAbierto && t !== 'pagos') { gasAbierto = false; renderFijos(true); dolares($('fijos')); } // .60
     if (t === 'inicio' && state.last) render();
     if (t === 'reportes') renderReportes();
+    if (otra && MOV()) animarTab(); // .67; .68: anima las cajas visibles; .72: al final, con todo ya dibujado
+    moverRaya();
   };
   document.querySelectorAll('#tabs [data-go]').forEach((b) => b.addEventListener('click', () => setTab(b.dataset.go === 'pagos' ? subPD : b.dataset.go)));
+  addEventListener('resize', () => moverRaya(true));
   document.querySelectorAll('#pdSeg [data-sub]').forEach((b) => b.addEventListener('click', () => setTab(b.dataset.sub)));
   $('close').addEventListener('click', closeSheet);
   $('scrim').addEventListener('click', closeSheet);
@@ -1912,7 +1938,12 @@ html.discreto :is(.fx .t .fsub .sub, .cam-mg, #devTit, #devHint, #qHint) { filte
     // Modo discreto
     const disc = (v) => { document.documentElement.classList.toggle('discreto', v); $('eyeBtn').setAttribute('aria-pressed', String(v)); $('eyeBtn').setAttribute('aria-label', v ? 'Mostrar montos' : 'Ocultar montos'); store.set('fj_discreto', v ? '1' : ''); };
     disc(store.get('fj_discreto') === '1');
-    $('eyeBtn').addEventListener('click', () => disc(!document.documentElement.classList.contains('discreto')));
+    // .72: al tocar el ojo, el cambio se abre en círculo desde el botón.
+    $('eyeBtn').addEventListener('click', () => { const v = !document.documentElement.classList.contains('discreto');
+      if (!MOV() || !document.startViewTransition) { disc(v); return; }
+      const r = $('eyeBtn').getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2, st = document.documentElement.style;
+      st.setProperty('--ox', x + 'px'); st.setProperty('--oy', y + 'px'); st.setProperty('--or', Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y)) + 'px');
+      const vt = document.startViewTransition(() => disc(!document.documentElement.classList.contains('discreto'))); [vt.ready, vt.finished, vt.updateCallbackDone].forEach((q) => q.catch(() => {})); });
     $('discretoIn').addEventListener('change', () => disc($('discretoIn').checked));
     // Face ID (WebAuthn del propio iPhone). Es un candado de pantalla: los datos siguen guardados en el teléfono.
     const b64 = (buf) => btoa(String.fromCharCode(...new Uint8Array(buf)));
@@ -2648,7 +2679,7 @@ html.discreto :is(.fx .t .fsub .sub, .cam-mg, #devTit, #devHint, #qHint) { filte
   }
 
   const renderBase = render;
-  render = function () { renderBase(); dolares(); cifrasVivas(); };
+  render = function () { pararConteo(); renderBase(); dolares(); cifrasVivas(); }; // .72: pararConteo deja las cifras en su valor antes de redibujar
 
   // ---------- .67 Cifras vivas ----------
   // Cuando una cifra principal cambia, corre del valor anterior al nuevo; al abrir la app las barras se llenan desde cero.
@@ -2661,6 +2692,28 @@ html.discreto :is(.fx .t .fsub .sub, .cam-mg, #devTit, #devHint, #qHint) { filte
   const pintarCifra = (e, v) => { if (!formaCifra(e)) return; const ch = e.childNodes;
     const c = Math.round(Math.abs(v) * 100), ent = Math.floor(c / 100);
     ch[0].nodeValue = c && v < 0 ? '−' : ''; ch[2].nodeValue = ent.toLocaleString('en-US'); ch[3].textContent = '.' + String(c % 100).padStart(2, '0'); };
+  // .72 Al abrir la app y al cambiar de pestaña, las cifras grandes que se ven suben desde cero. Si la app vuelve a dibujar, se cortan en su valor final.
+  const CUENTAN = '#weekLeft, .tile b, .ev b, .debt .amt, .rtot, .rcat .rv, .fbig b';
+  const contando = new Map();
+  const partesCifra = (e) => { const d = e.querySelector(':scope > .dl'), n = d && d.nextSibling, c = n && n.nextSibling;
+    return n && n.nodeType === 3 && /^\d{1,3}(,\d{3})*$/.test(n.nodeValue) && c && c.nodeType === 1 && c.classList.contains('ct') && /^\.\d\d$/.test(c.textContent) ? [n, c] : null; };
+  const ponerCifra = (p, v) => { const k = Math.round(v * 100); p[0].nodeValue = Math.floor(k / 100).toLocaleString('en-US'); p[1].textContent = '.' + String(k % 100).padStart(2, '0'); };
+  const pararConteo = () => { contando.forEach((c) => { cancelAnimationFrame(c.raf); ponerCifra(c.p, c.fin); }); contando.clear(); };
+  function contarCifras() {
+    pararConteo(); let i = 0;
+    document.querySelectorAll(CUENTAN).forEach((e) => {
+      const viva = vivas.get(e.id); if (viva && viva.raf) return;
+      if (!e.offsetParent || e.getBoundingClientRect().top > innerHeight) return;
+      const p = partesCifra(e); if (!p) return;
+      const fin = parseFloat(p[0].nodeValue.replace(/,/g, '') + p[1].textContent); if (!(fin > 0)) return;
+      const tarda = Math.min(i++, 8) * 40, c = { p, fin, raf: 0 }; contando.set(e, c); let t0 = 0;
+      const paso = (now) => { if (!t0) t0 = now + tarda; const k = Math.max(0, Math.min(1, (now - t0) / 900));
+        if (!p[0].isConnected) { contando.delete(e); return; }
+        ponerCifra(p, fin * (1 - Math.pow(1 - k, 4)));
+        if (k < 1) c.raf = requestAnimationFrame(paso); else contando.delete(e); };
+      ponerCifra(p, 0); c.raf = requestAnimationFrame(paso);
+    });
+  }
   let barrasListas = false;
   function cifrasVivas() {
     const mov = MOV();
@@ -2676,7 +2729,8 @@ html.discreto :is(.fx .t .fsub .sub, .cam-mg, #devTit, #devHint, #qHint) { filte
       reg.ahora = de; pintarCifra(e, de); reg.raf = requestAnimationFrame(paso);
     });
     if (!barrasListas && state.cfg) {
-      barrasListas = true; if (!mov) return;
+      barrasListas = true; moverRaya(true); if (!mov) return;
+      animarTab(); // .72: al abrir, la misma entrada que al cambiar de pestaña
       const bs = [...document.querySelectorAll('#wFill, #eFill, #sBar, .prog span, .fprog span, .cam-bar span')].filter((b) => b.style.width);
       const w = bs.map((b) => b.style.width);
       const ts = ['eTip'].map((id) => $(id)).filter((x) => x && x.style.left && x.offsetWidth), tl = ts.map((x) => x.style.left);
@@ -2923,7 +2977,7 @@ html.discreto :is(.fx .t .fsub .sub, .cam-mg, #devTit, #devHint, #qHint) { filte
   // ---------- Actualización automática ----------
   // El ícono de inicio del iPhone guarda su propia copia de la página. Al abrir la app se compara esta versión
   // con la publicada en GitHub y, si cambió, se descarga la nueva y se recarga una sola vez.
-  const VERSION = '2026-11-03.71';
+  const VERSION = '2026-11-03.72';
   $('ver').textContent = 'Versión ' + VERSION;
   let revisadoEn = 0;
   async function revisarVersion() {
