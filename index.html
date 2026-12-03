@@ -862,6 +862,18 @@ html.discreto :is(.fx .t .fsub .sub, .cam-mg, #devTit, #devHint, #qHint) { filte
   border-radius: inherit; pointer-events: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%' height='100%' filter='url(%23n)'/%3E%3C/svg%3E") 0 0 / 160px 160px; }
 /* .75: los paneles se desplazan por dentro y la capa solo cubría lo visible; llevan el grano como fondo que baja con el contenido */
 :root[data-paleta="tinta"] .sheet { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%' height='100%' filter='url(%23n)'/%3E%3C/svg%3E"); background-size: 160px 160px; background-attachment: local; }
+/* .77: buscador de Movimientos, pregunta de cobro fijo y deudas en cero */
+.hbusca { display: flex; align-items: center; gap: 8px; background: var(--m-chip, #1B1B1D); border-radius: 14px; height: 44px; padding: 0 14px; margin: 0 0 12px; }
+.hbusca svg { width: 18px; height: 18px; fill: none; stroke: var(--muted); stroke-width: 2; stroke-linecap: round; flex: none; }
+.hbusca input { flex: 1; min-width: 0; height: auto; background: none; border: 0; outline: 0; box-shadow: none; color: var(--ink); font: inherit; font-size: 16px; padding: 0; margin: 0; }
+.hbusca input::placeholder { color: var(--muted); }
+.hbusca button { font: inherit; font-size: 13px; color: var(--muted); background: none; border: 0; padding: 8px 0 8px 8px; cursor: pointer; }
+@media (min-width: 1000px) { .hbusca { display: none; } } /* en computadora busca la tabla */
+.hres { display: flex; justify-content: space-between; gap: 12px; margin: 0 0 8px; font-size: 13px; color: var(--muted); }
+.hres b { color: var(--ink); font-weight: 600; }
+.bfijo { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 10px 0 2px; font-size: 14px; }
+.dcero { display: flex; width: 100%; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 0 4px; background: none; border: 0; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.dcero .t { display: flex; flex-direction: column; gap: 2px; min-width: 0; } .dcero .n { font-size: 15px; } .dcero .s, .dcero .v { font-size: 13px; color: var(--muted); }
 </style>
 </head>
 <body data-tab="inicio">
@@ -963,6 +975,7 @@ html.discreto :is(.fx .t .fsub .sub, .cam-mg, #devTit, #devHint, #qHint) { filte
     </div>
     <div class="prog"><span id="sBar"></span></div>
     <p class="sfoot" id="sFoot"></p>
+    <p class="sfoot" id="sVenta" hidden></p>
   </section>
   <form class="card" id="ajForm" data-t="inicio" hidden novalidate>
     <div class="row"><h2>Ajustar con el banco</h2><button class="close" type="button" id="ajClose" aria-label="Cerrar">×</button></div>
@@ -1000,6 +1013,7 @@ html.discreto :is(.fx .t .fsub .sub, .cam-mg, #devTit, #devHint, #qHint) { filte
   <section class="card" id="fijos" aria-label="Gastos fijos del mes" data-t="pagos" hidden></section>
 
   <div class="section-head" data-kanji="記" data-t="movs"><h2>Movimientos</h2><span class="small muted" id="histCount"></span></div>
+  <label class="hbusca" data-t="movs"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><input type="text" id="hQ" placeholder="Buscar comercio, nota o monto" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search" aria-label="Buscar en movimientos"><button type="button" id="hQx" hidden>Borrar</button></label>
   <section class="card" id="hist" aria-label="Movimientos" data-t="movs"><p class="empty">Cargando…</p></section>
   <section class="card tcard desk-only" aria-label="Tabla de movimientos" data-t="movs">
     <div class="filters">
@@ -1827,6 +1841,10 @@ html.discreto :is(.fx .t .fsub .sub, .cam-mg, #devTit, #devHint, #qHint) { filte
       f.className = 'sfoot srow ' + (ok ? 'ok' : 'bad');
       f.replaceChildren(el('span', null, (ok ? 'Sobran al ' : 'Faltan al ') + short(a.proy.D)), el('b', null, (ok ? '+' : '−') + fmt0(Math.abs(a.proy.saldo))));
     } else f.textContent = '';
+    // .77: cuánto sobra (o falta) si se vende lo que dice Config → venta. Se borra la clave cuando ya se vendió.
+    const v = state.cfg.venta, sv = $('sVenta'); sv.hidden = !(a.proy && v);
+    if (a.proy && v) { const r = a.proy.saldo + num(v.monto), ok = r >= 0; sv.className = 'sfoot srow ' + (ok ? 'ok' : 'bad');
+      sv.replaceChildren(el('span', null, 'Vendiendo ' + (v.que || 'el carro') + ' en ' + fmt0(num(v.monto))), el('b', null, (ok ? '+' : '−') + fmt0(Math.abs(r)))); }
   }
   function proyeccion(c, hastaD) {
     const cfg = state.cfg; const t = today();
@@ -2016,6 +2034,15 @@ html.discreto :is(.fx .t .fsub .sub, .cam-mg, #devTit, #devHint, #qHint) { filte
   const deudaDeComercio = (com) => { const c = String(com || '').toUpperCase(), m = (state.cfg && state.cfg.pagos_sms) || {}; const k = Object.keys(m).find((x) => c.includes(x.toUpperCase())); return k ? m[k] : null; };
   // Fila del calendario de pagos que cuadra con ese pago (misma deuda, mismo monto, todavía sin pagar).
   const pagoDelCalendario = (deuda, monto) => (((state.cfg && state.cfg.pagos) || []).find((p) => !state.movs.some((m) => m.pago_id === p.id) && (p.partes || []).some((x) => x.a === deuda && Math.abs(num(x.monto) - monto) < 0.01)) || {}).id;
+  // .77: cobro fijo sin marcar (de este mes o del pasado) con el mismo monto que un cobro por clasificar.
+  const fijoDelCobro = (m) => { const cfg = state.cfg || {}, d = parse(m.fecha || today());
+    for (const k of [0, -1]) { const ms = iso(new Date(d.getFullYear(), d.getMonth() + k, 1)).slice(0, 7);
+      if (cfg.fijos_desde && ms < cfg.fijos_desde) continue;
+      const f = (cfg.fijos || []).find((f) => f.id && (!f.desde || ms >= f.desde) && (!f.hasta || ms <= f.hasta) && Math.abs(num(f.monto) - num(m.monto)) < 0.005 && !state.movs.some((x) => x.pago_id === 'fijo-' + f.id + '-' + ms));
+      if (f) return { f, ms }; }
+    return null; };
+  let cerosAbiertos = false; // .77: renglón «N en cero» de Deudas abierto
+  const CERRABLES = ['amex_rev', 'amex_ole', 'siman', 'atl_cuotas', 'prestamo']; // deudas que se cierran (las tarjetas de uso diario no)
   const bandejaMedio = new Map(); // .60: tarjeta elegida en «Por clasificar» mientras no se clasifica
   const bandejaAbono = new Map(); // .69: la casilla «Ya lo aboné» si la cambiaste a mano (la lista se redibuja cada 30 s)
   function renderBandeja() {
@@ -2072,8 +2099,24 @@ html.discreto :is(.fx .t .fsub .sub, .cam-mg, #devTit, #devHint, #qHint) { filte
         });
         chips.append(bp);
       }
+      const fc = deuda ? null : fijoDelCobro(m); let fq = null; // .77
+      if (fc) {
+        const mesF = MESES[parse(fc.ms + '-01').getMonth()];
+        fq = el('div', 'bfijo'); const bf = el('button', 'mini', 'Sí, cobro fijo'); bf.type = 'button';
+        bf.setAttribute('aria-label', 'Sí, es ' + fc.f.nombre + ' de ' + mesF + ': cobro fijo ' + fmt(num(m.monto)));
+        bf.addEventListener('click', async () => {
+          if (!db) return;
+          const medio = medioSel ? (medioSel.value || fc.f.medio || '') : m.medio;
+          if (!medio || medio === 'sms') { medioSel.focus(); return; }
+          const doc = limpiar({ tipo: 'gasto', categoria: 'fijo', medio, monto: num(m.monto), fecha: m.fecha, pago_id: 'fijo-' + fc.f.id + '-' + fc.ms, nota: fc.f.nombre, creado: m.creado, editado: new Date().toISOString() });
+          const qs = [await db.doc('movs/' + m.id).set(doc)];
+          if (medio === 'visa' && abonoCb && abonoCb.checked) qs.push(await db.collection('movs').add({ tipo: 'pago', a: 'visa', monto: num(m.monto), fecha: today(), nota: 'Abono de compras con Visa', creado: new Date().toISOString() }));
+          avisoDeshacer(fc.f.nombre + ': cobro fijo ' + fmt(num(m.monto)) + (qs.length > 1 ? ' · abonado' : ''), qs);
+        });
+        fq.append(el('span', null, '¿Es ' + fc.f.nombre + ' de ' + mesF + '?'), bf);
+      }
       for (const [id, lbl] of opts) {
-        const b = el('button', id === sug && !deuda ? 'sug' : null, lbl); b.type = 'button'; b.setAttribute('aria-label', lbl + ': ' + (m._comercio || 'cobro') + ' ' + fmt(num(m.monto)));
+        const b = el('button', id === sug && !deuda && !fc ? 'sug' : null, lbl); b.type = 'button'; b.setAttribute('aria-label', lbl + ': ' + (m._comercio || 'cobro') + ' ' + fmt(num(m.monto)));
         b.addEventListener('click', async () => {
           if (!db) return;
           const medio = medioSel ? medioSel.value : m.medio;
@@ -2085,7 +2128,7 @@ html.discreto :is(.fx .t .fsub .sub, .cam-mg, #devTit, #devHint, #qHint) { filte
         });
         chips.append(b);
       }
-      box.append(top, chips, pie); return box;
+      box.append(top, ...(fq ? [fq] : []), chips, pie); return box;
     }));
   }
   function renderFijos(force) {
@@ -2328,6 +2371,10 @@ html.discreto :is(.fx .t .fsub .sub, .cam-mg, #devTit, #devHint, #qHint) { filte
   }
   [fMes, fTipo].forEach((x) => x.addEventListener('change', () => { renderTabla(sortedMovs()); dolares(); }));
   fQ.addEventListener('input', () => { renderTabla(sortedMovs()); dolares(); });
+  { let tq = 0; const hQ = $('hQ'); // .77: buscador del teléfono
+    hQ.addEventListener('input', () => { clearTimeout(tq); tq = setTimeout(render, 150); });
+    hQ.addEventListener('keydown', (e) => { if (e.key === 'Enter') hQ.blur(); if (e.key === 'Escape' && hQ.value) { hQ.value = ''; render(); } });
+    $('hQx').addEventListener('click', () => { hQ.value = ''; render(); hQ.focus(); }); }
   // Devoluciones debajo de un gasto, con «Tu parte» (se usa en Movimientos y en la tarjeta de la semana).
   function bloqueDevs(m, lista) {
     const devs = m.tipo === 'gasto' ? lista.filter((d) => esDev(d) && d.a === m.id) : [];
@@ -2596,7 +2643,7 @@ html.discreto :is(.fx .t .fsub .sub, .cam-mg, #devTit, #devHint, #qHint) { filte
     $('tDeuda').textContent = fmt(c.debts.reduce((s, d) => s + Math.max(0, d.saldo), 0));
 
     // Deudas
-    $('debts').replaceChildren(...c.debts.slice().sort((a, b) => (a.orden || 9) - (b.orden || 9)).map((d) => {
+    const filaDeuda = (d) => {
       const w = el('div', 'debt');
       const left = el('div'); left.append(el('div', 'name', d.nombre), el('div', 'rate', d.detalle || ''));
       if (d.ultimo || d.proximo) {
@@ -2612,7 +2659,19 @@ html.discreto :is(.fx .t .fsub .sub, .cam-mg, #devTit, #devHint, #qHint) { filte
       const ref = Math.max(num(d.saldo_base), d.saldo, 0.01);
       const bar = el('div', 'prog'); const s = el('span'); s.style.width = Math.max(0, Math.min(100, (1 - Math.max(0, d.saldo) / ref) * 100)) + '%'; bar.append(s);
       w.append(left, right, bar); return w;
-    }));
+    };
+    // .77: las deudas que ya se cerraron van juntas en un renglón que se abre (si son dos o más).
+    const dOrd = c.debts.slice().sort((a, b) => (a.orden || 9) - (b.orden || 9));
+    const enCero = (d) => d.saldo <= 0.004 && CERRABLES.includes(d.id), ceros = dOrd.filter(enCero), juntar = ceros.length >= 2;
+    const filas = dOrd.filter((d) => !juntar || !enCero(d)).map(filaDeuda);
+    if (juntar) {
+      const b = el('button', 'dcero'); b.type = 'button'; b.setAttribute('aria-expanded', String(cerosAbiertos));
+      const tx = el('span', 't'); tx.append(el('span', 'n', ceros.length + ' en cero'), el('span', 's', ceros.map((d) => d.nombre.replace(/\s*\(.*?\)|\s*extrafinanciamiento/gi, '')).join(', ')));
+      b.append(tx, el('span', 'v', cerosAbiertos ? 'Ocultar ▴' : 'Ver ▾'));
+      b.addEventListener('click', () => { cerosAbiertos = !cerosAbiertos; render(); });
+      filas.push(b, ...(cerosAbiertos ? ceros.map(filaDeuda) : []));
+    }
+    $('debts').replaceChildren(...filas);
 
     // Punto ámbar en la pestaña 払 y en «Deudas» del selector mientras falte anotar el interés real de algún corte.
     const faltaInt = c.debts.some((d) => d.ultimo && !d.ultimo.real && d.estimado > 0.004);
@@ -2622,7 +2681,7 @@ html.discreto :is(.fx .t .fsub .sub, .cam-mg, #devTit, #devHint, #qHint) { filte
     if (segD) { segD.classList.toggle('aviso', faltaInt); segD.setAttribute('aria-label', faltaInt ? 'Deudas: falta anotar un interés' : 'Deudas'); }
 
     renderCamino(c);
-    const IDS = ['amex_rev', 'amex_ole', 'siman', 'atl_cuotas', 'prestamo'].filter((id) => c.debts.some((x) => x.id === id)); // .62: con el préstamo
+    const IDS = CERRABLES.filter((id) => c.debts.some((x) => x.id === id)); // .62: con el préstamo
     const cerr = IDS.filter((id) => { const d = c.debts.find((x) => x.id === id); return d && d.saldo <= 0.004; }).length;
     { const cam = $('camino'); if (!cam.hidden) { const r = el('div', 'cerr'); const segs = el('div', 'cerr-s');
       IDS.forEach((id, i) => segs.append(el('i', i < cerr ? 'on' : null)));
@@ -2642,6 +2701,18 @@ html.discreto :is(.fx .t .fsub .sub, .cam-mg, #devTit, #devHint, #qHint) { filte
     histDias = Math.max(1, Math.min(histDias, fechas.length));
     const visibles = new Set(fechas.slice(0, histDias));
     const diaTxt = (f) => f === t ? 'Hoy' : f === ayer ? 'Ayer' : DIAS[parse(f).getDay()].slice(0, 3) + ' ' + short(f);
+    // .77: con algo en el buscador se ven todos los que coinciden (sin «Ver el …»), por día, con lo gastado.
+    const hq = $('hQ').value.trim().toLowerCase(); $('hQx').hidden = !hq;
+    if (hq) {
+      const qn = hq.replace(/[$,\s]/g, ''), esNum = /^\d+(\.\d*)?$/.test(qn);
+      const hall = list.filter((m) => { const D = desc(m); return [D.what, D.tipoLbl, D.medio, D.nota, m._comercio, m.concepto].join(' ').toLowerCase().includes(hq) || (esNum && (qn.includes('.') ? num(m.monto).toFixed(2).startsWith(qn) : String(Math.trunc(num(m.monto))) === qn)); });
+      const gastado = round2(hall.filter((m) => m.tipo === 'gasto').reduce((a, m) => a + num(m.monto), 0));
+      const res = el('p', 'hres'); res.append(el('span', null, hall.length ? hall.length + (hall.length === 1 ? ' resultado' : ' resultados') : 'Nada coincide con «' + $('hQ').value.trim() + '»'));
+      if (gastado > 0) { const g = el('span', null, 'Gastado '); g.append(el('b', null, fmt(gastado))); res.append(g); }
+      const out = [res]; let lf = null;
+      hall.forEach((m) => { if (m.fecha !== lf) { lf = m.fecha; out.push(el('div', 'daygrp', diaTxt(m.fecha) + (m.fecha.slice(0, 4) !== t.slice(0, 4) ? ' ' + m.fecha.slice(0, 4) : ''))); } out.push(rowFor(m)); });
+      h.replaceChildren(...out); return;
+    }
     const conPadre = new Set(list.filter((d) => esDev(d) && list.some((g) => g.id === d.a && visibles.has(g.fecha))).map((d) => d.id));
     list.filter((m) => visibles.has(m.fecha) && !conPadre.has(m.id)).forEach((m) => {
       if (m.fecha !== lastF) { lastF = m.fecha; out.push(el('div', 'daygrp', diaTxt(m.fecha))); }
@@ -2668,7 +2739,7 @@ html.discreto :is(.fx .t .fsub .sub, .cam-mg, #devTit, #devHint, #qHint) { filte
 
   // ---------- Signo de dólar en rojo ----------
   // Los montos se escriben como texto; aquí se envuelve el "$" en un span para pintarlo.
-  const CON_DOLAR = '#weekLeft, #tCuenta, #sVal, #tAhorro, #tDeuda, .pay .r b, .fx .r b, .debt .amt, .mov .v, .tcard td.n, .sfoot.srow b, .cerr .intv, #pvVal, .fbig b, .bx .top b, .devln .v, .rdet b';
+  const CON_DOLAR = '#weekLeft, #tCuenta, #sVal, #tAhorro, #tDeuda, .pay .r b, .fx .r b, .debt .amt, .mov .v, .tcard td.n, .sfoot.srow b, .cerr .intv, #pvVal, .fbig b, .bx .top b, .devln .v, .rdet b, .hres b';
   function dolares(root) {
     (root || document).querySelectorAll(CON_DOLAR).forEach((e) => {
       if (e.querySelector('.dl') || !e.textContent.includes('$')) return;
@@ -2805,6 +2876,7 @@ html.discreto :is(.fx .t .fsub .sub, .cam-mg, #devTit, #devHint, #qHint) { filte
       cargos: (() => { try { const x = JSON.parse(c.cargos || '{}'); return x && typeof x === 'object' ? x : {}; } catch (e) { return {}; } })(),
       intereses: (() => { try { const x = JSON.parse(c.intereses || '{}'); return x && typeof x === 'object' ? x : {}; } catch (e) { return {}; } })(),
       fijos: (() => { try { const f = JSON.parse(c.fijos || '[]'); return Array.isArray(f) ? f : []; } catch (e) { return []; } })(),
+      venta: (() => { try { const x = JSON.parse(c.venta || 'null'); return x && num(x.monto) > 0 ? x : null; } catch (e) { return null; } })(), // .77: {"que":"el Civic","monto":6200}
       ahorro_pausa: (() => { try { const x = JSON.parse(c.ahorro_pausa || 'null'); return x && x.desde && x.hasta ? x : null; } catch (e) { return null; } })(),
       quincena_plan: { vacaciones: num(c.quincena_vacaciones), deuda: num(c.quincena_deuda), nota_deuda: c.nota_deuda || '' },
       ahorro_base: num(c.ahorro_base), ahorro_tasa: num(c.ahorro_tasa), ahorro_fecha: c.ahorro_fecha,
@@ -3019,7 +3091,7 @@ html.discreto :is(.fx .t .fsub .sub, .cam-mg, #devTit, #devHint, #qHint) { filte
   // ---------- Actualización automática ----------
   // El ícono de inicio del iPhone guarda su propia copia de la página. Al abrir la app se compara esta versión
   // con la publicada en GitHub y, si cambió, se descarga la nueva y se recarga una sola vez.
-  const VERSION = '2026-11-03.76';
+  const VERSION = '2026-11-03.77';
   $('ver').textContent = 'Versión ' + VERSION;
   let revisadoEn = 0;
   async function revisarVersion() {
