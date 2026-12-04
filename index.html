@@ -3091,15 +3091,23 @@ html.discreto :is(.fx .t .fsub .sub, .cam-mg, #devTit, #devHint, #qHint) { filte
   // ---------- Actualización automática ----------
   // El ícono de inicio del iPhone guarda su propia copia de la página. Al abrir la app se compara esta versión
   // con la publicada en GitHub y, si cambió, se descarga la nueva y se recarga una sola vez.
-  const VERSION = '2026-11-03.77';
+  const VERSION = '2026-11-03.78';
   $('ver').textContent = 'Versión ' + VERSION;
   let revisadoEn = 0;
   async function revisarVersion() {
     try {
-      if (Date.now() - revisadoEn < 120000) return; revisadoEn = Date.now(); // .60: como mucho una vez cada 2 minutos (descarga toda la app)
+      if (Date.now() - revisadoEn < 120000) return; revisadoEn = Date.now(); // .60: como mucho una vez cada 2 minutos
+      // .78: primero se pregunta solo la huella de la página publicada (unos bytes). Si es la misma de la última vez
+      // que se comprobó esta versión, no se baja la app completa (160 KB que competían con la lectura de la hoja).
+      let huella = '';
+      try { const ac = new AbortController(); const t = setTimeout(() => ac.abort(), 10000);
+        const h = await fetch(location.pathname + '?nocache=' + Date.now(), { method: 'HEAD', cache: 'no-store', signal: ac.signal }).finally(() => clearTimeout(t));
+        if (h.ok) huella = (h.headers.get('etag') || '') + '|' + (h.headers.get('last-modified') || ''); } catch (e) { return; }
+      if (huella.length > 1 && huella === store.get('fj_huella') && store.get('fj_huella_v') === VERSION) return;
       const r = await conTiempo(location.pathname + '?nocache=' + Date.now(), { cache: 'no-store' });
       const html = await r.text();
       const m = html.match(/const VERSION = '([^']+)'/);
+      if (m && m[1] === VERSION && huella.length > 1) { store.set('fj_huella', huella); store.set('fj_huella_v', VERSION); }
       if (!m || m[1] === VERSION) return;
       const abierto = !$('sheet').hidden || !$('ajustes').hidden || !!$('gasMonto') || ['qForm', 'ajForm', 'ahForm'].some((id) => !$(id).hidden);
       if (abierto) return; // se actualiza la próxima vez, para no borrar lo que estás escribiendo
