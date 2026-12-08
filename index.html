@@ -1048,6 +1048,19 @@ html, body { overscroll-behavior-y: none; }
 .hero .semp b { color: #F2F2F0; font-weight: 600; }
 html.discreto :is(.hero .semp b, .cama .de) { filter: blur(7px); }
 @media (prefers-reduced-motion: reduce) { .lpa, .lpcopia, .lpmenu, #app, .jal { transition: none; } }
+/* ===== .83 · Movimientos por semana: un renglón por semana con sus fechas, cuántos movimientos y lo gastado; se abre con un toque ===== */
+#hist .semh { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; margin: 14px 0 0; padding: 14px 0 4px; border: 0; border-top: 1px solid #1E1E20; background: none; color: #F2F2F0; font: inherit; text-align: left; cursor: pointer; }
+#hist .semh:first-child { margin-top: 0; padding-top: 2px; border-top: 0; }
+#hist .semh[aria-expanded="false"] { padding-bottom: 0; }
+#hist .semh .st { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+#hist .semh .st b { font-size: 16px; font-weight: 600; }
+#hist .semh .st span { font-size: 12.5px; color: #808085; }
+#hist .semh .sv { display: flex; align-items: center; gap: 10px; flex: none; }
+#hist .semh .sv b { font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; }
+#hist .semh .sv i { font-style: normal; font-size: 12px; color: #808085; transition: transform .2s; }
+#hist .semh[aria-expanded="true"] .sv i { transform: rotate(180deg); }
+#hist .semh + .dg { margin-top: 14px; }
+html.discreto #hist .semh .sv b { filter: blur(7px); }
 </style>
 </head>
 <body data-tab="inicio">
@@ -2245,12 +2258,11 @@ html.discreto :is(.hero .semp b, .cama .de) { filter: blur(7px); }
     });
   }
 
-  // .79: Movimientos muestra los días seguidos. Se dibujan de 30 en 30: al acercarte al final se agregan 30 más.
-  // Sin IntersectionObserver (iPhone muy viejo) se dibujan todos.
-  const obsHist = 'IntersectionObserver' in window ? new IntersectionObserver((es) => {
-    if (!es.some((x) => x.isIntersecting) || document.body.dataset.tab !== 'movs') return;
-    obsHist.disconnect(); histDias += 30; render(); }, { rootMargin: '600px 0px' }) : null;
-  let histDias = obsHist ? 30 : 1e9; // días que se dibujan en Movimientos (teléfono)
+  // .83: Movimientos va por semanas, de lunes a domingo como el límite de Inicio (antes, desde la .79, todos los días seguidos).
+  // La semana actual viene abierta, y la pasada también si en la actual hay menos de 6 movimientos. Las demás muestran
+  // sus fechas, cuántos movimientos tienen y lo gastado, y se abren con un toque. Lo que abres o cierras se recuerda mientras la app siga abierta.
+  const semAbiertas = new Map();
+  let semTocada = null; // semana que se acaba de abrir o cerrar: recupera el foco y, si se abrió, sus renglones entran uno tras otro
   // ---------- Gastos fijos del mes + gasolina ----------
   let gasAbierto = false;
   const normCom = (x) => String(x || '').toUpperCase().replace(/[^A-Z0-9Ñ ]/g, ' ').replace(/\s+/g, ' ').trim();
@@ -3192,10 +3204,12 @@ html.discreto :is(.hero .semp b, .cama .de) { filter: blur(7px); }
     $('histCount').textContent = list.length ? list.length + (list.length === 1 ? ' movimiento' : ' movimientos') : '';
     const h = $('hist');
     if (!list.length) { h.replaceChildren(emptyP('Todavía no hay movimientos. Toca + para anotar el primero.')); return; }
-    // .79: en el teléfono se ven los días seguidos (de 30 en 30), cada uno con lo que gastaste ese día.
+    // .83: por semanas; dentro de cada semana abierta, los días con lo que gastaste ese día (desde la .79).
     const out = []; let lastF = null; const ayer = addDays(t, -1);
-    const fechas = [...new Set(list.map((m) => m.fecha))];
-    const visibles = new Set(fechas.slice(0, histDias));
+    const lunes = (f) => addDays(f, -((parse(f).getDay() + 6) % 7)), ws0 = weekStart(), wsAnt = addDays(ws0, -7);
+    const cuantos = new Map(); list.forEach((m) => { const w = lunes(m.fecha); cuantos.set(w, (cuantos.get(w) || 0) + 1); });
+    const abierta = (w) => (semAbiertas.has(w) ? semAbiertas.get(w) : w >= ws0 || (w === wsAnt && (cuantos.get(ws0) || 0) < 6));
+    const visibles = new Set(list.filter((m) => abierta(lunes(m.fecha))).map((m) => m.fecha));
     const diaTxt = (f) => (f === t ? 'Hoy' : f === ayer ? 'Ayer' : DIAS[parse(f).getDay()].slice(0, 3) + ' ' + short(f)) + (f.slice(0, 4) !== t.slice(0, 4) ? ' ' + f.slice(0, 4) : '');
     // .77: con algo en el buscador se ven todos los que coinciden (sin «Ver el …»), por día, con lo gastado.
     const hq = $('hQ').value.trim().toLowerCase(); $('hQx').hidden = !hq;
@@ -3214,17 +3228,36 @@ html.discreto :is(.hero .semp b, .cama .de) { filter: blur(7px); }
     const porId = new Map(list.map((m) => [m.id, m])), gastoDia = new Map();
     list.forEach((m) => { const g = m.tipo === 'gasto' ? m : esDev(m) ? porId.get(m.a) : null; if (!g || g.tipo !== 'gasto') return;
       gastoDia.set(g.fecha, (gastoDia.get(g.fecha) || 0) + (g === m ? 1 : -1) * num(m.monto)); });
-    list.filter((m) => visibles.has(m.fecha) && !conPadre.has(m.id)).forEach((m) => {
+    const gastoSem = new Map(); gastoDia.forEach((v, f) => { const w = lunes(f); gastoSem.set(w, (gastoSem.get(w) || 0) + v); });
+    const rango = (w) => { const f = addDays(w, 6), a = parse(w), b = parse(f), y = b.getFullYear() !== parse(t).getFullYear() ? ' ' + b.getFullYear() : '';
+      return (a.getMonth() === b.getMonth() ? a.getDate() : short(w)) + ' – ' + short(f) + y; };
+    const nuevos = []; let lastW = null, tocado = null;
+    list.filter((m) => !conPadre.has(m.id)).forEach((m) => {
+      const w = lunes(m.fecha);
+      if (w !== lastW) { lastW = w; lastF = null;
+        const ab = abierta(w), n = cuantos.get(w) || 0, b = el('button', 'semh'); b.type = 'button'; b.setAttribute('aria-expanded', String(ab));
+        const titulo = w === ws0 ? 'Esta semana' : w === wsAnt ? 'Semana pasada' : rango(w);
+        const st = el('span', 'st'); st.append(el('b', null, titulo), el('span', null, (w === ws0 || w === wsAnt ? rango(w) + ' · ' : '') + n + (n === 1 ? ' movimiento' : ' movimientos')));
+        const sv = el('span', 'sv'), tt = round2(gastoSem.get(w) || 0); if (tt > 0.004) sv.append(el('b', null, fmt(tt)));
+        const fl = el('i', null, '▾'); fl.setAttribute('aria-hidden', 'true'); sv.append(fl); b.append(st, sv);
+        b.setAttribute('aria-label', titulo + ', ' + n + (n === 1 ? ' movimiento' : ' movimientos') + (tt > 0.004 ? ', gastado ' + fmt(tt) : ''));
+        b.addEventListener('click', () => { semAbiertas.set(w, !ab); semTocada = w; render(); });
+        if (w === semTocada) tocado = b;
+        out.push(b); }
+      if (!visibles.has(m.fecha)) return;
+      const nv = w === semTocada && abierta(w) ? nuevos : null;
       if (m.fecha !== lastF) { lastF = m.fecha;
         const g = el('div', 'daygrp dg'); g.append(el('span', null, diaTxt(m.fecha)));
         const tt = round2(gastoDia.get(m.fecha) || 0); if (tt > 0.004) g.append(el('span', 'dtot', fmt(tt)));
-        out.push(g); }
-      out.push(rowFor(m));
-      const dv = bloqueDevs(m, list); if (dv) out.push(dv);
+        out.push(g); if (nv) nv.push(g); }
+      const r = rowFor(m); out.push(r); if (nv) nv.push(r);
+      const dv = bloqueDevs(m, list); if (dv) { out.push(dv); if (nv) nv.push(dv); }
     });
-    const fin = obsHist && fechas.length > histDias ? el('div', 'hfin') : null; if (fin) out.push(fin);
     h.replaceChildren(...out);
-    if (obsHist) { obsHist.disconnect(); if (fin) obsHist.observe(fin); }
+    if (semTocada) { semTocada = null;
+      if (tocado) tocado.focus({ preventScroll: true });
+      if (MOV() && nuevos.length) { nuevos.forEach((e, i) => { e.style.setProperty('--i', Math.min(i, 12)); e.classList.add('an-in'); });
+        setTimeout(() => nuevos.forEach((e) => e.classList.remove('an-in')), 1400); } }
   }
 
   // ---------- Signo de dólar en rojo ----------
@@ -3566,7 +3599,7 @@ html.discreto :is(.hero .semp b, .cama .de) { filter: blur(7px); }
   // ---------- Actualización automática ----------
   // El ícono de inicio del iPhone guarda su propia copia de la página. Al abrir la app se compara esta versión
   // con la publicada en GitHub y, si cambió, se descarga la nueva y se recarga una sola vez.
-  const VERSION = '2026-11-03.82';
+  const VERSION = '2026-11-03.83';
   $('ver').textContent = 'Versión ' + VERSION;
   let revisadoEn = 0;
   async function revisarVersion() {
