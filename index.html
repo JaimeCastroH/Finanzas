@@ -849,10 +849,7 @@ html.discreto :is(.fx .t .fsub .sub, .cam-mg, #devTit, #devHint, #qHint) { filte
 ::view-transition-new(root) { animation: an-ojo .55s cubic-bezier(.4, 0, .2, 1); }
 @keyframes an-ojo { from { clip-path: circle(0 at var(--ox) var(--oy)); } to { clip-path: circle(var(--or) at var(--ox) var(--oy)); } }
 @media (prefers-reduced-motion: reduce) { .tabs .raya { transition: none; } }
-/* .73 Kanji tenue detrás de cada título de sección (vuelve el toque japonés de antes de Tinta, más suave) y grano fino solo en las superficies grises (30 nov) */
-:is(.section-head, h2.glabel)[data-kanji] { position: relative; isolation: isolate; }
-:is(.section-head, h2.glabel)[data-kanji]::before { content: attr(data-kanji); content: attr(data-kanji) / ""; position: absolute; z-index: -1; left: -6px; top: 50%; transform: translateY(-74%) rotate(-6deg);
-  font-family: "Shippori Mincho B1", serif; font-weight: 800; font-size: 56px; line-height: 1; color: rgba(242,242,240,.06); pointer-events: none; }
+/* .73 Grano fino solo en las superficies grises (30 nov). El kanji tenue detrás de cada título se quitó en la .85; quedan los de la barra de abajo. */
 /* Solo donde hay fondo gris de verdad: en algo transparente el grano dibujaría un recuadro.
    .74: es una capa encima (::after) y no el fondo, para que los renglones con fondo propio (Movimientos, ✓, píldoras) queden parejos con la tarjeta */
 :root[data-paleta="tinta"] :is(.tile, #sobre, #fijos, #hist, #pagos, #debts, #camino, .toast, #tabs)::after { content: ""; position: absolute; inset: 0; z-index: 2;
@@ -1046,6 +1043,39 @@ html.discreto :is(.hero .semp b, .cama .de) { filter: blur(7px); }
 #hist .diah[aria-expanded="true"] .sv i { transform: rotate(180deg); }
 #hist .hhoy { margin: 0 0 6px; font-size: 13.5px; color: #808085; }
 html.discreto #hist .diah .sv b { filter: blur(7px); }
+/* ===== .85 · Revisión con tres usuarios de prueba: menos cosas en pantalla ===== */
+.seg:not(.seg4) { grid-template-columns: repeat(3, 1fr); }
+#cierre { display: flex; flex-direction: row; align-items: center; gap: 8px; padding: 6px 10px 6px 18px; }
+#cierre .cver { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; padding: 10px 0; border: 0; background: none; color: #F2F2F0; font: inherit; text-align: left; cursor: pointer; }
+#cierre .cver strong { font-size: 16px; font-weight: 600; }
+#cierre .cver strong::after { content: " ›"; color: #808085; font-weight: 400; }
+#cierre .cs { font-size: 13px; color: #808085; }
+#cierre .cs b { color: #C8C8CC; font-weight: 600; font-variant-numeric: tabular-nums; }
+#cierre .x { flex: none; margin: 0; }
+html.discreto #cierre .cs b { filter: blur(7px); }
+#pagos .pay .t .pn { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 1; overflow: hidden; }
+#pagos .pay.nota .t .pn { display: block; -webkit-line-clamp: unset; }
+#pagos .pay .t[role="button"] { cursor: pointer; }
+#camino .cam-pie { margin-top: 0; }
+#camino .cam-ver { width: 100%; display: flex; align-items: center; justify-content: space-between; margin-top: 6px; padding: 12px 0 4px; border: 0; background: none; color: #F2F2F0; font: inherit; font-size: 14px; text-align: left; cursor: pointer; }
+#camino .cam-ver i { font-style: normal; font-size: 12px; color: #808085; transition: transform .2s; }
+#camino .cam-ver[aria-expanded="true"] i { transform: rotate(180deg); }
+#camino .cam-meses { margin-top: 12px; }
+.tile.ahc { cursor: pointer; }
+.tile.ahc:not(.abierta) #ahAdd, .tile.ahc:not(.abierta) > .libre { display: none; }
+.ahver { padding: 0; border: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; }
+.pvrow .gl { display: flex; align-items: baseline; gap: 12px; }
+#gasVal { font-size: 22px; }
+.gasbox.neg #gasVal { color: var(--bad); }
+#gasForm { margin-top: 10px; }
+html.discreto :is(#gasVal, #gasSub b) { filter: blur(7px); }
+#hist .diah .sm { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; }
+#hist .diah .sm small { font-size: 12.5px; color: #808085; }
+.edacc { display: flex; gap: 10px; }
+.edacc .btn { flex: 1; }
+.edacc .rojo { color: var(--bad); }
+.sheet .pie { margin-top: 18px; }
+@media (prefers-reduced-motion: reduce) { #camino .cam-ver i { transition: none; } }
 </style>
 </head>
 <body data-tab="inicio">
@@ -1120,8 +1150,8 @@ html.discreto #hist .diah .sv b { filter: blur(7px); }
       <b id="tCuenta">—</b>
       <span class="libre" id="tLibre" hidden></span>
     </div>
-    <div class="tile" data-t="inicio">
-      <div class="row"><span class="lbl">Ahorro</span><button class="mini" type="button" id="ahAdd" aria-expanded="false" aria-controls="ahForm">+ Extra</button></div>
+    <div class="tile ahc" id="ahTile" data-t="inicio">
+      <div class="row"><button class="lbl ahver" type="button" id="ahVer" aria-expanded="false" aria-label="Ahorro: ver opciones">Ahorro</button><button class="mini" type="button" id="ahAdd" aria-expanded="false" aria-controls="ahForm">+ Extra</button></div>
       <b id="tAhorro">—</b>
       <span class="libre"><button class="lnk" type="button" id="ahOut" aria-expanded="false" aria-controls="ahForm">Pasar a mi cuenta →</button></span>
     </div>
@@ -1130,6 +1160,11 @@ html.discreto #hist .diah .sv b { filter: blur(7px); }
       <div class="row"><span class="lbl">Gastos varios</span></div>
       <div class="ebar" aria-hidden="true"><div class="wtrack sm"><div class="wfill" id="eFill"></div><div class="wtip" id="eTip">—</div></div></div>
       <span class="libre" id="eLib"></span>
+      <div class="pvbox gasbox" id="gasBox" hidden>
+        <div class="pvrow"><span class="gl"><span class="lbl">Gasolina</span><button class="mini" type="button" id="gasBtn">Poner gas</button></span><b id="gasVal">—</b></div>
+        <span class="libre" id="gasSub"></span>
+        <div id="gasForm" hidden></div>
+      </div>
       <div class="pvbox" id="pvBox" hidden>
         <div class="pvrow"><span class="lbl">Previstos</span><b id="pvVal">—</b></div>
         <span class="libre" id="pvSub"></span>
@@ -1207,7 +1242,7 @@ html.discreto #hist .diah .sv b { filter: blur(7px); }
   <div class="aside">
 
 
-  <div class="section-head" data-kanji="払" id="pagosHead" data-t="pagos"><h2>Próximos pagos</h2><span class="small muted">Toca «Pagué» al pagar</span></div>
+  <div class="section-head" data-kanji="払" id="pagosHead" data-t="pagos"><h2>Próximos pagos</h2></div>
   <section class="card" id="pagos" aria-label="Próximos pagos" data-t="pagos"><p class="empty">Cargando…</p></section>
 
 
@@ -1222,10 +1257,6 @@ html.discreto #hist .diah .sv b { filter: blur(7px); }
   <div class="section-head" data-kanji="表" data-t="reportes"><h2>Reportes</h2></div>
   <section id="rep" class="rep" data-t="reportes" aria-label="Reportes"></section>
 
-  <footer class="pie">
-    <span class="sello" aria-hidden="true">共</span>
-    <div><p class="firma">Made by Claudio y Jaime</p><p class="ver" id="ver"></p></div>
-  </footer>
 </main>
 <div class="toast" id="toast" role="status" hidden><span id="toastTxt"></span><button type="button" id="toastBtn">Deshacer</button></div>
 
@@ -1247,6 +1278,10 @@ html.discreto #hist .diah .sv b { filter: blur(7px); }
     <label class="aj-row"><div><b>Bloquear con Face ID</b><span id="lockInfo">Pide Face ID (o tu código) al abrir la app.</span></div><input type="checkbox" class="sw" switch id="lockIn"></label>
     <form class="aj-row aj-col" id="claveForm" novalidate><div><b>Clave del puente</b><span>Solo si la cambias en Apps Script. Se guarda en este teléfono.</span></div>
       <div class="aj-act"><input type="password" id="claveIn" placeholder="Pega la clave nueva" autocomplete="off"><button class="mini" type="submit">Guardar</button></div><span class="msg" id="claveMsg" role="status"></span></form>
+  <footer class="pie"><!-- .85: la firma ya no va al pie de cada pestaña -->
+    <span class="sello" aria-hidden="true">共</span>
+    <div><p class="firma">Made by Claudio y Jaime</p><p class="ver" id="ver"></p></div>
+  </footer>
   </div>
 </div>
 <div class="lock" id="lock" hidden><div class="lock-in"><div class="lock-sello">残</div><p>Tus finanzas están bloqueadas</p><button class="btn" type="button" id="lockBtn">Desbloquear</button><p class="lock-msg" id="lockMsg" role="status"></p></div></div>
@@ -1255,11 +1290,11 @@ html.discreto #hist .diah .sv b { filter: blur(7px); }
     <div class="grab-zone" id="grab" aria-hidden="true"><div class="grab"></div></div>
     <div class="row" id="sheetHead"><h2 id="sheetTitle">Anotar</h2><button class="close" type="button" id="close" aria-label="Cerrar">×</button></div>
     <form id="form" class="stack" novalidate>
-      <div class="seg seg4" role="radiogroup" aria-label="Tipo">
+      <div class="seg" role="radiogroup" aria-label="Tipo">
         <label><input type="radio" name="tipo" value="gasto" checked><span>Gasto</span></label>
         <label><input type="radio" name="tipo" value="pago"><span>Pago</span></label>
         <label><input type="radio" name="tipo" id="tEntrada" value="entrada"><span>Entrada</span></label>
-        <label><input type="radio" name="tipo" value="salida"><span>Salida</span></label>
+        <label id="segSal" hidden><input type="radio" name="tipo" value="salida"><span>Salida</span></label>
       </div>
       <div class="amount"><span>$</span><input id="monto" inputmode="decimal" autocomplete="off" placeholder="0.00" aria-label="Monto"></div>
       <div class="frec" id="frec" role="group" aria-label="Frecuentes" hidden></div>
@@ -1283,6 +1318,7 @@ html.discreto #hist .diah .sv b { filter: blur(7px); }
       <label class="abono absw" id="abonoRow"><input type="checkbox" class="sw" switch id="yaAbone" checked><span>Ya lo aboné a la Visa <small>Si no, te queda el aviso.</small></span></label>
       <button class="btn block" type="submit" id="save">Guardar</button>
       <button class="btn block ghost" type="button" id="devBtn" hidden>Me devolvieron una parte</button>
+      <div class="edacc" id="edAcc" hidden><button class="btn ghost" type="button" id="dupBtn">Duplicar</button><button class="btn ghost rojo" type="button" id="delBtn">Borrar</button></div>
       <div class="msg" id="msg" role="status"></div>
     </form>
     <form id="devForm" class="stack" novalidate hidden>
@@ -1451,7 +1487,9 @@ html.discreto #hist .diah .sv b { filter: blur(7px); }
     if (editing || medioTocado) return; $('medio').value = medioDe(r.value) || 'visa'; showAbono(); }));
   $('medio').addEventListener('change', () => { medioTocado = true; if (frecSel && frecSel.medio !== $('medio').value) soltarFrec(); });
 
-  const setTipo = (v) => { const r = document.querySelector('input[name=tipo][value="' + v + '"]'); if (r) r.checked = true; showFields(); };
+  const setTipo = (v) => { const r = document.querySelector('input[name=tipo][value="' + v + '"]'); if (r) r.checked = true;
+    const sl = $('segSal'); sl.hidden = v !== 'salida'; sl.parentNode.classList.toggle('seg4', v === 'salida'); // .85: «Salida» no se usaba; solo sale al editar una vieja
+    showFields(); };
   // Al elegir Entrada, la quincena viene marcada si todavía no la anotaste.
   const entPorDefecto = () => { const qd = state.cfg ? quincena() : null; const r = document.querySelector('input[name=ent][value="' + (qd && !qd.q ? 'quincena' : 'otra') + '"]'); if (r) r.checked = true; };
   document.querySelector('input[name=tipo][value="entrada"]').addEventListener('change', () => { if (!editing) { entPorDefecto(); showFields(); } });
@@ -1504,10 +1542,13 @@ html.discreto #hist .diah .sv b { filter: blur(7px); }
       $('cat-' + CATS[0].id).checked = true; medioTocado = false; $('medio').value = medioDe(CATS[0].id) || 'visa'; // .80: el medio de siempre en esa categoría
       setTipo('gasto');
       $('sheetTitle').textContent = 'Anotar';
+      { const dd = state.last ? state.last.debts : [], sel = $('destinoPago'); // .85: antes proponía la primera de la lista aunque estuviera en cero
+        const o = [...sel.options].find((x) => { const d = dd.find((y) => y.id === x.value); return d && d.saldo > 0.004; }); if (o) sel.value = o.value; }
     }
     verNota(!!$('nota').value); fechaLbl(); anchoMonto(); pintarFrec(); // .80
     $('yaAbone').checked = true; showFields();
     $('devBtn').hidden = !(editing && editing.tipo === 'gasto' && ['comida', 'gasolina', 'otros', 'varios', 'previsto'].includes(editing.categoria));
+    $('edAcc').hidden = !editing; $('dupBtn').hidden = !(editing && editing.tipo === 'gasto' && !['fijo', 'interes', 'pendiente'].includes(editing.categoria)); // .85
     $('form').hidden = false; $('devForm').hidden = true;
     const ae = document.activeElement; if (ae && ae !== document.body && !$('sheet').contains(ae)) volverA = ae; // .62
     mostrar($('scrim')); mostrar($('sheet')); $('app').inert = true; $('tabs').inert = true;
@@ -1552,6 +1593,8 @@ html.discreto #hist .diah .sv b { filter: blur(7px); }
     setTimeout(() => $('devMonto').focus(), 50);
   };
   $('devBtn').addEventListener('click', () => { soloDev = false; abrirDev(); });
+  $('dupBtn').addEventListener('click', () => { const m = editing; if (m) duplicarMov(m); }); // .85
+  $('delBtn').addEventListener('click', () => { const m = editing; if (!m) return; closeSheet(); borrarMov(m); }); // .85: con Deshacer, como al deslizar
   $('devMonto').addEventListener('input', () => { devPreview(); anchoMonto($('devMonto')); });
   $('devCancel').addEventListener('click', () => { if (soloDev) { soloDev = false; closeSheet(); return; } $('devForm').hidden = true; $('form').hidden = false; $('sheetTitle').textContent = 'Editar'; });
   $('devForm').addEventListener('submit', async (ev) => {
@@ -1634,6 +1677,7 @@ html.discreto #hist .diah .sv b { filter: blur(7px); }
         ['creado', 'pago_id', 'desde'].concat(esDev(editing) ? ['a', 'categoria'] : []).forEach((k) => { if (editing[k] != null) keep[k] = editing[k]; });
         if (doc.tipo === 'ingreso' && editing.tipo === 'ingreso' && editing.concepto) doc.concepto = editing.concepto;
         if (doc.tipo === 'ahorro' && editing.tipo === 'ahorro' && editing.destino) doc.destino = editing.destino;
+        const abLig = editing.tipo === 'gasto' ? ligas().abonoDe.get(editing.id) : null; // .85: se busca antes de guardar (después el monto ya no coincide)
         const q = await db.doc('movs/' + editing.id).set({ ...keep, ...doc, creado: keep.creado || doc.creado, editado: new Date().toISOString() });
         const qs = [q];
         // .58: las devoluciones guardan copia de la categoría de su gasto; si el gasto cambia de categoría, se cambian con él.
@@ -1642,6 +1686,9 @@ html.discreto #hist .diah .sv b { filter: blur(7px); }
             qs.push(await db.doc('movs/' + d.id).set({ ...d, categoria: doc.categoria, editado: new Date().toISOString() }));
           }
         }
+        // .85: si la compra con Visa tiene su abono ligado y cambió el monto, el abono cambia con ella.
+        { const ab = doc.tipo === 'gasto' && doc.medio === 'visa' ? abLig : null;
+          if (ab && Math.abs(num(ab.monto) - monto) > 0.004) qs.push(await db.doc('movs/' + ab.id).set({ ...ab, monto, editado: new Date().toISOString() })); }
         avisoDeshacer('Cambios guardados: ' + fmt(monto), qs);
       } else {
         const q = await db.collection('movs').add(doc);
@@ -1935,18 +1982,25 @@ html.discreto #hist .diah .sv b { filter: blur(7px); }
   const partsSum = (p) => (p.partes || []).reduce((s, x) => s + num(x.monto), 0);
   const esPlan = (p) => String(p.id || '').startsWith('plan-');
   let masAbierto = false; // .81: «Más adelante» abierto o cerrado
+  const notasAbiertas = new Set(); // .85: pagos con la nota abierta
+  let caminoAbierto = false; // .85: «Ver mes a mes» de Camino a cero
   function renderPagos() {
     const cfg = state.cfg; if (!cfg) return;
     const done = (p) => state.movs.some((m) => m.pago_id === p.id);
-    const list = (cfg.pagos || []).filter((p) => !done(p) || daysTo(p.fecha) >= -7)
-      .sort((a, b) => (done(a) - done(b)) || a.fecha.localeCompare(b.fecha));
+    const list = (cfg.pagos || []).filter((p) => !done(p)).sort((a, b) => a.fecha.localeCompare(b.fecha)); // .85: los ya pagados están en Movimientos
     const box = $('pagos');
     if (!list.length) { box.replaceChildren(emptyP('No hay pagos próximos. Cuando lleguen tus estados de cuenta, pásamelos y los agrego.')); return; }
     const fila = (p) => {
       const n = daysTo(p.fecha); const isDone = done(p);
       const row = el('div', 'pay' + (isDone ? ' done' : n < 0 ? ' late' : n <= 3 ? ' soon' : ''));
       const d = el('div', 'd'); d.append(el('b', null, String(parse(p.fecha).getDate())), el('span', null, MES3[parse(p.fecha).getMonth()]));
-      const tx = el('div', 't'); tx.append(el('div', null, p.nombre), el('div', null, isDone ? 'Pagado' : whenTxt(n) + (p.nota ? ' · ' + p.nota : '')));
+      const tx = el('div', 't'); tx.append(el('div', null, p.nombre), el('div', 'pn', isDone ? 'Pagado' : whenTxt(n) + (p.nota ? ' · ' + p.nota : '')));
+      if (p.nota && !isDone) { // .85: la nota va en una línea; con un toque se ve entera
+        const vis = (v) => { row.classList.toggle('nota', v); tx.setAttribute('aria-expanded', String(v)); };
+        tx.tabIndex = 0; tx.setAttribute('role', 'button'); tx.setAttribute('aria-label', p.nombre + ': ver la nota completa'); vis(notasAbiertas.has(p.id));
+        const tg = () => { const v = !notasAbiertas.has(p.id); if (v) notasAbiertas.add(p.id); else notasAbiertas.delete(p.id); vis(v); };
+        tx.addEventListener('click', tg); tx.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tg(); } });
+      }
       const r = el('div', 'r'); r.append(el('b', null, fmt(partsSum(p))));
       if (isDone) r.append(el('span', 'done-tag', '✓ Listo'));
       else {
@@ -1971,7 +2025,6 @@ html.discreto #hist .diah .sv b { filter: blur(7px); }
       b.addEventListener('click', () => { masAbierto = !masAbierto; renderPagos(); const x = $('pagos').querySelector('.masad'); if (x) x.focus({ preventScroll: true }); });
       kids.push(b); if (masAbierto) resto.forEach((p) => kids.push(fila(p)));
     }
-    list.filter(done).forEach((p) => kids.push(fila(p)));
     box.replaceChildren(...kids);
   }
 
@@ -2175,7 +2228,12 @@ html.discreto #hist .diah .sv b { filter: blur(7px); }
       pie.append(document.createTextNode('Siguiendo el plan quedas libre en '), el('b', null, MESES[fin.getMonth()] + ' ' + fin.getFullYear()),
         ...(aTiempo ? (sobra > 1 ? [document.createTextNode(' · a tiempo, con '), el('span', 'cam-mg', '~' + fmt0(sobra)), document.createTextNode(' de margen.')] : [document.createTextNode(' · a tiempo, justo.')]) : [document.createTextNode(' · después de la meta.')]));
     } else pie.textContent = 'Con el plan actual no se llega a cero en 5 años.';
-    $('camino').replaceChildren(...out, pie);
+    // .85: el mes a mes va cerrado; arriba queda la frase con el mes en que quedas libre.
+    const ver = el('button', 'cam-ver'), fl = el('i', null, '▾'); ver.type = 'button'; ver.setAttribute('aria-expanded', String(caminoAbierto)); fl.setAttribute('aria-hidden', 'true');
+    ver.append(el('span', null, caminoAbierto ? 'Ocultar mes a mes' : 'Ver mes a mes'), fl);
+    ver.addEventListener('click', () => { caminoAbierto = !caminoAbierto; render(); const v = $('camino').querySelector('.cam-ver'); if (v) v.focus({ preventScroll: true }); });
+    const meses = el('div', 'cam-meses'); meses.hidden = !caminoAbierto; meses.append(...out);
+    $('camino').replaceChildren(pie, ver, meses);
     return { orden: plan.orden, filas: filas.map((f, i) => ({ resto: f.resto, row: out[i] })) }; // .82: para las marcas de 25, 50 y 75 %
   }
 
@@ -2348,21 +2406,15 @@ html.discreto #hist .diah .sv b { filter: blur(7px); }
     let listo = ''; try { listo = localStorage.getItem('fj_cierre') || ''; } catch (e) {}
     const mes = c && +today().slice(8, 10) <= 10 ? repSuma(today().slice(0, 7), -1) : null, k = mes && mes !== listo ? cierreDe(mes, c) : null;
     box.hidden = !k; if (!k) { box.replaceChildren(); return; }
-    const h = el('div', 'ch'), x = el('button', 'x', '×'); x.type = 'button'; x.setAttribute('aria-label', 'Cerrar el resumen de ' + k.n.largo);
+    // .85: una sola línea que abre Reportes en ese mes (antes era una tarjeta con todo el detalle, que ya está en Reportes).
+    const x = el('button', 'x', '×'); x.type = 'button'; x.setAttribute('aria-label', 'Cerrar el aviso de ' + k.n.largo);
     x.addEventListener('click', () => { try { localStorage.setItem('fj_cierre', k.mes); } catch (e) {} renderCierre(c); });
-    h.append(el('h3', null, k.N + ' cerró'), x);
-    const g = el('div', 'cg'), b = el('b'); b.innerHTML = repDl(k.total, 2);
-    g.append(el('small', null, 'Gastaste'), b, el('span', null, k.tAnt == null ? 'Tu primer mes completo en la app'
-      : (k.total >= k.tAnt ? fmt(k.total - k.tAnt) + ' más' : fmt(k.tAnt - k.total) + ' menos') + ' que en ' + repNombre(repSuma(k.mes, -1)).largo));
-    const cc = el('div', 'cc'), max = k.cats.length ? k.cats[0].v : 1;
-    k.cats.forEach((t) => { const r = el('div', 'r'), bar = el('i'); bar.style.width = Math.max(2, t.v / max * 100) + '%'; r.append(el('span', null, t.nombre), el('span', 'v', fmt(t.v)), bar); cc.append(r); });
-    const dl = el('dl', 'cl'), li = (t, d) => { const w = el('div'); w.append(el('dt', null, t), el('dd', null, d)); dl.append(w); };
-    if (k.com) li('Donde más veces', k.com.nombre + ' · ' + k.com.n + ' veces');
-    if (Math.abs(k.baja) > 0.005) li('Deudas', (k.baja > 0 ? 'bajaron ' : 'subieron ') + fmt(Math.abs(k.baja)));
-    if (k.cero.length) li('En cero', yList(k.cero));
-    const ver = el('button', 'ver', 'Ver ' + k.n.largo + ' en Reportes'); ver.type = 'button';
+    const ver = el('button', 'cver'), sub = el('span', 'cs'); ver.type = 'button';
+    sub.append(document.createTextNode('Gastaste '), el('b', null, fmt(k.total)));
+    if (Math.abs(k.baja) > 0.005) sub.append(document.createTextNode(' · las deudas ' + (k.baja > 0 ? 'bajaron ' : 'subieron ')), el('b', null, fmt(Math.abs(k.baja))));
+    ver.append(el('strong', null, k.N + ' cerró'), sub);
     ver.addEventListener('click', () => { repSel = k.mes; repAbierta = null; document.querySelector('#tabs [data-go=reportes]').click(); });
-    box.replaceChildren(h, g, cc, ...(dl.children.length ? [dl] : []), ver); }
+    box.replaceChildren(ver, x); }
   function renderBandeja() {
     const dudas = new Set(parecidos().map((p) => p.s.id)); // .80: el que está en «¿Es el mismo?» no sale aquí
     const pend = state.movs.filter((m) => m.tipo === 'gasto' && (m.categoria === 'pendiente' || m.medio === 'sms') && !dudas.has(m.id)).sort((a, b) => (b.fecha || '').localeCompare(a.fecha || ''));
@@ -2450,9 +2502,43 @@ html.discreto #hist .diah .sv b { filter: blur(7px); }
       box.append(top, ...(fq ? [fq] : []), chips, pie); return box;
     }));
   }
+  // .85: Gasolina vive en Inicio, en «Esta quincena», junto a Gastos varios y Previstos: es un presupuesto por quincena.
+  function renderGas(force) {
+    const cfg = state.cfg, box = $('gasBox'); if (!cfg) return;
+    const gLim = num(cfg.gasolina); box.hidden = !(gLim > 0); if (box.hidden) return;
+    if (gasAbierto && !force) return; // no borrar lo que se está escribiendo
+    const pd = periodo(), usado = gastado('gasolina', pd.desde, pd.hasta), queda = round2(gLim - usado);
+    box.classList.toggle('neg', queda < 0);
+    $('gasVal').textContent = queda < 0 ? '−' + fmt(-queda) : fmt(queda);
+    const tope = el('b', 'lim', fmt0(gLim)), libera = document.createTextNode(' · se libera el ' + short(pd.hasta));
+    if (queda < 0) $('gasSub').replaceChildren(document.createTextNode('Te pasaste de los '), tope, libera);
+    else $('gasSub').replaceChildren(document.createTextNode('Usaste '), el('b', null, fmt(usado)), document.createTextNode(' de '), tope, libera);
+    $('gasBtn').hidden = gasAbierto;
+    const fbox = $('gasForm'); fbox.hidden = !gasAbierto;
+    if (!gasAbierto) { fbox.replaceChildren(); dolares(box); return; }
+    const f = el('form', 'gasin'); f.noValidate = true;
+    const i = el('input'); i.id = 'gasMonto'; i.type = 'text'; i.inputMode = 'decimal'; i.placeholder = '¿Cuánto? $'; i.autocomplete = 'off'; i.setAttribute('aria-label', 'Monto de gasolina');
+    const ok = el('button', 'mini', 'Guardar'); ok.type = 'submit';
+    const no = el('button', 'mini ghost', 'Cancelar'); no.type = 'button';
+    const ab = el('label', 'abono absw'); const cb = el('input'); cb.type = 'checkbox'; cb.className = 'sw'; cb.setAttribute('switch', ''); cb.checked = true; ab.append(cb, el('span', null, 'Ya lo aboné a la Visa'));
+    no.addEventListener('click', () => { gasAbierto = false; renderGas(true); $('gasBtn').focus(); });
+    f.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const monto = parseMonto(i.value);
+      if (!(monto > 0)) { i.focus(); return; }
+      if (!db) return;
+      gasAbierto = false; renderGas(true);
+      const q = await db.collection('movs').add({ tipo: 'gasto', categoria: 'gasolina', medio: 'visa', monto, fecha: today(), nota: 'Gasolina', creado: new Date().toISOString() });
+      if (cb.checked) {
+        const q2 = await db.collection('movs').add({ tipo: 'pago', a: 'visa', monto, fecha: today(), nota: 'Abono de compras con Visa', creado: new Date().toISOString() });
+        avisoDeshacer('Gasolina ' + fmt(monto) + ' anotada y abonada', [q, q2]);
+      } else avisoDeshacer('Gasolina ' + fmt(monto) + ' con la Visa', [q]);
+    });
+    f.append(i, ok, no, ab); fbox.replaceChildren(f); dolares(box);
+  }
+  $('gasBtn').addEventListener('click', () => { gasAbierto = true; renderGas(true); const i = $('gasMonto'); if (i) i.focus(); });
   function renderFijos(force) {
     const cfg = state.cfg; if (!cfg) return;
-    if (gasAbierto && !force) return; // no borrar lo que se está escribiendo
     const mes = today().slice(0, 7);
     const vigente = (f) => (!f.desde || mes >= f.desde) && (!f.hasta || mes <= f.hasta);
     const activos = (!cfg.fijos_desde || mes >= cfg.fijos_desde) ? (cfg.fijos || []).filter(vigente) : [];
@@ -2468,8 +2554,7 @@ html.discreto #hist .diah .sv b { filter: blur(7px); }
     const cobro = (f, ms) => state.movs.find((m) => m.pago_id === marca(f, ms));
     const total = activos.reduce((s, f) => s + num(hecho(f) ? cobro(f).monto : f.monto), 0);
     const pagado = listos.reduce((s, f) => s + num(cobro(f).monto), 0);
-    const gLim = num(cfg.gasolina);
-    if (!activos.length && !atras.length && !(gLim > 0)) { $('fijosHead').hidden = $('fijos').hidden = true; return; }
+    if (!activos.length && !atras.length) { $('fijosHead').hidden = $('fijos').hidden = true; return; }
     $('fijosHead').hidden = $('fijos').hidden = false;
     $('fijosSub').textContent = MESES[parse(today()).getMonth()].replace(/^./, (c) => c.toUpperCase());
     const out = [];
@@ -2512,45 +2597,7 @@ html.discreto #hist .diah .sv b { filter: blur(7px); }
       row.append(icon('fijo'), t, r); out.push(row);
     }
 
-    // Gasolina: presupuesto por quincena; lo que no se usa queda libre en la cuenta el día de pago.
-    if (gLim > 0) {
-      const pd = periodo();
-      const usado = gastado('gasolina', pd.desde, pd.hasta);
-      const queda = round2(gLim - usado);
-      const row = el('div', 'fx gas' + (queda < 0 ? ' over' : ''));
-      const t = el('div', 't'); t.append(el('div', null, 'Gasolina'),
-        el('div', null, (queda < 0 ? 'Te pasaste ' + fmt0(-queda) : fmt0(usado) + ' de ' + fmt0(gLim)) + ' · se libera el ' + short(pd.hasta)));
-      const r = el('div', 'r'); r.append(el('b', null, queda < 0 ? '−' + fmt(-queda) : fmt(queda)));
-      const bar = el('div', 'fprog'); const fill = el('span'); fill.style.width = Math.min(100, Math.max(0, usado / gLim * 100)) + '%'; bar.append(fill);
-      if (!gasAbierto) {
-        const btn = el('button', 'mini', 'Poner gas'); btn.type = 'button';
-        btn.addEventListener('click', () => { gasAbierto = true; renderFijos(true); dolares($('fijos')); const i = $('gasMonto'); if (i) i.focus(); });
-        r.append(btn);
-        row.append(icon('gasolina'), t, r, bar);
-      } else {
-        const f = el('form', 'gasin'); f.noValidate = true;
-        const i = el('input'); i.id = 'gasMonto'; i.type = 'text'; i.inputMode = 'decimal'; i.placeholder = '¿Cuánto? $'; i.autocomplete = 'off'; i.setAttribute('aria-label', 'Monto de gasolina');
-        const ok = el('button', 'mini', 'Guardar'); ok.type = 'submit';
-        const no = el('button', 'mini ghost', 'Cancelar'); no.type = 'button';
-        const ab = el('label', 'abono absw'); const cb = el('input'); cb.type = 'checkbox'; cb.className = 'sw'; cb.setAttribute('switch', ''); cb.checked = true; ab.append(cb, el('span', null, 'Ya lo aboné a la Visa')); // .82: interruptor
-        no.addEventListener('click', () => { gasAbierto = false; renderFijos(true); dolares($('fijos')); });
-        f.addEventListener('submit', async (e) => {
-          e.preventDefault();
-          const monto = parseMonto(i.value);
-          if (!(monto > 0)) { i.focus(); return; }
-          if (!db) return;
-          gasAbierto = false; renderFijos(true);
-          const q = await db.collection('movs').add({ tipo: 'gasto', categoria: 'gasolina', medio: 'visa', monto, fecha: today(), nota: 'Gasolina', creado: new Date().toISOString() });
-          if (cb.checked) {
-            const q2 = await db.collection('movs').add({ tipo: 'pago', a: 'visa', monto, fecha: today(), nota: 'Abono de compras con Visa', creado: new Date().toISOString() });
-            avisoDeshacer('Gasolina ' + fmt(monto) + ' anotada y abonada', [q, q2]);
-          } else avisoDeshacer('Gasolina ' + fmt(monto) + ' con la Visa', [q]);
-        });
-        f.append(i, ok, no, ab);
-        row.append(icon('gasolina'), t, r, bar, f);
-      }
-      out.push(row);
-    }
+    // .85: Gasolina ya no va aquí: está en Inicio, en «Esta quincena» (renderGas).
 
     // .82: los ya cobrados siguen abajo con lo que se cobró. Si cambió más de 5 % contra el mes pasado, lo dice.
     if (listos.length) {
@@ -2600,21 +2647,40 @@ html.discreto #hist .diah .sv b { filter: blur(7px); }
   // .82: Duplicar abre Anotar lleno con lo mismo (monto, categoría, tarjeta y nota) y la fecha de hoy; se guarda como un gasto nuevo.
   const duplicarMov = (m) => {
     openSheet(m); editing = null; medioTocado = true;
-    $('fecha').value = today(); fechaLbl(); $('sheetTitle').textContent = 'Anotar'; $('devBtn').hidden = true; showFields();
+    $('fecha').value = today(); fechaLbl(); $('sheetTitle').textContent = 'Anotar'; $('devBtn').hidden = true; $('edAcc').hidden = true; showFields();
   };
   // .60: al borrar un gasto se borran con él sus devoluciones (antes quedaban sueltas y seguían restando). Deshacer devuelve todo.
+  // .85: cada compra con Visa y su «Abono de compras con Visa» se ven en un solo renglón. No hay un id que los una:
+  // se ligan por monto, con el abono el mismo día de la compra o hasta 3 días después (el más cercano). Solo cambia cómo se ve.
+  let ligasDe = null, ligasRes = null;
+  const ligas = () => {
+    if (ligasDe === state.movs && ligasRes) return ligasRes;
+    const abonoDe = new Map(), ligados = new Set();
+    const gastos = state.movs.filter((m) => m.tipo === 'gasto' && m.medio === 'visa' && m.fecha);
+    state.movs.filter((m) => m.tipo === 'pago' && m.a === 'visa' && !m.pago_id && m.fecha && /^Abono de compras con Visa/.test(m.nota || ''))
+      .sort((a, b) => a.fecha.localeCompare(b.fecha) || (a.creado || '').localeCompare(b.creado || '')).forEach((p) => {
+        const v = round2(num(p.monto)); let mejor = null, dist = 99;
+        gastos.forEach((g) => { if (abonoDe.has(g.id) || round2(num(g.monto)) !== v || g.fecha > p.fecha) return;
+          const d = Math.round((parse(p.fecha) - parse(g.fecha)) / 864e5); if (d <= 3 && d < dist) { dist = d; mejor = g; } });
+        if (mejor) { abonoDe.set(mejor.id, p); ligados.add(p.id); }
+      });
+    ligasDe = state.movs; ligasRes = { abonoDe, ligados }; return ligasRes;
+  };
   const borrarMov = async (m) => {
     if (!db) return;
     const devs = m.tipo === 'gasto' ? state.movs.filter((d) => esDev(d) && d.a === m.id) : [];
+    const ab = m.tipo === 'gasto' ? ligas().abonoDe.get(m.id) : null; // .85: la compra con Visa se borra con su abono
     const qs = [await db.doc('movs/' + m.id).delete()];
     for (const d of devs) qs.push(await db.doc('movs/' + d.id).delete());
-    avisoDeshacer('Borrado: ' + desc(m).what + ' ' + fmt(Math.abs(num(m.monto))) + (devs.length ? (devs.length === 1 ? ' y su devolución' : ' y sus devoluciones') : ''), qs);
+    if (ab) qs.push(await db.doc('movs/' + ab.id).delete());
+    avisoDeshacer('Borrado: ' + desc(m).what + ' ' + fmt(Math.abs(num(m.monto))) + (devs.length ? (devs.length === 1 ? ' y su devolución' : ' y sus devoluciones') : '') + (ab ? ' y su abono' : ''), qs);
   };
 
   const filaMov = new WeakMap(); // .82: para el menú de mantener presionado
   function rowFor(m) {
     const D = desc(m); const what = D.what, key = D.key, sign = D.sign, inClass = D.inClass;
-    let sub = D.medio; if (D.nota) sub = sub ? sub + ' · ' + D.nota : D.nota;
+    let sub = D.medio; if (m.tipo === 'gasto' && ligas().abonoDe.has(m.id)) sub = (sub || 'Visa') + ' · abonada'; // .85
+    if (D.nota) sub = sub ? sub + ' · ' + D.nota : D.nota;
     const info = el('div'); info.append(el('div', 'what', what)); if (sub) info.append(el('div', 'sub', sub));
     const editable = D.editable;
     if (editable) {
@@ -2797,8 +2863,7 @@ html.discreto #hist .diah .sv b { filter: blur(7px); }
     const wcats = CATS.filter((x) => x.semana).map((x) => x.id);
     const todos = sortedMovs();
     const lista = todos.filter((m) => m.tipo === 'gasto' && wcats.includes(m.categoria) && m.fecha >= ws && m.fecha <= we);
-    const lim = num(state.cfg.limite_semana) || 55;
-    const out = [el('div', 'wtot', 'Gastado ' + fmt(c.weekSpent) + ' de ' + fmt0(lim))];
+    const out = []; // .85: sin «Gastado … de …»: ya está arriba
     if (!lista.length) out.push(emptyP('Todavía no tienes gastos esta semana.'));
     let lastF = null;
     lista.forEach((m) => {
@@ -2808,6 +2873,9 @@ html.discreto #hist .diah .sv b { filter: blur(7px); }
     });
     w.replaceChildren(...out);
   }
+  // .85: «+ Extra» y «Pasar a mi cuenta» aparecen al tocar Ahorro.
+  $('ahTile').addEventListener('click', (e) => { if (e.target.closest('button:not(#ahVer)')) return;
+    const v = !$('ahTile').classList.contains('abierta'); $('ahTile').classList.toggle('abierta', v); $('ahVer').setAttribute('aria-expanded', String(v)); });
   $('wMore').addEventListener('click', () => { semanaAbierta = !semanaAbierta; if (state.last) { renderSemana(state.last); dolares($('wList')); } });
   ['weekLeft', 'wSub'].forEach((id) => { const e = $(id); e.style.cursor = 'pointer'; e.addEventListener('click', () => $('wMore').click()); });
   $('hero').querySelector('.wbar').addEventListener('click', () => $('wMore').click());
@@ -3019,7 +3087,7 @@ html.discreto #hist .diah .sv b { filter: blur(7px); }
     // Barra: se va llenando con lo que gastas de la semana; el globito va en la punta del relleno.
     const qf = Math.max(0, Math.min(1, c.weekSpent / lim));
     $('wFill').style.width = (qf * 100) + '%';
-    $('wTip').textContent = left < 0 ? 'Te pasaste' : Math.round(qf * 100) + '% usado';
+    $('wTip').hidden = true; // .85: «50 % usado» repetía «gastado … de …» y la barra
     // .79: la rayita marca dónde «deberías ir» hoy (lunes 1/7 … domingo 7/7); si lo gastado la pasa, la barra va en ámbar.
     const dw = (parse(today()).getDay() + 6) % 7, ritmo = lim * (dw + 1) / 7;
     $('wRitmo').style.left = ((dw + 1) / 7 * 100) + '%';
@@ -3055,9 +3123,9 @@ html.discreto #hist .diah .sv b { filter: blur(7px); }
       $('eTip').textContent = eLeft < 0 ? 'Te pasaste ' + fmt(-eLeft) : 'Te quedan ' + fmt(eLeft);
       ponerTip($('eTip'), eu);
       $('emerg').setAttribute('aria-label', 'Gastos varios: ' + (eLeft < 0 ? 'te pasaste por ' + fmt(-eLeft) : 'te quedan ' + fmt(eLeft)));
-      $('eLib').textContent = 'Se libera el ' + short(c.emergNext);
+      $('eLib').replaceChildren(document.createTextNode('De '), el('b', 'lim', fmt0(eLim)), document.createTextNode(' por quincena · se libera el ' + short(c.emergNext))); // .85: dice de cuánto era
     }
-    renderPrevistos();
+    renderGas(); renderPrevistos();
     $('tDeuda').textContent = fmt(c.debts.reduce((s, d) => s + Math.max(0, d.saldo), 0));
 
     // Deudas
@@ -3107,12 +3175,9 @@ html.discreto #hist .diah .sv b { filter: blur(7px); }
 
     const camino = renderCamino(c);
     const IDS = CERRABLES.filter((id) => c.debts.some((x) => x.id === id)); // .62: con el préstamo
-    const cerr = IDS.filter((id) => { const d = c.debts.find((x) => x.id === id); return d && d.saldo <= 0.004; }).length;
-    { const cam = $('camino'); if (!cam.hidden) { const r = el('div', 'cerr'); const segs = el('div', 'cerr-s');
-      IDS.forEach((id, i) => segs.append(el('i', i < cerr ? 'on' : null)));
-      r.append(el('span', null, cerr + ' de ' + IDS.length + ' deudas en cero'), segs); cam.prepend(r); } }
+    // .85: sin la fila «N de M deudas en cero» (la lista de Deudas ya lo dice); arriba van la barra y los intereses.
     const intPag = round2(state.movs.filter((m) => m.tipo === 'gasto' && m.categoria === 'interes').reduce((a, m) => a + num(m.monto), 0));
-    if (intPag > 0 && !$('camino').hidden) { const ri = el('div', 'cerr'); ri.append(el('span', null, 'Intereses pagados'), el('b', 'intv', fmt(intPag))); $('camino').querySelector('.cerr').after(ri); }
+    if (intPag > 0 && !$('camino').hidden) { const ri = el('div', 'cerr'); ri.append(el('span', null, 'Intereses pagados'), el('b', 'intv', fmt(intPag))); $('camino').prepend(ri); }
     // .82: cuánto llevas pagado de las deudas que se cierran (contra lo que debías al empezar), con marcas de 25, 50 y 75 %,
     // y en el camino una línea debajo del mes en que, siguiendo el plan, cruzas cada marca.
     if (camino && IDS.length) {
@@ -3126,7 +3191,7 @@ html.discreto #hist .diah .sv b { filter: blur(7px); }
         const bar = el('div', 'bar'), fill = el('i', 'fill'), pc = el('div', 'pc'); fill.style.width = (fr * 100) + '%'; bar.append(fill);
         bar.setAttribute('aria-hidden', 'true'); pc.setAttribute('aria-hidden', 'true');
         [25, 50, 75].forEach((h) => { const mk = el('i', 'mk'); mk.style.left = h + '%'; bar.append(mk); const tx = el('span', null, h + ' %'); tx.style.left = h + '%'; pc.append(tx); });
-        r.append(l, bar, pc); $('camino').querySelector('.cerr').after(r);
+        r.append(l, bar, pc); $('camino').prepend(r);
         const otras = IDS.filter((id) => !camino.orden.includes(id)).reduce((a, id) => a + Math.max(0, deuda(id).saldo), 0);
         let prev = fr;
         camino.filas.forEach(({ resto, row }) => {
@@ -3138,9 +3203,9 @@ html.discreto #hist .diah .sv b { filter: blur(7px); }
     }
 
     // Movimientos
-    const list = sortedMovs();
-    if (window.matchMedia('(min-width: 1000px)').matches) renderTabla(list); // .60: la tabla solo existe en computadora
-    $('histCount').textContent = list.length ? list.length + (list.length === 1 ? ' movimiento' : ' movimientos') : '';
+    const todosM = sortedMovs();
+    if (window.matchMedia('(min-width: 1000px)').matches) renderTabla(todosM); // .60: la tabla solo existe en computadora
+    const ligadosM = ligas().ligados, list = todosM.filter((m) => !ligadosM.has(m.id)); // .85: el abono de una compra con Visa va en el renglón de la compra; sin «N movimientos» arriba
     const h = $('hist');
     if (!list.length) { h.replaceChildren(emptyP('Todavía no hay movimientos. Toca + para anotar el primero.')); return; }
     // .84: por días; solo hoy viene abierto.
@@ -3182,9 +3247,10 @@ html.discreto #hist .diah .sv b { filter: blur(7px); }
         const ab = abierto(f), n = cuantos.get(f) || 0, b = el('button', 'diah'); b.type = 'button'; b.setAttribute('aria-expanded', String(ab));
         const titulo = diaTxt(f).replace(/^./, (c) => c.toUpperCase()), tt = round2(gastoDia.get(f) || 0);
         const st = el('span', 'st'); st.append(el('b', null, titulo), el('span', null, n + (n === 1 ? ' movimiento' : ' movimientos')));
-        const sv = el('span', 'sv'); if (tt > 0.004) sv.append(el('b', null, fmt(tt)));
-        const fl = el('i', null, '▾'); fl.setAttribute('aria-hidden', 'true'); sv.append(fl); b.append(st, sv);
-        b.setAttribute('aria-label', titulo + ', ' + n + (n === 1 ? ' movimiento' : ' movimientos') + (tt > 0.004 ? ', gastado ' + fmt(tt) : ''));
+        const sv = el('span', 'sv'), sm = el('span', 'sm'); // .85: dice qué cuenta: lo gastado ese día (sin pagos ni entradas)
+        if (tt > 0.004) sm.append(el('b', null, fmt(tt)), el('small', null, 'gastado')); else sm.append(el('small', null, 'sin gastos'));
+        const fl = el('i', null, '▾'); fl.setAttribute('aria-hidden', 'true'); sv.append(sm, fl); b.append(st, sv);
+        b.setAttribute('aria-label', titulo + ', ' + n + (n === 1 ? ' movimiento' : ' movimientos') + (tt > 0.004 ? ', gastado ' + fmt(tt) : ', sin gastos'));
         b.addEventListener('click', () => { diasAbiertos.set(f, !ab); diaTocado = f; render(); });
         if (f === diaTocado) tocado = b;
         out.push(b); }
@@ -3202,7 +3268,7 @@ html.discreto #hist .diah .sv b { filter: blur(7px); }
 
   // ---------- Signo de dólar en rojo ----------
   // Los montos se escriben como texto; aquí se envuelve el "$" en un span para pintarlo.
-  const CON_DOLAR = '#weekLeft, #tCuenta, #sVal, #tAhorro, #tDeuda, .pay .r b, .fx .r b, .debt .amt, .mov .v, .tcard td.n, .sfoot.srow b, .cerr .intv, #pvVal, .fbig b, .bx .top b, .devln .v, .rdet b, .hres b';
+  const CON_DOLAR = '#weekLeft, #tCuenta, #sVal, #tAhorro, #gasVal, #tDeuda, .pay .r b, .fx .r b, .debt .amt, .mov .v, .tcard td.n, .sfoot.srow b, .cerr .intv, #pvVal, .fbig b, .bx .top b, .devln .v, .rdet b, .hres b';
   function dolares(root) {
     (root || document).querySelectorAll(CON_DOLAR).forEach((e) => {
       if (e.querySelector('.dl') || !e.textContent.includes('$')) return;
@@ -3539,7 +3605,7 @@ html.discreto #hist .diah .sv b { filter: blur(7px); }
   // ---------- Actualización automática ----------
   // El ícono de inicio del iPhone guarda su propia copia de la página. Al abrir la app se compara esta versión
   // con la publicada en GitHub y, si cambió, se descarga la nueva y se recarga una sola vez.
-  const VERSION = '2026-11-03.84';
+  const VERSION = '2026-11-03.85';
   $('ver').textContent = 'Versión ' + VERSION;
   let revisadoEn = 0;
   async function revisarVersion() {
