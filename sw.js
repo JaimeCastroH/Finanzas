@@ -2,7 +2,7 @@
 // .78: al abrir el ícono, la página sale de la copia del teléfono al instante y la red la actualiza por detrás
 // (antes esperaba a GitHub primero y, con señal débil, la app se quedaba en blanco).
 const CACHE = 'finanzas-v2'; // se mantiene el nombre para no borrar la copia que ya tiene el teléfono
-const BASE = ['./', 'manifest.json', 'icono.png']; // la página se guarda como './'
+const BASE = ['./', 'manifest.json', 'icono.png', 'icono-192.png']; // la página se guarda como './'
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(BASE)).then(() => self.skipWaiting()));
@@ -48,6 +48,7 @@ self.addEventListener('fetch', (e) => {
     return;
   }
 
-  // Lo demás (revisar versión, íconos): primero la red; sin señal, la copia.
-  e.respondWith(deRed().catch(() => caches.match(clave, { ignoreSearch: true }).then((r) => r || caches.match('./'))));
+  // Lo demás (revisar versión, íconos): primero la red; sin señal, la copia. Solo la página cae en la copia de la app;
+  // un ícono o el manifest que falten no reciben la página en su lugar.
+  e.respondWith(deRed().catch(() => caches.match(clave, { ignoreSearch: true }).then((r) => r || (pagina ? caches.match('./') : Response.error()))));
 });
