@@ -70,7 +70,7 @@ h2 { font-size: 17px; font-weight: 700; }
 .eye { width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface-2); color: var(--muted); display: grid; place-items: center; cursor: pointer; }
 .eye svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
 .eye .x { display: none; } html.discreto .eye .x { display: inline; } html.discreto .eye { color: var(--brand); }
-html.discreto :is(#weekLeft, #wSub, .tile b, .fx .r b, .fbig b, .pay .r b, .mov .v, .debt .amt, .ev b, .ev span, .tcard td.n, .tsum b, .bx .top b, .libre b, .cam-r, .cam-pie b, .sfoot, .fx .t div + div) { filter: blur(7px); }
+html.discreto :is(#weekLeft, #wSub, .tile b, .fx .r b, .fbig b, .pay .r b, .mov .v, .debt .amt, .ev b, .ev span, .tcard td.n, .tsum b, .bx .top b, .bchips .bv, .bx .bya b, .libre b, .cam-r, .cam-pie b, .sfoot, .fx .t div + div) { filter: blur(7px); }
 :is(#weekLeft, .tile b, .mov .v, .debt .amt) { transition: filter .25s; }
 .aj-row { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 12px 0; border-top: 1px solid var(--line); cursor: pointer; }
 .aj-row > div:first-child { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
@@ -228,6 +228,8 @@ form.stack { display: flex; flex-direction: column; gap: 16px; }
 .bx .pie .abono { flex: 1; padding: 6px 10px; font-size: 13px; }
 .bx .pie select { font: inherit; font-size: 13px; color: var(--ink); background: var(--surface-2); border: 1px solid var(--line); border-radius: 10px; padding: 6px 8px; }
 .bx .del { font: inherit; font-size: 12px; color: var(--muted); background: none; border: 0; cursor: pointer; text-decoration: underline; }
+.bx .bya { flex: 1; font-size: 12px; color: var(--muted); } /* .87 */
+.bx .del:only-child { margin-left: auto; } /* .87 */
 .sfoot { margin: 0; font-size: 12px; color: var(--muted); }
 .sfoot.srow { display: flex; justify-content: space-between; align-items: baseline; color: var(--muted); font-size: 13px; }
 .sfoot.srow.ok, .sfoot.srow.bad { color: var(--muted); }
@@ -2337,10 +2339,11 @@ html.discreto :is(.sdet b, #catHint b, #hist .diah .sm small.pp, .debt .rate.det
   const normCom = (x) => String(x || '').toUpperCase().replace(/[^A-Z0-9Ñ ]/g, ' ').replace(/\s+/g, ' ').trim();
   function sugerir(comercio) {
     const k = normCom(comercio); if (!k) return null;
-    const clave = k.split(' ').slice(0, 2).join(' ');
+    const trans = /^TRANSFERENCIA (A|DE) /.test(k), clave = k.split(' ').slice(0, trans ? 4 : 2).join(' '); // .87
     const prev = state.movs.filter((m) => m.tipo === 'gasto' && ['comida', 'gasolina', 'otros', 'varios', 'previsto'].includes(m.categoria) && normCom(m.nota).startsWith(clave))
       .sort((a, b) => (b.fecha || '').localeCompare(a.fecha || ''));
     if (prev.length) return prev[0].categoria;
+    if (trans) return null; // .87: el nombre de una persona no dice qué fue
     if (/TEXACO|PUMA|SHELL|ESSO|GASOLIN|\bUNO\b|SERVICENTRO/.test(k)) return 'gasolina';
     if (/PIZZA|POLLO|RESTAUR|\bREST\b|CAFE|COFFEE|BURGER|MCDONALD|STARBUCKS|PEDIDOSYA|WENDY|SUBWAY|TACO|PUPUS|CHURCH|COMIDA|BAR\b/.test(k)) return 'comida';
     if (/TALLER|LLANT|LUBRI|VETERINAR/.test(k)) return 'previsto';
@@ -2352,6 +2355,8 @@ html.discreto :is(.sdet b, #catHint b, #hist .diah .sm small.pp, .debt .rate.det
   const deudaDeComercio = (com) => { const c = String(com || '').toUpperCase(), m = (state.cfg && state.cfg.pagos_sms) || {}; const k = Object.keys(m).find((x) => c.includes(x.toUpperCase())); return k ? m[k] : null; };
   // Fila del calendario de pagos que cuadra con ese pago (misma deuda, mismo monto, todavía sin pagar).
   const pagoDelCalendario = (deuda, monto) => (((state.cfg && state.cfg.pagos) || []).find((p) => (p.partes || []).some((x) => x.a === deuda && !parteHecha(p, x.a) && Math.abs(num(x.monto) - monto) < 0.01)) || {}).id;
+  // .87: pago del calendario que falta (de cualquier cosa: el carro, el taller…) con el mismo monto que una transferencia por clasificar.
+  const pagoConMonto = (monto) => { for (const p of ((state.cfg && state.cfg.pagos) || [])) { const x = (p.partes || []).find((x) => !parteHecha(p, x.a) && Math.abs(num(x.monto) - monto) < 0.005); if (x) return { p, a: x.a }; } return null; };
   // .77: cobro fijo sin marcar (de este mes o del pasado) con el mismo monto que un cobro por clasificar.
   const fijoDelCobro = (m) => { const cfg = state.cfg || {}, d = parse(m.fecha || today());
     for (const k of [0, -1]) { const ms = iso(new Date(d.getFullYear(), d.getMonth() + k, 1)).slice(0, 7);
@@ -2436,16 +2441,18 @@ html.discreto :is(.sdet b, #catHint b, #hist .diah .sm small.pp, .debt .rate.det
     box.replaceChildren(ver, x); }
   function renderBandeja() {
     const dudas = new Set(parecidos().map((p) => p.s.id)); // .80: el que está en «¿Es el mismo?» no sale aquí
-    const pend = state.movs.filter((m) => m.tipo === 'gasto' && (m.categoria === 'pendiente' || m.medio === 'sms') && !dudas.has(m.id)).sort((a, b) => (b.fecha || '').localeCompare(a.fecha || ''));
+    const pend = state.movs.filter((m) => ((m.tipo === 'gasto' && (m.categoria === 'pendiente' || m.medio === 'sms')) || (m.tipo === 'ingreso' && m.categoria === 'pendiente')) && !dudas.has(m.id)).sort((a, b) => (b.fecha || '').localeCompare(a.fecha || ''));
     $('bandHead').hidden = $('banda').hidden = !pend.length;
     if (!pend.length) return;
-    $('bandSub').textContent = pend.length + (pend.length === 1 ? ' cobro' : ' cobros') + ' · un toque y listo';
+    const soloCobros = pend.every((m) => !m._trans); // .87
+    $('bandSub').textContent = pend.length + (soloCobros ? (pend.length === 1 ? ' cobro' : ' cobros') : (pend.length === 1 ? ' movimiento' : ' movimientos')) + ' · un toque y listo';
     const opts = [['comida', 'Comidas y salidas'], ['gasolina', 'Gasolina'], ['otros', 'Otros'], ['varios', 'Gastos varios'], ['previsto', 'Previstos']];
     $('banda').replaceChildren(...pend.map((m) => {
+      if (m.tipo === 'ingreso') return cajaEntrada(m); // .87
       const box = el('div', 'bx');
       const top = el('div', 'top'); const t = el('div', 't');
-      t.append(el('div', null, m._comercio || m.nota || 'Cobro'), el('div', null, (MEDIO[m.medio] || 'Tarjeta sin identificar') + (m._tarjeta ? ' (' + m._tarjeta + ')' : '') + ' · ' + (m.fecha === today() ? 'hoy' : short(m.fecha))));
-      top.append(icon('pago'), t, el('b', null, fmt(num(m.monto))));
+      t.append(el('div', null, m._comercio || m.nota || 'Cobro'), el('div', null, (m._trans ? 'Desde tu cuenta' : (MEDIO[m.medio] || 'Tarjeta sin identificar') + (m._tarjeta ? ' (' + m._tarjeta + ')' : '')) + ' · ' + (m.fecha === today() ? 'hoy' : short(m.fecha))));
+      top.append(icon(m._trans ? 'salida' : 'pago'), t, el('b', null, fmt(num(m.monto)))); // .87
       const sug = m.categoria !== 'pendiente' ? m.categoria : sugerir(m._comercio);
       const chips = el('div', 'bchips');
       let medioSel = null, abonoCb = null;
@@ -2471,7 +2478,7 @@ html.discreto :is(.sdet b, #catHint b, #hist .diah .sm small.pp, .debt .rate.det
         if (m.medio === 'sms') { ab.hidden = medioSel.value !== 'visa'; medioSel.addEventListener('change', () => { ab.hidden = medioSel.value !== 'visa'; }); }
         pie.append(ab);
       }
-      const del = el('button', 'del', 'No es mío / borrar'); del.type = 'button'; del.setAttribute('aria-label', 'No es mío, borrar ' + (m._comercio || 'cobro') + ' ' + fmt(num(m.monto))); del.addEventListener('click', () => { if (tocar()) borrarMov(m); });
+      const del = el('button', 'del', m._trans ? 'Ya la anoté / borrar' : 'No es mío / borrar'); del.type = 'button'; del.setAttribute('aria-label', (m._trans ? 'Ya la anoté, borrar ' : 'No es mío, borrar ') + (m._comercio || 'cobro') + ' ' + fmt(num(m.monto))); del.addEventListener('click', () => { if (tocar()) borrarMov(m); });
       pie.append(del);
       const deuda = deudaDeComercio(m._comercio);
       if (deuda) {
@@ -2489,7 +2496,19 @@ html.discreto :is(.sdet b, #catHint b, #hist .diah .sm small.pp, .debt .rate.det
         });
         chips.append(bp);
       }
-      const fc = deuda ? null : fijoDelCobro(m); let fq = null; // .77
+      // .87: una transferencia con el monto de un pago que falta del calendario se anota como ese pago con un toque.
+      const pc = !deuda && m._trans ? pagoConMonto(num(m.monto)) : null;
+      if (pc) {
+        const bp = el('button', 'sug bpago', 'Pago: ' + pc.p.nombre); bp.type = 'button';
+        bp.setAttribute('aria-label', 'Es el pago ' + pc.p.nombre + ' de ' + fmt(num(m.monto)));
+        bp.addEventListener('click', async () => {
+          if (!db || !tocar()) return;
+          const doc = limpiar({ tipo: 'pago', a: pc.a, monto: num(m.monto), fecha: m.fecha, nota: m._comercio, pago_id: pc.p.id, creado: m.creado, editado: new Date().toISOString() });
+          avisoDeshacer('Pago: ' + pc.p.nombre + ' ' + fmt(num(m.monto)), [await db.doc('movs/' + m.id).set(doc)]);
+        });
+        chips.append(bp);
+      }
+      const fc = deuda || pc ? null : fijoDelCobro(m); let fq = null; // .77
       if (fc) {
         const mesF = MESES[parse(fc.ms + '-01').getMonth()];
         fq = el('div', 'bfijo'); const bf = el('button', 'mini', 'Sí, cobro fijo'); bf.type = 'button';
@@ -2506,7 +2525,7 @@ html.discreto :is(.sdet b, #catHint b, #hist .diah .sm small.pp, .debt .rate.det
         fq.append(el('span', null, '¿Es ' + fc.f.nombre + ' de ' + mesF + '?'), bf);
       }
       for (const [id, lbl] of opts) {
-        const b = el('button', id === sug && !deuda && !fc ? 'sug' : null, lbl); b.type = 'button'; b.setAttribute('aria-label', lbl + ': ' + (m._comercio || 'cobro') + ' ' + fmt(num(m.monto)));
+        const b = el('button', id === sug && !deuda && !fc && !pc ? 'sug' : null, lbl); b.type = 'button'; b.setAttribute('aria-label', lbl + ': ' + (m._comercio || 'cobro') + ' ' + fmt(num(m.monto)));
         b.addEventListener('click', async () => {
           if (!db || !tocar()) return;
           const medio = medioSel ? medioSel.value : m.medio;
@@ -2520,6 +2539,39 @@ html.discreto :is(.sdet b, #catHint b, #hist .diah .sm small.pp, .debt .rate.det
       }
       box.append(top, ...(fq ? [fq] : []), chips, pie); return box;
     }));
+  }
+  // .87: transferencia recibida por clasificar. Casi siempre es alguien que te devuelve su parte: se ofrecen los gastos de los 7 días
+  // anteriores donde todavía cabe (lo ya devuelto más esto no pasa del gasto), el más reciente primero; o «Es una entrada».
+  // Si ya anotaste a mano una devolución del mismo monto (2 días o menos), lo dice: lo normal es borrar esta.
+  function cajaEntrada(m) {
+    const box = el('div', 'bx'), top = el('div', 'top'), t = el('div', 't'), tr = m._trans || {}, monto = num(m.monto), quien = tr.pila || '';
+    t.append(el('div', null, m._comercio || 'Transferencia recibida'), el('div', null, 'A tu cuenta · ' + (m.fecha === today() ? 'hoy' : short(m.fecha))));
+    top.append(icon('ingreso'), t, el('b', null, '+' + fmt(monto)));
+    const devuelto = (id) => state.movs.filter((x) => esDev(x) && x.a === id).reduce((a, x) => a + num(x.monto), 0);
+    const hasta = m.fecha || today(), desde = addDays(hasta, -7);
+    const cands = state.movs.filter((g) => g.tipo === 'gasto' && ['comida', 'otros', 'varios', 'previsto', 'gasolina'].includes(g.categoria) && (g.fecha || '') >= desde && (g.fecha || '') <= hasta && num(g.monto) - devuelto(g.id) >= monto - 0.005)
+      .sort((a, b) => (b.fecha || '').localeCompare(a.fecha || '') || String(b.creado || '').localeCompare(String(a.creado || ''))).slice(0, 3);
+    const guardar = async (doc, aviso) => { if (!db || !tocar()) return;
+      avisoDeshacer(aviso, [await db.doc('movs/' + m.id).set(limpiar({ ...doc, monto, fecha: m.fecha, creado: m.creado, editado: new Date().toISOString() }))]); };
+    const chips = el('div', 'bchips');
+    for (const g of cands) {
+      const nom = String(g.nota || '').split(' · ')[0].trim() || nombreCat(g.categoria);
+      const b = el('button', 'bpago'); b.type = 'button';
+      b.append(document.createTextNode('Devolución de ' + nom + ' · '), el('span', 'bv', fmt(num(g.monto))));
+      b.setAttribute('aria-label', (quien ? quien + ' te devolvió ' : 'Devolución de ') + fmt(monto) + ' de ' + nom + ', ' + short(g.fecha));
+      b.addEventListener('click', () => guardar({ tipo: 'ingreso', concepto: 'Devolución', categoria: g.categoria, a: g.id, nota: quien }, (quien || 'Devolución') + ': +' + fmt(monto)));
+      chips.append(b);
+    }
+    const be = el('button', 'bpago', 'Es una entrada'); be.type = 'button'; be.setAttribute('aria-label', 'Es una entrada de ' + fmt(monto));
+    be.addEventListener('click', () => guardar({ tipo: 'ingreso', concepto: 'Entrada', nota: m._comercio || '' }, 'Entrada: +' + fmt(monto)));
+    chips.append(be);
+    const pie = el('div', 'pie');
+    const igual = state.movs.find((x) => esDev(x) && x.id !== m.id && Math.abs(num(x.monto) - monto) < 0.005 && Math.abs(parse(x.fecha) - parse(hasta)) <= 2 * 864e5);
+    if (igual) { const y = el('span', 'bya'); y.append(document.createTextNode('Ya anotaste '), el('b', null, fmt(monto)), document.createTextNode((igual.nota ? ' de ' + igual.nota : '') + ' el ' + short(igual.fecha))); pie.append(y); }
+    const del = el('button', 'del', 'Ya la anoté / borrar'); del.type = 'button'; del.setAttribute('aria-label', 'Ya la anoté, borrar ' + (m._comercio || 'transferencia') + ' ' + fmt(monto));
+    del.addEventListener('click', () => { if (tocar()) borrarMov(m); });
+    pie.append(del);
+    box.append(top, chips, pie); return box;
   }
   // .85: Gasolina vive en Inicio, en «Esta quincena», junto a Gastos varios y Previstos: es un presupuesto por quincena.
   function renderGas(force) {
@@ -2651,7 +2703,7 @@ html.discreto :is(.sdet b, #catHint b, #hist .diah .sm small.pp, .debt .rate.det
     else if (m.destino === 'salida') { key = 'salida'; what = 'Salida'; tipoLbl = 'Salida'; medio = ''; filtro = 'salida'; }
     else { key = 'ahorro'; what = 'Ahorro'; tipoLbl = 'Ahorro'; sign = '+'; inClass = ' in'; medio = m.desde === 'externo' ? 'Dinero extra' : 'Desde tu cuenta'; filtro = 'ahorro'; }
     if (m.tipo === 'gasto') tipoLbl = what;
-    if (m.categoria === 'pendiente') { return { key: 'pago', what: m._comercio || 'Cobro por clasificar', tipoLbl: 'Por clasificar', medio: MEDIO[m.medio] || 'Tarjeta', nota: 'Por clasificar', sign, inClass, filtro: 'pendiente', editable: false }; }
+    if (m.categoria === 'pendiente') { return { key: m._trans ? (m.tipo === 'ingreso' ? 'ingreso' : 'salida') : 'pago', what: m._comercio || 'Cobro por clasificar', tipoLbl: 'Por clasificar', medio: m._trans ? (m.tipo === 'ingreso' ? 'A tu cuenta' : 'Desde tu cuenta') : (MEDIO[m.medio] || 'Tarjeta'), nota: 'Por clasificar', sign, inClass, filtro: 'pendiente', editable: false }; }
     if (m.categoria === 'interes') { return { key: 'interes', what: 'Interés ' + debtName(m.medio), tipoLbl: 'Intereses', medio: 'Estado de cuenta', nota: m.nota || '', sign, inClass, filtro: 'interes', editable: false }; }
     if (m.categoria === 'fijo') { what = m.nota || 'Cobro fijo'; return { key, what, tipoLbl: 'Cobro fijo', medio, nota: 'Cobro fijo', sign, inClass, filtro, editable: true, soloDev: true }; } // .76: se abre para anotar una devolución
     const auto = m.concepto === 'auto' ? 'auto' : ''; // anotado solo por el puente (comercio conocido o pago detectado)
@@ -3515,7 +3567,31 @@ html.discreto :is(.sdet b, #catHint b, #hist .diah .sm small.pp, .debt .rate.det
 
   // Cobros que llegan por SMS (atajo de iPhone): el texto completo viene en la nota.
   // «Alertas PRF VISA XXXX: has realizado una compra por USD 12.00 en el comercio: COMERCIO EJEMPLO  2026/01/31 14:24:33 Inf.»
+  // .87: transferencias Transfer365 (el puente v11 las anota igual que los cobros). La fecha viene como día/mes/año.
+  // «BAC: Ha enviado Transfer365 AHORRO xxxx a ELIZABETH RIVERA por USD 20.00 fue completada el  30/11/2026 05:55:04 PM»
+  // «BAC: Ha recibido Transfer365 AHORRO de SAMUEL ERNESTO QUINTANILLA AGUILAR por USD 5.85 aplicada el 04/12/2026 11:11:37 AM»
+  const NOMBRE_MINUS = ['DE', 'DEL', 'LA', 'LAS', 'LOS', 'Y'];
+  const nombreBonito = (n) => { const t = String(n || '').replace(/\s+/g, ' ').trim(); if (!t || t !== t.toUpperCase()) return t;
+    return t.split(' ').map((w, i) => (i > 0 && NOMBRE_MINUS.includes(w) ? w.toLowerCase() : w.charAt(0) + w.slice(1).toLowerCase())).join(' '); };
+  function leerTransfer(t) {
+    const s = String(t || ''), m = s.match(/Ha\s+(enviado|recibido)\s+Transfer365\b/i);
+    if (!m) return null;
+    const env = m[1].toLowerCase() === 'enviado', resto = s.slice(m.index + m[0].length);
+    const r = resto.match(env ? /^(.*?)\s+a\s+(.+?)\s+por\s+USD\s*([\d,]+(?:\.\d{1,2})?)/i : /^(.*?)\s+de\s+(.+?)\s+por\s+USD\s*([\d,]+(?:\.\d{1,2})?)/i);
+    const nombre = r ? nombreBonito(r[2]) : '', monto = r ? parseMonto(r[3]) : NaN;
+    if (!nombre || !(monto >= 0)) return null;
+    const f = resto.slice(r[0].length).match(/(\d{1,2})\/(\d{1,2})\/(\d{4})/);
+    return { dir: env ? 'enviado' : 'recibido', nombre, pila: nombre.split(' ')[0], comercio: (env ? 'Transferencia a ' : 'Transferencia de ') + nombre, monto,
+      fecha: f ? f[3] + '-' + pad(+f[2]) + '-' + pad(+f[1]) : '' };
+  }
   function leerSms(m) {
+    // .87: una transferencia sale de la cuenta (enviada) o entra a ella (recibida, que queda como entrada por clasificar).
+    if ((m.tipo === 'gasto' && (m.categoria === 'pendiente' || m.medio === 'sms')) || (m.tipo === 'ingreso' && m.categoria === 'pendiente')) {
+      const tr = leerTransfer(m.nota);
+      if (tr) { const pend = m.categoria === 'pendiente';
+        return { ...m, tipo: pend && tr.dir === 'recibido' ? 'ingreso' : m.tipo, medio: 'cuenta', monto: tr.monto, fecha: tr.fecha || m.fecha,
+          nota: pend ? m.nota : tr.comercio, _comercio: tr.comercio, _tarjeta: '', _trans: tr }; }
+    }
     // La hoja no guarda «origen»: un cobro del SMS se reconoce por categoria «pendiente» o medio «sms» (tarjeta aún sin leer).
     if (!(m.tipo === 'gasto' && (m.categoria === 'pendiente' || m.medio === 'sms'))) return m;
     const txt = String(m.nota || '');
@@ -3657,7 +3733,7 @@ html.discreto :is(.sdet b, #catHint b, #hist .diah .sm small.pp, .debt .rate.det
   // ---------- Actualización automática ----------
   // El ícono de inicio del iPhone guarda su propia copia de la página. Al abrir la app se compara esta versión
   // con la publicada en GitHub y, si cambió, se descarga la nueva y se recarga una sola vez.
-  const VERSION = '2026-11-03.86';
+  const VERSION = '2026-11-03.87';
   $('ver').textContent = 'Versión ' + VERSION;
   let revisadoEn = 0;
   async function revisarVersion() {
