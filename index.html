@@ -44,8 +44,6 @@ h2 { font-size: 17px; }
 .card { padding: 18px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
 .ic { display: grid; place-items: center; flex: none; }
 .fx { display: grid; grid-template-columns: 40px 1fr auto; gap: 12px; align-items: center; padding-block: 6px; }
-.fx + .fx { border-top: 1px solid var(--line); padding-top: 10px; }
-.fx .ic { width: 40px; height: 40px; border-radius: 13px; }
 .fx .t div:first-child { font-weight: 600; }
 .fx .t div + div { font-size: 12px; color: var(--muted); }
 .fx .r { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
@@ -62,7 +60,6 @@ h2 { font-size: 17px; }
 .gasin { grid-column: 1 / -1; display: flex; align-items: center; }
 .gasin input { flex: 1; min-width: 0; font: inherit; font-size: 18px; font-weight: 700; color: var(--ink); background: var(--surface-2); border: 1px solid var(--line); border-radius: 12px; padding: 8px 12px; outline: none; }
 .gasin input:focus { border-color: var(--brand); }
-.gasin .mini.ghost { color: var(--muted); box-shadow: none; border: 1px solid var(--line); }
 .top-r { display: flex; align-items: center; gap: 10px; }
 .avatar-btn { border: 0; padding: 0; background: none; cursor: pointer; border-radius: 50%; }
 .avatar-ini { display: grid; place-items: center; background: var(--surface-2); color: var(--brand); font-weight: 800; font-size: 18px; }
@@ -106,7 +103,6 @@ html.discreto :is(#weekLeft, #wSub, .tile b, .fx .r b, .fbig b, .pay .r b, .mov 
 .hero .note { font-size: 13px; color: var(--muted); margin: 4px 0 0; white-space: pre-line; line-height: 1.4; }
 .visa-alert { color: var(--warn); padding: 10px 12px; font-size: 13px; font-weight: 500; display: flex; align-items: center; gap: 10px; }
 .visa-alert span { flex: 1; min-width: 0; }
-.visa-alert .mini { background: var(--warn); color: var(--on-brand); }
 .mov .info { cursor: pointer; min-width: 0; border-radius: 8px; }
 .mov .info:focus-visible { outline: 3px solid var(--brand-2); outline-offset: 2px; }
 
@@ -129,9 +125,7 @@ html.discreto :is(#weekLeft, #wSub, .tile b, .fx .r b, .fbig b, .pay .r b, .mov 
 .duo { display: grid; }
 .tile { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
 
-.tile .row { min-height: 26px; gap: 6px; }
 .tile .lbl { white-space: nowrap; }
-.tile .mini { padding: 4px 10px; }
 
 /* Pagos */
 .pay { display: grid; grid-template-columns: 48px 1fr auto; gap: 12px; align-items: center; padding: 10px; border-radius: 16px; }
@@ -149,9 +143,7 @@ html.discreto :is(#weekLeft, #wSub, .tile b, .fx .r b, .fbig b, .pay .r b, .mov 
 
 /* Movimientos */
 .daygrp { font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; margin-top: 6px; }
-.daygrp:first-child { margin-top: 0; }
 .mov { display: grid; grid-template-columns: 40px 1fr auto; align-items: center; gap: 12px; padding-block: 8px; }
-.mov .ic { width: 40px; height: 40px; border-radius: 13px; }
 .mov .what { font-weight: 600; overflow-wrap: anywhere; }
 .mov .sub { font-size: 12px; color: var(--muted); overflow-wrap: anywhere; }
 .mov .r { text-align: right; display: flex; flex-direction: column; align-items: flex-end; gap: 2px; }
@@ -199,7 +191,6 @@ form.stack { display: flex; flex-direction: column; gap: 16px; }
 /* Gastos varios */
 .ecard { padding: 14px 16px; gap: 10px; }
 .ehead { display: grid; grid-template-columns: 40px 1fr auto; align-items: center; gap: 12px; }
-.ecard .ic { width: 40px; height: 40px; border-radius: 13px; }
 .et { display: flex; flex-direction: column; min-width: 0; }
 .et span, .ev span { font-size: 12px; color: var(--muted); }
 .ev { display: flex; flex-direction: column; align-items: flex-end; }
@@ -208,7 +199,6 @@ form.stack { display: flex; flex-direction: column; gap: 16px; }
 .libre .lnk { border: 0; font: inherit; font-size: 12px; font-weight: 600; cursor: pointer; text-align: left; }
 .libre b { font-family: var(--num); font-size: 13px !important; font-weight: 800; color: var(--ink); letter-spacing: 0; }
 .abono { display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; border-radius: 14px; background: var(--surface-2); border: 1px solid var(--line); cursor: pointer; font-weight: 600; font-size: 14px; }
-.abono input { width: 20px; height: 20px; margin: 1px 0 0; accent-color: var(--brand); flex: none; }
 .abono small { display: block; font-weight: 400; font-size: 12px; color: var(--muted); }
 .gasin .abono { flex-basis: 100%; padding: 6px 10px; font-size: 13px; }
 .gasin { flex-wrap: wrap; }
@@ -217,7 +207,6 @@ form.stack { display: flex; flex-direction: column; gap: 16px; }
 .bx .top { display: grid; grid-template-columns: 40px 1fr auto; gap: 12px; align-items: center; }
 .bx .top .t div:first-child { font-weight: 600; overflow-wrap: anywhere; }
 .bx .top .t div + div { font-size: 12px; color: var(--muted); }
-.bx .ic { width: 40px; height: 40px; border-radius: 13px; }
 .bx .top b { font-family: var(--num); font-size: 18px; font-variant-numeric: tabular-nums; }
 .bchips { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
 .bchips button { font: inherit; font-size: 12px; font-weight: 700; line-height: 1.2; padding: 9px 4px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface-2); color: var(--ink); cursor: pointer; }
@@ -228,11 +217,9 @@ form.stack { display: flex; flex-direction: column; gap: 16px; }
 .bx .del { font: inherit; font-size: 12px; color: var(--muted); background: none; border: 0; cursor: pointer; text-decoration: underline; }
 .sfoot { margin: 0; font-size: 12px; color: var(--muted); }
 .sfoot.srow { display: flex; justify-content: space-between; align-items: baseline; color: var(--muted); font-size: 13px; }
-.sfoot.srow.ok, .sfoot.srow.bad { color: var(--muted); }
 .sfoot.srow b { font-size: 22px; } .sfoot.srow.ok b { color: var(--ok); } .sfoot.srow.bad b { color: var(--bad); }
 .chip { position: relative; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 10px 4px; border-radius: 16px; background: var(--surface-2); border: 2px solid transparent; font-size: 12px; font-weight: 600; text-align: center; }
 .chip input { position: absolute; opacity: 0; pointer-events: none; }
-.chip .ic { width: 36px; height: 36px; border-radius: 12px; }
 .chip:has(input:focus-visible) { outline: 3px solid var(--brand-2); }
 .fields { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
@@ -267,16 +254,13 @@ select:focus-visible, input:focus-visible { outline: 3px solid var(--brand-2); o
 /* Bloques: en vertical y en computadora no cambian nada (display: contents) */
 
 /* Teléfono en horizontal: todos los apartados fluyen en dos columnas que se equilibran solas */
-body { background: transparent; }
 .hero, .card, .tile { position: relative; overflow: hidden;
   border: 0; }
 /* Borde de luz: un hilo de medio punto que solo brilla en la esquina de arriba a la izquierda y la de abajo a la derecha */
-:is(.hero, .card, .tile) :is(button, .mini, .btn, input, select) { text-shadow: none; }
 .hero > *, .card > *, .tile > * { position: relative; z-index: 1; }
 .pay.soon { background: rgba(217,164,65,.14); } .pay.late { background: rgba(208,89,75,.16); }
 .scrim { background: rgba(0,0,0,.5); }
 
-.visa-alert { background: rgba(217,164,65,.14); }
 
 /* Aviso con Deshacer y estado sin señal */
 .toast { position: fixed; z-index: 40; left: 50%; transform: translateX(-50%); bottom: calc(92px + env(safe-area-inset-bottom, 0px)); width: min(440px, calc(100vw - 32px)); display: flex; align-items: center; gap: 12px; padding: 12px 12px 12px 18px; color: var(--ink); font-size: 14px; font-weight: 600; }
@@ -304,7 +288,6 @@ body[data-tab="pagos"] :is(#pagosHead, #pagos) { order: 1; }
 body[data-tab="pagos"] :is(#fijosHead, #fijos) { order: 2; }
 /* Gastos varios: barra pequeña con contorno, igual a la de la semana */
 .ebar { position: relative; margin: 30px 2px 10px; }
-#emerg .wfill { background: var(--ok); }
 #emerg.over .wfill { background: var(--bad); }
 #emerg .libre + .libre { margin-top: -2px; }
 #emerg { grid-column: 1 / -1; }
@@ -315,8 +298,6 @@ body[data-tab="pagos"] :is(#fijosHead, #fijos) { order: 2; }
 .tabs button i { font-style: normal; font-family: "Shippori Mincho B1", serif; font-weight: 800; line-height: 1.2; }
 .tabs button:focus-visible { outline: 3px solid var(--brand-2); outline-offset: 1px; }
 
-.fab, .fab:is(*) { left: auto; right: max(18px, calc(50vw - 208px)); transform: none; bottom: calc(84px + env(safe-area-inset-bottom, 0px)); width: 54px; height: 54px; padding: 0; border-radius: 50%;
-  display: grid; place-items: center; -webkit-backdrop-filter: none; backdrop-filter: none; }
 .fab svg { width: 24px; height: 24px; }
 .toast { bottom: calc(150px + env(safe-area-inset-bottom, 0px)); }
 
@@ -328,7 +309,6 @@ body[data-tab="pagos"] :is(#fijosHead, #fijos) { order: 2; }
 .wbar { position: relative; margin: 30px 2px 18px; }
 .wtrack { position: relative; }
 .wfill { position: absolute; width: 0; border-radius: 99px; background: var(--brand); transition: width .5s ease; }
-.hero.warn .wfill { background: var(--warn); }
 .hero.bad .big { color: var(--bad); }
 .wsub { margin: 7px 0 0; font-size: 13px; color: var(--muted); }
 .hero .visa-alert { margin-top: 14px; text-align: left; }
@@ -366,15 +346,9 @@ body[data-tab="pagos"] :is(#fijosHead, #fijos) { order: 2; }
 .tile .row { flex-wrap: wrap; row-gap: 6px; }
 
 /* Íconos Material Symbols (Rounded, trazo fino) y selección solo con color */
-.tabs button[aria-current="page"] { background: none; }
 .ic svg { width: 20px; height: 20px; }
 .seg { background: none; padding: 0; gap: 2px; }
-.seg label:has(input:checked) { background: none; color: var(--sel); }
-.seg label:has(#tEntrada:checked) { color: var(--sel-ok); }
-.chip, .chip:has(input:checked) { border-color: transparent; }
 
-.chip:has(input:checked) .ic { color: var(--sel); }
-.qchips span, .qchips label:has(input:checked) span { border-color: transparent; }
 .qchips label:has(input:checked) span { background: var(--surface-2); color: var(--sel-ok); }
 .qchips span svg { width: 18px; height: 18px; }
 .bchips button.sug { border-color: var(--line); }
@@ -386,14 +360,7 @@ html, body { touch-action: manipulation; }
    las otras pestañas en una sola columna centrada. La barra de pestañas queda abajo, más baja. */
 
 /* Todas las barras: contorno fino de 1 px y relleno adentro; delgadas pero con el borde visible */
-.wtrack, .prog, .fprog, .cam-bar { box-sizing: border-box; border-radius: 99px; }
 .prog, .fprog, .cam-bar { overflow: hidden; }
-.wtrack.sm { height: 11px; }
-.sobre .prog, .fprog { height: 10px; }
-.debt .prog, .cam-bar { height: 8px; }
-.debt .prog span { background: var(--ok); }
-.sobre .prog span, .fprog span, .cam-bar span { background: var(--brand); }
-.cam-row.fin .cam-bar span { background: var(--ok); }
 .hero.bad .wfill { background: var(--bad); }
 
 /* ===== Paletas de colores (Ajustes → Colores). Fondo siempre negro; cambian los acentos. ===== */
@@ -401,9 +368,6 @@ html, body { touch-action: manipulation; }
 
 /* Íconos de gasto parejos: todos del color del tema sobre el mismo fondo (solo el elegido cambia al color de selección).
    Los pagos van en el color de acento y las entradas en el color positivo, para distinguirlos. */
-.ic, .k-comida, .k-gasolina, .k-otros, .k-varios, .k-previsto, .k-fijo, .k-salida, .k-ahorro, .k-interes { background: rgba(255,255,255,.06); color: var(--brand); }
-.k-pago { background: rgba(var(--acento-rgb), .22); color: var(--acento-txt); }
-.k-ingreso { background: rgba(var(--ok-rgb), .18); color: var(--ok); }
 
 /* Por clasificar: el botón de pago de deuda ocupa toda la fila */
 .bchips .bpago { grid-column: 1 / -1; }
@@ -431,7 +395,6 @@ body[data-tab="reportes"] .app [data-t]:not([data-t~="reportes"]) { display: non
 .rmes div { text-align: center; }
 .rmes b { display: block; font-weight: 600; font-size: 16px; }
 .rmes span { display: block; font-size: 11px; color: var(--muted); letter-spacing: .14em; text-transform: uppercase; min-height: 16px; }
-.rtot { line-height: 1.05; }
 .rvacio { color: var(--muted); font-size: 14px; text-align: center; padding: 48px 8px; margin: 0; }
 .rcats { display: flex; flex-direction: column; }
 .rcat { width: 100%; display: grid; grid-template-columns: 10px 1fr auto auto; gap: 12px; align-items: center; padding: 11px 2px; background: none; border: 0; color: var(--ink); font: inherit; text-align: left; cursor: pointer; }
@@ -453,29 +416,19 @@ body[data-tab="reportes"] .app [data-t]:not([data-t~="reportes"]) { display: non
 .rm .lb { margin-top: 10px; font-size: 11.5px; color: var(--muted); }
 .rm .rq { margin-top: 2px; font-family: var(--num); font-weight: 800; font-size: 13px; color: var(--muted); }
 
-.rm.curso .col { opacity: .5; }
 .rm.curso .lb { font-style: italic; font-size: 10.5px; }
-.rm[aria-pressed="true"] .lb { color: var(--ink); font-weight: 600; }
 .rnota { margin: 16px 0 0; font-size: 11.5px; color: var(--muted); line-height: 1.5; }
 .rb { width: 100%; min-height: 0; border-radius: 99px; transition: height .5s ease; }
-.rm .col { gap: 6px; }
 /* Barras desnudas, sin ejes ni contorno */
-.rep .rb.in { background: rgba(var(--acento-rgb), .3); }
-.rep .rb.ga { background: var(--red); }
 html.discreto :is(.rtot, .rcat .rv, .rdet b, .rm .rq, .cerr .intv) { filter: blur(7px); }
 :is(.rtot, .rcat .rv, .rm .rq) { transition: filter .25s; }
 
 /* ===== Sin bordes: la separación es solo espacio y tono. Nada lleva contorno ni líneas divisorias. ===== */
 /* Tarjetas de cristal: se quita el hilo de luz; queda el vidrio */
 /* Líneas divisorias entre filas */
-.fx + .fx, .aj-row, .cam-pie, .debt, .sheet, .bx + .bx, .devs, .wlist { border-color: transparent !important; }
 /* Botones, campos, chips y píldoras: sin contorno, con un fondo apenas visible */
 .card, .tile, .hero, .pay, .abono, .visa-alert, .msg.notice, .sync, .pill, .chip, .qchips span, .bchips button, select, input[type=text], input[type=date], input[type=password], .gasin input, .bx .pie select { border-color: transparent !important; }
-.eye, .mini.ghost, .btn.ghost, .gasin .mini.ghost { border-color: transparent; }
-.avatar { box-shadow: none; }
 /* Barras: sin contorno; la parte vacía es una franja tenue y el relleno ocupa todo el alto */
-.wtrack, .prog, .fprog, .cam-bar { border: 0; }
-.prog, .fprog, .cam-bar { padding: 0; }
 .wfill, .wtrack.sm .wfill { left: 0; top: 0; bottom: 0; }
 /* Ajustar y + Extra: se abren a todo el ancho, justo debajo de las placas Cuenta y Ahorro */
 body[data-tab] .app .duo > form.card[data-t] { grid-column: 1 / -1; }
@@ -488,29 +441,20 @@ body[data-tab] .app .duo > form.card[data-t] { grid-column: 1 / -1; }
 .pvrow { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
 #pvVal { font-size: 22px; }
 .pvbox.neg #pvVal { color: var(--bad); }
-html.discreto :is(#pvVal, #pvSub b) { filter: blur(7px); }
 /* ===== .40 Estilo mate: superficies planas y grises (sin vidrio, luces ni grano), tarjeta de la semana alineada a la izquierda,
    números en Montserrat y pestañas sin caja. El gris toma un tinte leve de cada tema. ===== */
 /* El fondo de la página va en el mismo gris: en el iPhone se asoma arriba (barra de estado) y abajo, donde la capa fija no llega */
-.hero, .card, .tile, .qcard { box-shadow: none !important; -webkit-backdrop-filter: none; backdrop-filter: none; }
-.tile { padding: 18px; }
-.hero > *, .card > *, .tile > *, .qcard > * { text-shadow: none; }
-.sheet { -webkit-backdrop-filter: none; backdrop-filter: none; border: 0 !important; }
 /* En el teléfono el panel se prolonga hacia abajo con su mismo color, por si no llega al borde de la pantalla */
 .toast { border: 0; box-shadow: 0 10px 24px rgba(0,0,0,.35); -webkit-backdrop-filter: none; backdrop-filter: none; border-radius: 22px; }
 .mini.ghost, .btn.ghost, .gasin .mini.ghost { background: var(--m-chip); }
 .visa-alert { border: 0 !important; border-radius: 20px; }
 /* Botones: todos en el color de botones del tema, también el + */
-.fab, .fab:is(*) { background: var(--brand) !important; color: var(--on-brand) !important; box-shadow: none; }
 /* Cifras: el $ más pequeño */
-.hero .big, .tile b, .rtot, .rcat .rv, .ev b, .sfoot.srow b, .mov .v, .debt .amt, .pay .r b, .pay .d b, .fx .r b, .fbig b, .devln .v, .amount input, .amount span { font-family: var(--num); }
 .dl { font-size: .78em; font-weight: 600; margin-right: .1em; vertical-align: .08em; }
 .hero .big .dl, .rtot .dl { font-size: .55em; margin-right: .18em; vertical-align: .32em; }
 .tile b .dl { font-size: .62em; vertical-align: .24em; }
 .amount span { font-size: clamp(24px, 7.5vw, 34px); align-self: center; margin-top: -12px; }
 .amount input { font-size: clamp(40px, 13.5vw, 62px); min-width: 4.6em; max-width: 100%; }
-.tile b { font-size: 26px; }
-.rtot { font-size: clamp(26px, 8.2vw, 34px); }
 /* Tarjeta de la semana: etiqueta arriba, monto grande a la izquierda y la barra debajo */
 .hero { text-align: left; padding: 24px 24px 22px; }
 .hero::after { position: absolute; z-index: 1; }
@@ -519,23 +463,18 @@ html.discreto :is(#pvVal, #pvSub b) { filter: blur(7px); }
 .hero .wsub { order: 2; }
 .hero .wbar { order: 3; margin-top: 18px; }
 .hero .wmore { order: 4; align-self: flex-start; padding-left: 0; margin-top: 12px; }
-.hero .wtrack { height: 8px; }
 /* Pestañas sin caja: una franja del color del fondo, pegada abajo */
-.tabs { box-shadow: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
 
   .tabs { background: var(--m-bg) !important; border-radius: 0; width: 100vw; bottom: 0; padding: 10px 8px calc(14px + env(safe-area-inset-bottom, 0px)); }
   .tabs button { font-size: 10.5px; gap: 3px; }
   .tabs button i { font-size: 21px; }
   .tabs { --tabs-h: calc(63px + max(8px, env(safe-area-inset-bottom, 0px) - 8px)); box-sizing: border-box; height: var(--tabs-h); padding: 10px 8px 0; align-items: flex-start; }
-  .fab, .fab:is(*) { bottom: calc(77px + max(8px, env(safe-area-inset-bottom, 0px) - 8px)); }
-  .app { padding-bottom: calc(170px + env(safe-area-inset-bottom, 0px)); }
 
 /* iPhone, abierta desde el ícono de inicio: la zona de los elementos fijos termina antes del borde de abajo (le falta el alto de la barra de estado).
    Se alarga la página y las pestañas y el + se colocan midiendo desde arriba con el alto completo de la pantalla, para que lleguen al borde. */
 html { min-height: calc(100% + env(safe-area-inset-top, 0px)); }
 @media (display-mode: standalone) {
   .tabs { bottom: auto; top: calc(100vh - var(--tabs-h)); }
-  .fab, .fab:is(*) { bottom: auto; top: calc(100vh - 77px - max(8px, env(safe-area-inset-bottom, 0px) - 8px) - 54px); }
 }
 
 /* ===== .44 Color de cada tema: fondo y tarjetas teñidos, y el acento en los detalles ===== */
@@ -555,7 +494,6 @@ html { min-height: calc(100% + env(safe-area-inset-top, 0px)); }
 /* ===== .55 Estilo Tinta: reemplaza los cinco temas de color. Define color, tipografía (las del teléfono) y forma.
    Va siempre en data-paleta="tinta". Papel y Grafito existieron en la .55 y se quitaron en la .56, junto con el selector de Ajustes. ===== */
 /* --- Tinta: oscuro monocromo, sin tarjetas --- */
-:root[data-paleta="tinta"] { color-scheme: dark; }
 :root[data-paleta="tinta"] { --surface: #0C0C0D; --surface-2: #1E1E20;
   --line: transparent;
   --brand: #F4F4F2; --on-brand: #0C0C0D; --brand-2: #F4F4F2;
@@ -570,8 +508,6 @@ html { min-height: calc(100% + env(safe-area-inset-top, 0px)); }
 :root[data-paleta="tinta"] .sheet { box-shadow: 0 120px 0 0 #18181A; }
 
 :root[data-paleta="tinta"] .eye, :root[data-paleta="tinta"] .avatar-btn .avatar { background: #1E1E20; }
-:root[data-paleta="tinta"] .hero { padding-top: 8px; padding-bottom: 8px; }
-:root[data-paleta="tinta"] .hero::after { left: 8px; top: 8px; color: var(--muted); }
 :root[data-paleta="tinta"] .hero .big, :root[data-paleta="tinta"] .tile b, :root[data-paleta="tinta"] .rtot, :root[data-paleta="tinta"] .rcat .rv, :root[data-paleta="tinta"] .ev b, :root[data-paleta="tinta"] .sfoot.srow b, :root[data-paleta="tinta"] .mov .v, :root[data-paleta="tinta"] .debt .amt, :root[data-paleta="tinta"] .pay .r b, :root[data-paleta="tinta"] .pay .d b, :root[data-paleta="tinta"] .fx .r b, :root[data-paleta="tinta"] .fbig b, :root[data-paleta="tinta"] .devln .v, :root[data-paleta="tinta"] .amount input, :root[data-paleta="tinta"] .amount span { letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
 :root[data-paleta="tinta"] .hero.ok .wfill { background: var(--ink) !important; }
 :root[data-paleta="tinta"] .tabs button[aria-current="page"] { color: var(--ink); }
@@ -582,19 +518,14 @@ html { min-height: calc(100% + env(safe-area-inset-top, 0px)); }
 :root[data-paleta="tinta"] .hero::after { content: "Te quedan esta semana"; text-transform: none; letter-spacing: 0; font-size: 15px; font-weight: 400; }
 :root[data-paleta="tinta"] .hero .big, :root[data-paleta="tinta"] .hero .big:is(*) { margin-top: 30px; line-height: 1; }
 :root[data-paleta="tinta"] .hero .big .dl { font-size: .3em; vertical-align: 1.5em; font-weight: 400; margin-right: .15em; }
-:root[data-paleta="tinta"] .wtrack, :root[data-paleta="tinta"] .prog, :root[data-paleta="tinta"] .fprog, :root[data-paleta="tinta"] .cam-bar { height: 2px !important; }
 :root[data-paleta="tinta"] .wmore, :root[data-paleta="tinta"] .lnk { color: var(--muted); font-weight: 400; }
 /* Saldos en renglones: nombre a la izquierda, cifra a la derecha */
-:root[data-paleta="tinta"] .duo { grid-template-columns: 1fr !important; }
 :root[data-paleta="tinta"] .tile:not(.desk-only) { display: grid; grid-template-columns: 1fr auto; align-items: baseline; column-gap: 12px; row-gap: 2px; padding-top: 14px; padding-bottom: 14px; }
 :root[data-paleta="tinta"] .tile > .row { grid-column: 1; grid-row: 1; justify-content: flex-start; gap: 12px; min-height: 0; }
 :root[data-paleta="tinta"] .tile > b { grid-column: 2; grid-row: 1; text-align: right; font-size: 24px; }
 :root[data-paleta="tinta"] .tile > .libre, :root[data-paleta="tinta"] .tile > .ebar, :root[data-paleta="tinta"] .tile > .pvbox { grid-column: 1 / -1; }
 :root[data-paleta="tinta"] .tile .lbl, :root[data-paleta="tinta"] .pvrow .lbl { text-transform: none; letter-spacing: 0; font-size: 17px; font-weight: 400; color: var(--ink); }
-:root[data-paleta="tinta"] .mini:not(.ghost) { background: transparent; font-size: 14px; }
-:root[data-paleta="tinta"] .hero .big, :root[data-paleta="tinta"] .tile b, :root[data-paleta="tinta"] .rtot, :root[data-paleta="tinta"] .rcat .rv, :root[data-paleta="tinta"] .ev b, :root[data-paleta="tinta"] .sfoot.srow b, :root[data-paleta="tinta"] .mov .v, :root[data-paleta="tinta"] .debt .amt, :root[data-paleta="tinta"] .pay .r b, :root[data-paleta="tinta"] .pay .d b, :root[data-paleta="tinta"] .fbig b, :root[data-paleta="tinta"] #pvVal { font-weight: 400; }
 :root[data-paleta="tinta"] h2, :root[data-paleta="tinta"] .et b, :root[data-paleta="tinta"] .pdseg button { font-weight: 500; }
-:root[data-paleta="tinta"] .ic { background: transparent; width: auto; color: var(--muted); }
 :root[data-paleta="tinta"] .app { gap: 22px; }
 :root[data-paleta="tinta"] #tabs .fab, :root[data-paleta="tinta"] #tabs .fab:is(*) { width: 46px; height: 46px; margin-top: -2px; background: #1B1B1D !important; color: #F2F2F0 !important; }
 /* ===== .57: centavos más pequeños en los montos, y el sello del pie vuelve a leerse (en Tinta el fondo y el kanji eran del mismo color) ===== */
@@ -612,14 +543,11 @@ html.discreto :is(#qSub, #qMsg, #visaTxt, .mov .sub.conmonto, .tuparte, .devln .
 :root[data-paleta="tinta"] .mini:not(.ghost) { color: var(--ink); font-weight: 500; padding: 12px 0; margin: -12px 0; }
 :root[data-paleta="tinta"] .mini.ghost { background: transparent; color: var(--muted); padding: 12px 0; margin: -12px 0; }
 :root[data-paleta="tinta"] .aj-act, :root[data-paleta="tinta"] .gasin { gap: 18px; }
-:root[data-paleta="tinta"] .lnk { padding: 10px 0; margin: -10px 0; }
 /* Selección que se nota: categorías del panel Anotar y sugerencia de «Por clasificar» */
 :root[data-paleta="tinta"] .chip { color: #A0A0A5; }
-:root[data-paleta="tinta"] .chip:has(input:checked) { background: #2E2E32; color: var(--ink); }
 :root[data-paleta="tinta"] .bchips button.sug { background: #2E2E32; color: var(--ink); }
 :root[data-paleta="tinta"] .b-yo { background: #2A2A2D; color: var(--ink); }
 /* Reportes: las rebanadas chicas se distinguen del fondo y un «quedó» negativo va en rojo */
-:root[data-paleta="tinta"] .rm .rq.neg { color: var(--bad); }
 /* La cifra de la semana se achica en pantallas angostas en vez de cortarse */
 :root[data-paleta="tinta"] .hero .big, :root[data-paleta="tinta"] .hero .big:is(*) { font-size: min(96px, 22.4vw); }
 /* Centavos: en listas, donde la cifra ya es chica, se achican menos */
@@ -650,7 +578,7 @@ html.discreto :is(.fx .t .fsub .sub, #devTit, #devHint, #qHint) { filter: blur(7
 /* ===== .63 · Grupos (opción A, elegida el 28 nov): paneles sin borde, línea fina entre renglones, títulos de grupo y acciones en pastilla ===== */
 :root[data-paleta="tinta"] .glabel { font-size: 13px; font-weight: 400; color: #8E8E93; letter-spacing: .02em; margin: 8px 0 -10px; padding: 0 4px; }
 .glabel:has(+ [hidden]) { display: none; }
-.glabel:has(+ #sobre[hidden]) { display: none; } /* .68 */
+ /* .68 */
 .duo > .glabel { grid-column: 1 / -1; margin-bottom: -2px; }
 :root[data-paleta="tinta"] .duo { gap: 12px !important; }
 :root[data-paleta="tinta"] :is(.duo > .tile, #sobre, #pagos, #fijos, #debts, #camino, #hist) { background: #151517 !important; border-radius: 20px !important; padding: 16px 18px !important; }
@@ -707,7 +635,7 @@ html.discreto :is(.fx .t .fsub .sub, #devTit, #devHint, #qHint) { filter: blur(7
   #fab:active { scale: .92; }
   .tabs button:active { scale: .9; }
   :root[data-paleta="tinta"] .mini.chk.an-pop { animation: an-pop .3s ease both; background: #F2F2F0 !important; color: #0C0C0D !important; opacity: 1; }
-  @keyframes an-cas { from { opacity: 0; transform: translateY(14px); filter: blur(6px); } to { opacity: 1; transform: none; filter: blur(0); } }
+  @keyframes an-cas { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } } /* .91: sin desenfoque (pintar cada caja borrosa costaba de 2 a 9 veces más) */
   .an-in { animation: an-cas .5s cubic-bezier(.2, .8, .2, 1) backwards; animation-delay: calc(var(--i, 0) * 55ms); } /* .72: en cascada */
   #rep .rb.an-crece { transition: height .7s cubic-bezier(.2, .8, .2, 1); transition-delay: calc(var(--i, 0) * 45ms); }
 }
@@ -738,7 +666,7 @@ html.discreto :is(.fx .t .fsub .sub, #devTit, #devHint, #qHint) { filter: blur(7
 .hres b { color: var(--ink); font-weight: 600; }
 .bfijo { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 10px 0 2px; font-size: 14px; }
 .dcero { display: flex; width: 100%; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 0 4px; background: none; border: 0; color: inherit; font: inherit; text-align: left; cursor: pointer; }
-.dcero .t { display: flex; flex-direction: column; gap: 2px; min-width: 0; } .dcero .n { font-size: 15px; } .dcero .s, .dcero .v { font-size: 13px; color: var(--muted); }
+.dcero .t { display: flex; flex-direction: column; gap: 2px; min-width: 0; }  .dcero .s, .dcero .v { font-size: 13px; color: var(--muted); }
 /* .79: Movimientos con los días seguidos y lo gastado de cada día, ritmo de la semana y dígitos que ruedan */
 #hist .dg { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin: 24px 0 2px; }
 #hist .dg:first-child { margin-top: 0; }
@@ -755,7 +683,6 @@ html.discreto #hist .dtot { filter: blur(7px); }
 @media (prefers-reduced-motion: reduce) { .rd .rn, .rd .ro { animation: none; } .rd .ro { display: none; } }
 /* .80: frecuentes en Anotar, «¿Es el mismo?» y cierre de mes */
 .frec { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; margin: -2px -18px 0; padding: 0 18px 2px; }
-.frec[hidden] { display: none; }
 .frec::-webkit-scrollbar { display: none; }
 .frec button { flex: none; display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 14px; border-radius: 99px; border: 0; background: #1E1E20;
   color: #F2F2F0; font: inherit; font-size: 14px; font-weight: 500; cursor: pointer; white-space: nowrap; }
@@ -793,16 +720,11 @@ html.discreto :is(#dup .v) { filter: blur(7px); }
 #rep .rcat.conbarra { grid-template-columns: 1fr auto auto; row-gap: 8px; padding: 12px 2px; }
 #rep .rcat .rln { grid-column: 1 / -1; height: 3px; border-radius: 2px; background: #1E1E20; overflow: hidden; display: block; }
 #rep .rcat .rln i { display: block; height: 100%; border-radius: 2px; background: #F2F2F0; }
-#rep .rcat.alerta .rln i { background: var(--warn); }
 #rep .rcat + .rcat { border-top: 1px solid #1E1E20; }
 #rep .rcal { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; }
 #rep .rcal .rcd { font-size: 11px; color: #8E8E93; text-align: center; padding-bottom: 2px; }
 #rep .rcel { aspect-ratio: 1; border: 0; border-radius: 8px; font: inherit; font-size: 12px; font-variant-numeric: tabular-nums; cursor: pointer; padding: 0; }
 #rep .rcel.t0 { background: #1A1A1C; color: #8E8E93; }
-#rep .rcel.t1 { background: #2E2E32; color: #A6A6AB; }
-#rep .rcel.t2 { background: #535358; color: #E0E0E0; }
-#rep .rcel.t3 { background: #9A9A9F; color: #0C0C0D; }
-#rep .rcel.t4 { background: #F2F2F0; color: #0C0C0D; }
 #rep .rcel.tx { background: transparent; color: #3A3A3E; box-shadow: inset 0 0 0 1px #1E1E20; cursor: default; }
 #rep .rcel[aria-pressed="true"] { box-shadow: 0 0 0 2px #0C0C0D, 0 0 0 3.5px #F2F2F0; }
 #rep .rdia { margin-top: 12px; padding: 12px 14px; border-radius: 14px; background: #151517; display: flex; flex-direction: column; gap: 8px; font-size: 13px; color: #A6A6AB; }
@@ -811,11 +733,9 @@ html.discreto :is(#dup .v) { filter: blur(7px); }
 #rep .rdia span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 #rep .rdia b { color: #F2F2F0; font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; }
 #rep .rdia .dev b { color: var(--ok); }
-#rep .rley i.li { background: #5E5E63; } #rep .rley i.lg { background: #F2F2F0; }
 #rep .rbars { margin-top: 18px; }
 #rep .rbars .rm .col { height: 110px; gap: 5px; }
 #rep .rb2 { width: 14px; border-radius: 3px; }
-#rep .rb2.in { background: #5E5E63; } #rep .rb2.ga { background: #F2F2F0; }
 #rep .rbars .rm .rq { color: #F2F2F0; } #rep .rbars .rm .rq.neg { color: var(--bad); }
 #rep .rbars .rm.curso .col { opacity: .5; }
 #rep .rbars .rm[aria-pressed="true"] .lb { color: #F2F2F0; font-weight: 600; }
@@ -824,8 +744,10 @@ html.discreto #rep :is(.rdia b, .rtop em i) { filter: blur(6px); }
 /* ===== .82 · Parte 4 (8 dic): mantener presionado, interruptores del iPhone, deuda en cero, fijos ya cobrados y semana pasada (jalar para actualizar se quitó en la .84) ===== */
 /* 1. Mantener presionado un movimiento: la fila se levanta, lo demás se oscurece y sale el menú */
 .mvw .mov { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
-.lpa { position: fixed; inset: 0; z-index: 80; background: rgba(0,0,0,0); transition: background .2s, -webkit-backdrop-filter .2s, backdrop-filter .2s, opacity .15s; }
-.lpa.on { background: rgba(0,0,0,.55); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+.lpa { position: fixed; inset: 0; z-index: 80; transition: opacity .15s; }
+/* .91: el fondo borroso queda fijo y solo cambia su opacidad (antes se animaba el desenfoque, que es caro de pintar) */
+.lpa::before { content: ''; position: absolute; inset: 0; background: rgba(0,0,0,.55); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); opacity: 0; transition: opacity .2s; }
+.lpa.on::before { opacity: 1; }
 .lpa.sale { opacity: 0; pointer-events: none; }
 .lpcopia { position: fixed; margin: 0; background: #232326 !important; border-radius: 16px; padding: 12px 14px !important; box-sizing: border-box; box-shadow: 0 10px 30px rgba(0,0,0,.5); transition: transform .2s; pointer-events: none; }
 .lpa.on .lpcopia { transform: scale(1.03); }
@@ -835,7 +757,6 @@ html.discreto #rep :is(.rdia b, .rtop em i) { filter: blur(6px); }
 .lpmenu button { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; padding: 13px 16px; border: 0; background: none; color: #F2F2F0; font: inherit; font-size: 16px; text-align: left; cursor: pointer; }
 .lpmenu button + button { border-top: 1px solid #363639; }
 .lpmenu button:active, .lpmenu button:focus-visible { background: #303033; outline: none; }
-.lpmenu button.rojo { color: #FF6B5E; }
 .lpmenu svg { width: 18px; height: 18px; flex: none; }
 /* 2. Interruptores: en el iPhone son los del sistema (vibran al cambiarlos); donde no existen se dibujan con la misma forma */
 .sw, .abono input.sw { width: 51px; height: 31px; margin: 0; flex: none; }
@@ -858,7 +779,6 @@ html.discreto #rep :is(.rdia b, .rtop em i) { filter: blur(6px); }
 #debts .cka { display: inline-flex; justify-self: end; }
 #debts .cka .ck { width: 26px; height: 26px; }
 #debts .rate.pagada { color: #F2F2F0; }
-#debts .debt.encero .prog span { background: #F2F2F0 !important; }
 .cama { margin: 0 0 16px; }
 .cama .l { display: flex; justify-content: space-between; gap: 10px; font-size: 13px; color: #8E8E93; }
 .cama .l b { color: #F2F2F0; font-weight: 600; }
@@ -882,7 +802,7 @@ html.discreto #rep :is(.rdia b, .rtop em i) { filter: blur(6px); }
 .hero .semp { order: 4; margin: -6px 0 0; font-size: 13px; color: #8E8E93; }
 .hero .semp b { color: #F2F2F0; font-weight: 600; }
 html.discreto :is(.hero .semp b, .cama .de) { filter: blur(7px); }
-@media (prefers-reduced-motion: reduce) { .lpa, .lpcopia, .lpmenu { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .lpa, .lpa::before, .lpcopia, .lpmenu { transition: none; } }
 /* ===== .84 · Movimientos por día: solo hoy abierto; cada día es un renglón con cuántos movimientos y lo gastado, y se abre con un toque ===== */
 #hist .diah { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; margin: 0; padding: 12px 0; border: 0; border-top: 1px solid #1E1E20; background: none; color: #F2F2F0; font: inherit; text-align: left; cursor: pointer; }
 #hist .dg + .diah { border-top: 0; padding-top: 8px; }
@@ -920,7 +840,6 @@ html.discreto #cierre .cs b { filter: blur(7px); }
 #gasVal { font-size: 22px; }
 .gasbox.neg #gasVal { color: var(--bad); }
 #gasForm { margin-top: 10px; }
-html.discreto :is(#gasVal, #gasSub b) { filter: blur(7px); }
 #hist .diah .sm { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; }
 #hist .diah .sm small { font-size: 12.5px; color: #8E8E93; }
 .edacc { display: flex; gap: 10px; }
@@ -932,6 +851,8 @@ html.discreto :is(#gasVal, #gasSub b) { filter: blur(7px); }
 /* ===== .86: segunda revisión del 8 dic (cinco testers) ===== */
 /* revisión completa: zonas de toque de 44 px en los botones chicos, foco visible en los días, ✓ sin animación con «Reducir movimiento» */
 :is(#pagos .pay .r .mini, #ajAdd, #gasBtn, #wMore, #ahVer, #ahAdd, #ahOut, #pdSeg button, #camino .cam-ver, #cierre .x, #eyeBtn, #close, #ajustesClose, #ajClose)::before { content: ''; position: absolute; inset: -8px -4px; }
+/* .91: sin esto la zona crecía hasta la caja de arriba (tocar el nombre de un pago era tocar «Pagué», el ojo cubría la pantalla) */
+:is(#pagos .pay .r .mini, #ajAdd, #gasBtn, #ahVer, #ahAdd, #ahOut, #eyeBtn, #close, #ajustesClose, #ajClose) { position: relative; }
 #hist :is(.diah, .semh):focus-visible { outline: 3px solid var(--brand-2); outline-offset: 2px; }
 #debts .dcero .v i { font-style: normal; }
 @media (prefers-reduced-motion: reduce) { .ck.dibuja path { animation: none; } }
@@ -945,7 +866,6 @@ html.discreto :is(#gasVal, #gasSub b) { filter: blur(7px); }
 .sdet .sdr b { color: var(--ink); font-weight: 500; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .sdet .sdr b .dl { color: var(--muted); }
 html.discreto :is(.sdet b, #catHint b, #hist .diah .sm small.pp, .debt .rate.det, #hist .hres b, #pagos .masad .mq, .frec button i) { filter: blur(7px); }
-#hist .diah .sm small.pp { color: #8E8E93; }
 #hist .daygrp.semh { width: 100%; padding: 14px 0; margin: 0; border: 0; border-top: 1px solid #1E1E20; background: none; color: var(--muted); font: inherit; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; text-align: left; cursor: pointer; align-items: center; }
 #hist .dg + .daygrp.semh, #hist .daygrp.semh:first-child { margin-top: 18px; }
 #hist .daygrp.semh + .daygrp.semh { margin-top: 0; }
@@ -969,7 +889,7 @@ html.discreto :is(.sdet b, #catHint b, #hist .diah .sm small.pp, .debt .rate.det
   --acento: #FCA311; --acento-t: #101010; --acento2: #E5E5E5; --acento2-t: #101010;
   --hero-ok: #FCA311; --hero-ok-t: #101010; --hero-ritmo: #E85D04; --hero-ritmo-t: #101010; --hero-mal: #E5383B; --hero-mal-t: #FFFFFF; --cal: #FCA311; --cal-t: #101010;
   --c-interes: #E5383B; --t-interes: #101010; --c-pendiente: #E85D04; --t-pendiente: #101010; --c-ingreso: #2FBF71; --t-ingreso: #101010; --c-ahorro: #74C69D; --t-ahorro: #101010; --c-salida: #C8C8CC; --t-salida: #101010; --c-comida: #FCA311; --t-comida: #101010; --c-gasolina: #2FBF71; --t-gasolina: #101010; --c-otros: #E9D8A6; --t-otros: #101010; --c-varios: #8D99AE; --t-varios: #101010; --c-previsto: #B5835A; --t-previsto: #101010; --c-fijo: #E5E5E5; --t-fijo: #101010; --c-pago: #E5E5E5; --t-pago: #101010;
-  --verde: #2FBF71; --ok: #2FBF71; --ok-rgb: 47,191,113; --sel-ok: #2FBF71; --rojo: #E5383B; --bad: #E5383B;
+  --verde: #2FBF71; --ok: #2FBF71; --ok-rgb: 47,191,113; --sel-ok: #2FBF71; --rojo: #E5383B; --bad: #E95356; /* .91: el rojo de texto, un poco más claro para leerse bien sobre los paneles */
 }
 /* Color de cada categoría (--kc fondo, --kt dibujo): ícono, ficha de Anotar, barras de Reportes y punto de Esta quincena */
 :root[data-paleta="tinta"] :is(.k-comida, .chip:has(.k-comida), #rep .rcat[data-f="cat:comida"]) { --kc: var(--c-comida); --kt: var(--t-comida); }
@@ -1018,7 +938,6 @@ html.discreto :is(.sdet b, #catHint b, #hist .diah .sm small.pp, .debt .rate.det
 
 /* Barras un poco más gruesas para que el color se vea; lo pagado va en el acento */
 :root[data-paleta="tinta"] :is(.wtrack, .prog, .fprog, .cam-bar) { height: 4px !important; border-radius: 99px; }
-:root[data-paleta="tinta"] :is(.wfill, .prog span, .fprog span, .cam-bar span) { border-radius: 99px; }
 :root[data-paleta="tinta"] :is(#sBar, .sobre .prog span, .fprog span, .cam-bar span, .cama .fill) { background: var(--verde, var(--acento)); }
 :root[data-paleta="tinta"] .debt .prog span, :root[data-paleta="tinta"] #debts .debt.encero .prog span { background: var(--verde, var(--acento)) !important; }
 :root[data-paleta="tinta"] .ck :is(circle, path) { stroke: var(--verde, var(--acento)); }
@@ -1309,7 +1228,7 @@ html.discreto :is(.sdet b, #catHint b, #hist .diah .sm small.pp, .debt .rate.det
   const DIAS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
 
   const $ = (id) => document.getElementById(id);
-  const money = (v, dec) => (v < 0 ? '−$' : '$') + Math.abs(v).toLocaleString('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec });
+  const NFS = {}; const money = (v, dec) => (v < 0 ? '−$' : '$') + (NFS[dec] || (NFS[dec] = new Intl.NumberFormat('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec }))).format(Math.abs(v)); // .91: un formato por número de decimales
   const fmt = (v) => money(v, 2);
   const fmt0 = (v) => money(Math.round(v), 0);
   const pad = (n) => String(n).padStart(2, '0');
@@ -1321,7 +1240,7 @@ html.discreto :is(.sdet b, #catHint b, #hist .diah .sm small.pp, .debt .rate.det
   const weekStart = () => { const d = new Date(); d.setDate(d.getDate() - (d.getDay() + 6) % 7); return iso(d); };
   const daysTo = (s) => Math.round((parse(s) - parse(today())) / 864e5);
   // .86: un pago del calendario está hecho cuando cada parte tiene su movimiento (antes bastaba uno).
-  const parteHecha = (p, a) => state.movs.some((m) => m.pago_id === p.id && (!a || !m.a || m.a === a));
+  const parteHecha = (p, a) => { const l = pagosHechos.get(p.id); return !!l && (!a || l.some((x) => !x || x === a)); };
   const pagoHecho = (p) => (p.partes && p.partes.length ? p.partes.every((x) => parteHecha(p, x.a)) : parteHecha(p));
   const whenTxt = (n) => n === 0 ? 'Hoy' : n === 1 ? 'Mañana' : n > 1 ? 'En ' + n + ' días' : 'Venció hace ' + (-n) + (n === -1 ? ' día' : ' días');
   const num = (x) => +x || 0;
@@ -1390,7 +1309,7 @@ html.discreto :is(.sdet b, #catHint b, #hist .diah .sm small.pp, .debt .rate.det
   // .86: debajo de las categorías, de dónde sale el gasto y cuánto queda ahí («Otros» y «Gastos varios» se confundían).
   function pintarCatHint() { const h = $('catHint'), r = document.querySelector('input[name=cat]:checked');
     if (!state.cfg || !r || tipo() !== 'gasto' || editing) { h.hidden = true; return; }
-    const c = compute(), cfg = state.cfg, cat = r.value; let tx = '', v = null;
+    const c = state.last || compute(), cfg = state.cfg, cat = r.value; // .91: el cálculo del último dibujo let tx = '', v = null;
     const f = $('fecha').value || today(), w = addDays(f, -((parse(f).getDay() + 6) % 7)), pd = periodo(), enPd = f >= pd.desde && f < pd.hasta; // .86: según la fecha elegida
     if (cat === 'comida' || cat === 'otros') {
       if (w === weekStart()) { tx = 'Sale de tu semana · '; v = round2((num(cfg.limite_semana) || 55) - c.weekSpent); }
@@ -1603,7 +1522,6 @@ html.discreto :is(.sdet b, #catHint b, #hist .diah .sm small.pp, .debt .rate.det
     document.querySelectorAll('#pdSeg [data-sub]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.sub === t)));
     window.scrollTo(0, 0);
     if (gasAbierto && t !== 'inicio') { gasAbierto = false; renderGas(true); } // .60; .86: Poner gas está en Inicio
-    if (t === 'inicio' && state.last) render();
     if (t === 'reportes') renderReportes();
     if (otra && MOV()) animarTab(); // .67; .68: anima las cajas visibles; .72: al final, con todo ya dibujado
     moverRaya();
@@ -1692,7 +1610,8 @@ html.discreto :is(.sdet b, #catHint b, #hist .diah .sm small.pp, .debt .rate.det
   // Devolución: alguien te pagó su parte de un gasto. Es una entrada (sube la cuenta) ligada al gasto (a = id del gasto)
   // y con su categoría, para que la semana, gasolina y gastos varios cuenten solo tu parte.
   const esDev = (m) => m.tipo === 'ingreso' && m.concepto === 'Devolución';
-  const fechaDev = (d) => { const g = state.movs.find((x) => x.id === d.a); return g ? g.fecha : d.fecha; };
+  let fechaPorId = new Map(), pagosHechos = new Map(); // .91: índices que arma mezclar() (antes se recorría toda la lista en cada consulta)
+  const fechaDev = (d) => { const f = fechaPorId.get(d.a); return f !== undefined ? f : d.fecha; };
   const gastado = (cat, desde, hasta) => round2(state.movs.filter((m) => m.tipo === 'gasto' && m.categoria === cat && m.fecha >= desde && m.fecha < hasta).reduce((s, m) => s + num(m.monto), 0)
     - state.movs.filter((m) => esDev(m) && m.categoria === cat && fechaDev(m) >= desde && fechaDev(m) < hasta).reduce((s, m) => s + num(m.monto), 0));
   function compute() {
@@ -1739,7 +1658,7 @@ html.discreto :is(.sdet b, #catHint b, #hist .diah .sm small.pp, .debt .rate.det
         }
         estimado = round2(est); saldo += estimado;
       }
-      return { ...d, saldo: round2(saldo), estimado, ultimo, proximo, saldoEn: (f) => round2(saldoAl(f) + estF.filter((e) => e[0] <= f).reduce((a, e) => a + e[1], 0)) }; // .80
+      return { ...d, saldo: round2(saldo), estimado, ultimo, proximo, cortesFalta: estF.map((e) => e[0]), saldoEn: (f) => round2(saldoAl(f) + estF.filter((e) => e[0] <= f).reduce((a, e) => a + e[1], 0)) }; // .80
     });
 
     const conTarjeta = new Set((cfg.deudas || []).map((d) => d.id)); // .86
@@ -1769,10 +1688,9 @@ html.discreto :is(.sdet b, #catHint b, #hist .diah .sm small.pp, .debt .rate.det
 
     const ws = weekStart();
     const wcats = CATS.filter((c) => c.semana).map((c) => c.id);
-    const perDay = Array.from({ length: 7 }, (_, i) => {
-      const f = addDays(ws, i);
-      return { f, v: sum(state.movs.filter((m) => m.tipo === 'gasto' && wcats.includes(m.categoria) && m.fecha === f)) - sum(state.movs.filter((m) => esDev(m) && wcats.includes(m.categoria) && fechaDev(m) === f)) };
-    });
+    const perDay = (() => { const ix = new Map(), g = [0, 0, 0, 0, 0, 0, 0], dv = [0, 0, 0, 0, 0, 0, 0]; for (let i = 0; i < 7; i++) ix.set(addDays(ws, i), i); // .91: una sola pasada
+      state.movs.forEach((m) => { if (!wcats.includes(m.categoria)) return; if (m.tipo === 'gasto') { const i = ix.get(m.fecha); if (i !== undefined) g[i] += num(m.monto); } else if (esDev(m)) { const i = ix.get(fechaDev(m)); if (i !== undefined) dv[i] += num(m.monto); } });
+      return [...ix.keys()].map((f, i) => ({ f, v: g[i] - dv[i] })); })();
     const weekSpent = round2(perDay.reduce((a, d) => a + d.v, 0)); // .86: redondeado
 
     // Compras nuevas con la Visa que aún no se abonan (sin contar los pagos del calendario, que cubren el saldo anterior).
@@ -1782,7 +1700,7 @@ html.discreto :is(.sdet b, #catHint b, #hist .diah .sm small.pp, .debt .rate.det
     const pd = periodo();
     const emergUsed = gastado('varios', pd.desde, pd.hasta);
 
-    return { debts, cuenta, ahorro: round2(ahorro), weekSpent, perDay, visaPend: Math.max(0, round2(visaPend - parecidos().filter((p) => p.s.medio === 'visa').reduce((a, p) => a + num(p.s.monto), 0))), /* .80: sin el cobro de «¿Es el mismo?» */ emergUsed, emergNext: pd.hasta };
+    return { debts, cuenta: round2(cuenta), ahorro: round2(ahorro), weekSpent, perDay, visaPend: Math.max(0, round2(visaPend - parecidos().filter((p) => p.s.medio === 'visa').reduce((a, p) => a + num(p.s.monto), 0))), /* .80: sin el cobro de «¿Es el mismo?» */ emergUsed, emergNext: pd.hasta };
   }
 
   const lastDay = (y, m) => new Date(y, m + 1, 0).getDate();
@@ -1803,7 +1721,7 @@ html.discreto :is(.sdet b, #catHint b, #hist .diah .sm small.pp, .debt .rate.det
     const t = today(), dias = new Map();
     state.movs.filter((m) => m.tipo === 'ingreso' && m.concepto === 'Quincena' && m.fecha <= t).map((m) => m.fecha).sort().forEach((f) => {
       const p = paydays(f);
-      const dia = f >= addDays(p.next, -4) ? p.next : !dias.has(p.prev) ? p.prev : f >= addDays(p.next, -12) ? p.next : null;
+      const dia = f >= addDays(p.next, -4) ? p.next : !dias.has(p.prev) ? p.prev : p.next; // .91: sin tope de 12 días
       if (dia && !dias.has(dia)) dias.set(dia, f);
     });
     return dias;
@@ -1965,7 +1883,9 @@ html.discreto :is(.sdet b, #catHint b, #hist .diah .sm small.pp, .debt .rate.det
   });
 
   // ---------- Próximos pagos ----------
-  const partsSum = (p) => (p.partes || []).reduce((s, x) => s + num(x.monto), 0);
+  const partesPend = (p) => (p.partes || []).filter((x) => !parteHecha(p, x.a)); // .91: una parte ya pagada no se cuenta ni se paga otra vez
+  const partsSum = (p) => partesPend(p).reduce((s, x) => s + num(x.monto), 0);
+  const partsTotal = (p) => (p.partes || []).reduce((s, x) => s + num(x.monto), 0);
   const esPlan = (p) => String(p.id || '').startsWith('plan-');
   let masAbierto = false; // .81: «Más adelante» abierto o cerrado
   const notasAbiertas = new Set(); // .85: pagos con la nota abierta
@@ -1992,7 +1912,7 @@ html.discreto :is(.sdet b, #catHint b, #hist .diah .sm small.pp, .debt .rate.det
       btn.addEventListener('click', async () => {
         if (!db || !tocar()) return;
         const now = new Date().toISOString(); const qs = [];
-        for (const part of (p.partes || [])) qs.push(await db.collection('movs').add({ tipo: 'pago', a: part.a, monto: num(part.monto), fecha: today(), pago_id: p.id, nota: p.nombre, creado: now }));
+        for (const part of partesPend(p)) qs.push(await db.collection('movs').add({ tipo: 'pago', a: part.a, monto: num(part.monto), fecha: today(), pago_id: p.id, nota: p.nombre, creado: now }));
         avisoDeshacer('Pagado: ' + p.nombre + ' ' + fmt(partsSum(p)), qs);
       });
       r.append(btn);
@@ -2034,7 +1954,7 @@ html.discreto :is(.sdet b, #catHint b, #hist .diah .sm small.pp, .debt .rate.det
       if (cfg.fijos_desde && mes < cfg.fijos_desde) continue;
       for (const f of (cfg.fijos || [])) {
         if ((f.desde && mes < f.desde) || (f.hasta && mes > f.hasta)) continue;
-        if (state.movs.some((m) => m.pago_id === 'fijo-' + f.id + '-' + mes)) continue;
+        if (pagosHechos.has('fijo-' + f.id + '-' + mes)) continue;
         const dia = num(f.dia); const vence = dia ? iso(new Date(md.getFullYear(), md.getMonth(), Math.min(dia, lastDay(md.getFullYear(), md.getMonth())))) : mes + '-01';
         if (vence <= D) total += num(f.monto);
       }
@@ -2184,19 +2104,19 @@ html.discreto :is(.sdet b, #catHint b, #hist .diah .sm small.pp, .debt .rate.det
     const filas = []; let fin = null, inicial = null;
     for (let k = 0; k < 60; k++) {
       const md = new Date(d0.getFullYear(), d0.getMonth() + k, 1), mes = iso(md).slice(0, 7);
-      for (const p of pendBase.filter((x) => x.fecha.slice(0, 7) === mes)) for (const pt of (p.partes || [])) if (pt.a in bal) bal[pt.a] = Math.max(0, bal[pt.a] - num(pt.monto));
+      for (const p of pendBase.filter((x) => x.fecha.slice(0, 7) === mes)) for (const pt of partesPend(p)) if (pt.a in bal) bal[pt.a] = Math.max(0, bal[pt.a] - num(pt.monto));
       for (const id of plan.orden) { const it = (cfg.intereses || {})[id]; if (!it) continue; const corte = mes + '-' + String(num(it.corte) || 12).padStart(2, '0'); if (corte > hoy && (!it.desde || corte >= it.desde)) bal[id] *= 1 + num(it.mensual) / 100; }
       for (const [id, lista] of Object.entries(cfg.cargos || {})) { if (!(id in bal) || !Array.isArray(lista)) continue;
         for (const cg of lista) { const f = mes + '-' + String(Math.min(num(cg.dia) || 15, lastDay(md.getFullYear(), md.getMonth()))).padStart(2, '0');
           if (f > hoy && (!cg.mientras || (bal[cg.mientras] || 0) > 0.005)) bal[id] += num(cg.monto); } }
       // Las filas del plan se pagan con las quincenas del mes, después del corte: van donde iría la plata del plan.
-      for (const p of pend.filter((x) => esPlan(x) && x.fecha.slice(0, 7) === mes)) for (const pt of (p.partes || [])) if (pt.a in bal) bal[pt.a] = Math.max(0, bal[pt.a] - num(pt.monto));
+      for (const p of pend.filter((x) => esPlan(x) && x.fecha.slice(0, 7) === mes)) for (const pt of partesPend(p)) if (pt.a in bal) bal[pt.a] = Math.max(0, bal[pt.a] - num(pt.monto));
       if (mes < ini) continue;
       if (inicial === null) inicial = tot();
       let b = num(plan.mensual) + Object.entries(plan.extra || {}).reduce((a, [m, v]) => a + (mes >= m ? num(v) : 0), 0);
       // .52: lo que ya está en Pagos como fila del plan (id «plan-…», pagada o no) sale de la plata del plan de ese mes, para no contarlo dos veces.
       const filasMes = (cfg.pagos || []).filter((p) => p.fecha.slice(0, 7) === mes);
-      b = Math.max(0, b - filasMes.filter(esPlan).reduce((a, p) => a + partsSum(p), 0));
+      b = Math.max(0, b - filasMes.filter(esPlan).reduce((a, p) => a + partsTotal(p), 0));
       const conPlan = new Set(filasMes.filter(esPlan).flatMap((p) => (p.partes || []).map((x) => x.a)));
       for (const [id, v] of Object.entries(plan.minimos || {})) { if (!(id in bal) || mes === ini || conPlan.has(id)) continue; const x = Math.min(bal[id], num(v), b); bal[id] -= x; b -= x; }
       for (const id of plan.orden) { const x = Math.min(bal[id], b); bal[id] -= x; b -= x; }
@@ -2526,12 +2446,12 @@ html.discreto :is(.sdet b, #catHint b, #hist .diah .sm small.pp, .debt .rate.det
     const vigente = (f) => (!f.desde || mes >= f.desde) && (!f.hasta || mes <= f.hasta);
     const activos = (!cfg.fijos_desde || mes >= cfg.fijos_desde) ? (cfg.fijos || []).filter(vigente) : [];
     const marca = (f, ms) => 'fijo-' + f.id + '-' + (ms || mes);
-    const hecho = (f) => state.movs.some((m) => m.pago_id === marca(f));
+    const hecho = (f) => pagosHechos.has(marca(f));
     const pend = activos.filter((f) => !hecho(f)).sort((a, b) => (num(a.dia) || 99) - (num(b.dia) || 99));
     // .60: los del mes pasado que quedaron sin marcar siguen aquí, arriba, hasta marcarlos (antes desaparecían el día 1).
     const d0 = parse(today()), mesAnt = iso(new Date(d0.getFullYear(), d0.getMonth() - 1, 1)).slice(0, 7);
     const vigAnt = (f) => (!f.desde || mesAnt >= f.desde) && (!f.hasta || mesAnt <= f.hasta);
-    const atras = (!cfg.fijos_desde || mesAnt >= cfg.fijos_desde) ? (cfg.fijos || []).filter((f) => vigAnt(f) && !state.movs.some((m) => m.pago_id === marca(f, mesAnt))).sort((a, b) => (num(a.dia) || 99) - (num(b.dia) || 99)) : [];
+    const atras = (!cfg.fijos_desde || mesAnt >= cfg.fijos_desde) ? (cfg.fijos || []).filter((f) => vigAnt(f) && !pagosHechos.has(marca(f, mesAnt))).sort((a, b) => (num(a.dia) || 99) - (num(b.dia) || 99)) : [];
     const listos = activos.filter(hecho);
     // .82: lo pagado suma lo que de verdad se cobró (antes sumaba el monto de Ajustes aunque el cobro llegara distinto).
     const cobro = (f, ms) => state.movs.find((m) => m.pago_id === marca(f, ms));
@@ -2644,16 +2564,17 @@ html.discreto :is(.sdet b, #catHint b, #hist .diah .sm small.pp, .debt .rate.det
     const visaG = state.movs.filter((m) => m.tipo === 'gasto' && m.medio === 'visa' && m.fecha), gastos = visaG.filter((m) => m.categoria !== 'pendiente');
     const abonos = state.movs.filter((m) => m.tipo === 'pago' && m.a === 'visa' && !m.pago_id && m.fecha && /^Abono de compras con Visa/.test(m.nota || ''))
       .sort((a, b) => a.fecha.localeCompare(b.fecha) || (a.creado || '').localeCompare(b.creado || ''));
-    abonos.forEach((p) => { const x = /^abono:(.+)$/.exec(p.concepto || ''); if (!x) return; const g = visaG.find((m) => m.id === x[1]);
+    const visaPorId = new Map(); visaG.forEach((m) => { if (!visaPorId.has(m.id)) visaPorId.set(m.id, m); });
+    abonos.forEach((p) => { const x = /^abono:(.+)$/.exec(p.concepto || ''); if (!x) return; const g = visaPorId.get(x[1]);
       if (g && !abonoDe.has(g.id)) { abonoDe.set(g.id, p); ligados.add(p.id); cuantas.set(p.id, 1); } });
     abonos.filter((p) => !/^abono:/.test(p.concepto || '')).forEach((p) => {
-        const v = round2(num(p.monto)); let mejor = null, dist = 99;
-        gastos.forEach((g) => { if (abonoDe.has(g.id) || round2(num(g.monto)) !== v || g.fecha > p.fecha) return;
+        const v = round2(num(p.monto)), lim = addDays(p.fecha, -3); let mejor = null, dist = 99;
+        gastos.forEach((g) => { if (abonoDe.has(g.id) || round2(num(g.monto)) !== v || g.fecha > p.fecha || g.fecha < lim) return;
           const d = Math.round((parse(p.fecha) - parse(g.fecha)) / 864e5); if (d <= 3 && d < dist) { dist = d; mejor = g; } });
         if (mejor) { abonoDe.set(mejor.id, p); ligados.add(p.id); cuantas.set(p.id, 1); return; }
         // .86: un abono que paga varias compras: la suma de las compras con Visa sin abonar de un mismo día (el más cercano, hasta 3 días antes).
         const porDia = new Map();
-        gastos.forEach((g) => { if (abonoDe.has(g.id) || g.fecha > p.fecha) return; const d = Math.round((parse(p.fecha) - parse(g.fecha)) / 864e5); if (d > 3) return;
+        gastos.forEach((g) => { if (abonoDe.has(g.id) || g.fecha > p.fecha || g.fecha < lim) return; const d = Math.round((parse(p.fecha) - parse(g.fecha)) / 864e5); if (d > 3) return;
           if (!porDia.has(g.fecha)) porDia.set(g.fecha, { d, gs: [] }); porDia.get(g.fecha).gs.push(g); });
         const dia = [...porDia.values()].sort((x, y) => x.d - y.d).find((x) => x.gs.length > 1 && round2(x.gs.reduce((a, g) => a + num(g.monto), 0)) === v);
         if (dia) { dia.gs.forEach((g) => abonoDe.set(g.id, p)); ligados.add(p.id); cuantas.set(p.id, dia.gs.length); }
@@ -2788,9 +2709,9 @@ html.discreto :is(.sdet b, #catHint b, #hist .diah .sm small.pp, .debt .rate.det
   })();
 
   { let tq = 0; const hQ = $('hQ'); // .77: buscador del teléfono
-    hQ.addEventListener('input', () => { clearTimeout(tq); tq = setTimeout(render, 150); });
+    hQ.addEventListener('input', () => { clearTimeout(tq); tq = setTimeout(renderHist, 150); });
     hQ.addEventListener('keydown', (e) => { if (e.key === 'Enter') hQ.blur(); });
-    $('hQx').addEventListener('click', () => { hQ.value = ''; render(); hQ.focus(); }); }
+    $('hQx').addEventListener('click', () => { hQ.value = ''; renderHist(); hQ.focus(); }); }
   // Devoluciones debajo de un gasto, con «Tu parte» (se usa en Movimientos y en la tarjeta de la semana).
   function bloqueDevs(m, lista) {
     const devs = m.tipo === 'gasto' ? lista.filter((d) => esDev(d) && d.a === m.id) : [];
@@ -2837,7 +2758,7 @@ html.discreto :is(.sdet b, #catHint b, #hist .diah .sm small.pp, .debt .rate.det
 
   // ---------- Pantalla ----------
   let resizeT = 0; // .60: al girar o cambiar el tamaño se redibuja una vez, no en cada cuadro
-  window.addEventListener('resize', () => { cancelAnimationFrame(resizeT); resizeT = requestAnimationFrame(() => { if (state.last) render(); }); });
+  window.addEventListener('resize', () => { cancelAnimationFrame(resizeT); resizeT = requestAnimationFrame(() => { if (state.last) moverRaya(true); }); }); // .91: nada depende del ancho
 
   // ---------- Reportes (表) ----------
   // Reglas para que cuadre con Inicio:
@@ -2925,7 +2846,8 @@ html.discreto :is(.sdet b, #catHint b, #hist .diah .sm small.pp, .debt .rate.det
     const mAnt = repSuma(sel, -1); let comp = '';
     if (total && fechas.length && fechas[0] <= mAnt + '-01') {
       const tAnt = Object.values(gastosPorCategoria(movs, mAnt, enCurso ? diaHoy : 0)).reduce((a, x) => a + x, 0);
-      comp = (enCurso ? 'Al ' + diaHoy + ' de ' + repNombre(mAnt).largo : 'En ' + repNombre(mAnt).largo) + ': <i>' + fmt0(tAnt) + '</i>';
+      const ultAnt = lastDay(+mAnt.slice(0, 4), +mAnt.slice(5, 7) - 1); // .91: el 31 decía «Al 31 de noviembre»
+      comp = (enCurso ? (diaHoy >= ultAnt ? 'En todo ' : 'Al ' + diaHoy + ' de ') + repNombre(mAnt).largo : 'En ' + repNombre(mAnt).largo) + ': <i>' + fmt0(tAnt) + '</i>';
     }
     const tot = mk('div', 'rtop'); tot.innerHTML = '<small>Gastado</small><div class="rtot">' + repDl(total, 2) + '</div>' + (comp ? '<em>' + comp + '</em>' : '');
 
@@ -3084,7 +3006,7 @@ html.discreto :is(.sdet b, #catHint b, #hist .diah .sm small.pp, .debt .rate.det
         left.addEventListener('click', tg); left.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tg(); } }); }
       if (d.ultimo || d.proximo) {
         const falta = d.ultimo && !d.ultimo.real && d.estimado > 0.004;
-        const tx = d.ultimo && !d.ultimo.real ? (falta ? 'Falta anotar el interés del ' + short(d.ultimo.fecha) + ' · ~' + fmt(d.estimado) + ' estimado' : 'Interés del ' + short(d.ultimo.fecha) + ': ' + fmt(0))
+        const tx = d.ultimo && !d.ultimo.real ? (falta ? (d.cortesFalta.length > 1 ? 'Falta anotar el interés de ' + d.cortesFalta.length + ' cortes (' + d.cortesFalta.map((f) => short(f)).join(', ') + ')' : 'Falta anotar el interés del ' + short(d.ultimo.fecha)) + ' · ~' + fmt(d.estimado) + ' estimado' : 'Interés del ' + short(d.ultimo.fecha) + ': ' + fmt(0))
           : d.proximo ? 'Próximo corte ' + short(d.proximo.fecha) + ': ~' + fmt(d.proximo.monto) + ' de interés'
           : 'Interés del ' + short(d.ultimo.fecha) + ': ' + fmt(d.ultimo.monto);
         left.append(el('div', 'rate int' + (falta ? ' falta' : ''), tx));
@@ -3155,6 +3077,11 @@ html.discreto :is(.sdet b, #catHint b, #hist .diah .sm small.pp, .debt .rate.det
       }
     }
 
+    renderHist0(t);
+  }
+  // .91: Movimientos se dibuja aparte; el buscador, los días y las semanas solo redibujan esa lista
+  function renderHist() { renderHist0(today()); dolares($('hist')); }
+  function renderHist0(t) {
     // Movimientos
     const todosM = sortedMovs();
     const ligadosM = ligas().ligados, list = todosM.filter((m) => !ligadosM.has(m.id)); // .85: el abono de una compra con Visa va en el renglón de la compra; sin «N movimientos» arriba
@@ -3166,7 +3093,7 @@ html.discreto :is(.sdet b, #catHint b, #hist .diah .sm small.pp, .debt .rate.det
     const cuantos = new Map(); list.forEach((m) => cuantos.set(m.fecha, (cuantos.get(m.fecha) || 0) + 1));
     const abierto = (f) => (diasAbiertos.has(f) ? diasAbiertos.get(f) : f === t);
     const visibles = new Set([...cuantos.keys()].filter(abierto));
-    const diaTxt = (f) => (f === t ? 'Hoy' : f === ayer ? 'Ayer' : DIAS[parse(f).getDay()].slice(0, 3) + ' ' + short(f)) + (f.slice(0, 4) !== t.slice(0, 4) ? ' ' + f.slice(0, 4) : '');
+    const diaTxt = (f) => (f === t ? 'Hoy' : f === ayer ? 'Ayer' : DIAS[parse(f).getDay()].slice(0, 3) + ' ' + short(f)) + (f.slice(0, 4) !== t.slice(0, 4) && f < wsAnt ? ' ' + f.slice(0, 4) : ''); // .91
     // .77: con algo en el buscador se ven todos los que coinciden (sin «Ver el …»), por día, con lo gastado.
     const hq = $('hQ').value.trim().toLowerCase(); $('hQx').hidden = !hq;
     if (hq) {
@@ -3176,10 +3103,11 @@ html.discreto :is(.sdet b, #catHint b, #hist .diah .sm small.pp, .debt .rate.det
       const res = el('p', 'hres'); res.append(el('span', null, hall.length ? hall.length + (hall.length === 1 ? ' resultado' : ' resultados') : 'Nada coincide con «' + $('hQ').value.trim() + '»'));
       if (gastado > 0) { const g = el('span', null, 'Gastado '); g.append(el('b', null, fmt(gastado))); res.append(g); }
       const out = [res]; let lf = null;
-      hall.forEach((m) => { if (m.fecha !== lf) { lf = m.fecha; out.push(el('div', 'daygrp', diaTxt(m.fecha))); } out.push(rowFor(m)); });
+      hall.slice(0, 60).forEach((m) => { if (m.fecha !== lf) { lf = m.fecha; out.push(el('div', 'daygrp', diaTxt(m.fecha))); } out.push(rowFor(m)); }); // .91: hasta 60 renglones; el total y lo gastado cuentan todos
+      if (hall.length > 60) out.push(el('p', 'hres', 'Se ven los 60 más recientes de ' + hall.length + '. Escribe más para afinar.'));
       h.replaceChildren(...out); return;
     }
-    const conPadre = new Set(list.filter((d) => esDev(d) && list.some((g) => g.id === d.a && visibles.has(g.fecha))).map((d) => d.id));
+    const idx0 = new Map(list.map((m) => [m.id, m])); const conPadre = new Set(list.filter((d) => { if (!esDev(d)) return false; const g = idx0.get(d.a); return !!g && visibles.has(g.fecha); }).map((d) => d.id));
     // Lo gastado cada día: gastos de ese día menos lo que te devolvieron de ellos (igual que Reportes).
     const porId = new Map(list.map((m) => [m.id, m])), gastoDia = new Map();
     list.forEach((m) => { const g = m.tipo === 'gasto' ? m : esDev(m) ? porId.get(m.a) : null; if (!g || g.tipo !== 'gasto') return;
@@ -3200,7 +3128,7 @@ html.discreto :is(.sdet b, #catHint b, #hist .diah .sm small.pp, .debt .rate.det
         const tt = round2(gastoSem.get(w) || 0), dt = el('span', 'dtot', tt > 0.004 ? fmt(tt) + ' gastado' : 'sin gastos'); // .86: «gastado» va una vez, en la semana
         if (vieja) { g.type = 'button'; g.setAttribute('aria-expanded', String(abiertaS));
           const fl = el('i', null, '▾'), sv = el('span', 'sv'); fl.setAttribute('aria-hidden', 'true'); sv.append(dt, fl); g.append(sv);
-          g.addEventListener('click', () => { if (semanasAbiertas.has(w)) semanasAbiertas.delete(w); else semanasAbiertas.add(w); semTocada = w; render(); });
+          g.addEventListener('click', () => { if (semanasAbiertas.has(w)) semanasAbiertas.delete(w); else semanasAbiertas.add(w); semTocada = w; renderHist(); });
           if (w === semTocada) tocadoS = g; }
         else if (tt > 0.004) g.append(dt);
         out.push(g); semCerrada = !abiertaS; }
@@ -3214,7 +3142,7 @@ html.discreto :is(.sdet b, #catHint b, #hist .diah .sm small.pp, .debt .rate.det
         if (pp > 0.004) sm.append(el('small', 'pp', fmt(pp) + ' en pagos')); // .86: los pagos del día no son gasto, pero se ven
         const fl = el('i', null, '▾'); fl.setAttribute('aria-hidden', 'true'); sv.append(sm, fl); b.append(st, sv);
         b.setAttribute('aria-label', titulo + ', ' + n + (n === 1 ? ' movimiento' : ' movimientos') + (tt > 0.004 ? ', gastado ' + fmt(tt) : ', sin gastos') + (pp > 0.004 ? ', pagos ' + fmt(pp) : ''));
-        b.addEventListener('click', () => { diasAbiertos.set(f, !ab); diaTocado = f; render(); });
+        b.addEventListener('click', () => { diasAbiertos.set(f, !ab); diaTocado = f; renderHist(); });
         if (f === diaTocado) tocado = b;
         out.push(b); }
       if (!visibles.has(f)) return;
@@ -3348,6 +3276,8 @@ html.discreto :is(.sdet b, #catHint b, #hist .diah .sm small.pp, .debt .rate.det
   iniciarAjustes();
 
   let mesAplicado = ''; // .86
+  const TXT_MOV = ['id', 'fecha', 'tipo', 'categoria', 'medio', 'a', 'concepto', 'destino', 'desde', 'pago_id', 'nota', 'creado', 'editado'];
+  const txt = (v) => (v == null ? '' : String(v)); // .91: una celda que la hoja guarda como número rompía Anotar y Movimientos
   function aplicar(d) {
     const c = d.config || {};
     state.cfg = {
@@ -3363,9 +3293,10 @@ html.discreto :is(.sdet b, #catHint b, #hist .diah .sm small.pp, .debt .rate.det
       ahorro_pausa: (() => { try { const x = JSON.parse(c.ahorro_pausa || 'null'); return x && x.desde && x.hasta ? x : null; } catch (e) { return null; } })(),
       quincena_plan: { vacaciones: numTxt(c.quincena_vacaciones), deuda: numTxt(c.quincena_deuda), nota_deuda: c.nota_deuda || '' },
       ahorro_base: numTxt(c.ahorro_base), ahorro_tasa: numTxt(c.ahorro_tasa), ahorro_fecha: c.ahorro_fecha,
-      deudas: d.deudas || [], pagos: cuotasDelMes(d.pagos || [], c.cuotas)
+      deudas: (d.deudas || []).map((x) => ({ ...x, id: txt(x.id), nombre: txt(x.nombre), detalle: txt(x.detalle) })),
+      pagos: cuotasDelMes((d.pagos || []).map((p) => ({ ...p, id: txt(p.id), nombre: txt(p.nombre), nota: txt(p.nota), fecha: txt(p.fecha) })).filter((p) => /^\d{4}-\d{2}-\d{2}/.test(p.fecha)), c.cuotas)
     };
-    base = (d.movs || []).map((m) => ({ ...m, monto: num(m.monto) }));
+    base = (d.movs || []).map((m) => { const o = { ...m, monto: num(m.monto) }; for (const k of TXT_MOV) if (o[k] != null && typeof o[k] !== 'string') o[k] = String(o[k]); return o; });
     state.loaded = true; mesAplicado = today().slice(0, 7);
     mezclar(); render();
   }
@@ -3436,7 +3367,7 @@ html.discreto :is(.sdet b, #catHint b, #hist .diah .sm small.pp, .debt .rate.det
   function leerSms(m) {
     // La hoja no guarda «origen»: un cobro del SMS se reconoce por categoria «pendiente» o medio «sms» (tarjeta aún sin leer).
     if (!(m.tipo === 'gasto' && (m.categoria === 'pendiente' || m.medio === 'sms'))) return m;
-    const txt = String(m.nota || '');
+    const txt = String(m.nota || '').slice(0, 1000).replace(/\s+/g, ' '); // .91: así la búsqueda del comercio no se traba con texto raro
     const tj = txt.match(/\b(VISA|AMEX|MASTERCARD|MC|D[ÉE]BITO)\s*(\d{4})\b/i);
     const mo = txt.match(/USD\s*([\d,]+(?:\.\d{1,2})?)/i);
     const co = txt.match(/comercio:\s*(.+?)\s+(\d{4})\/(\d{2})\/(\d{2})/i);
@@ -3462,6 +3393,8 @@ html.discreto :is(.sdet b, #catHint b, #hist .diah .sm small.pp, .debt .rate.det
     // Una fila escrita a mano sin fecha no se puede ubicar en ningún día: se deja fuera y se avisa.
     state.movs = todos.filter((m) => /^\d{4}-\d{2}-\d{2}/.test(String(m.fecha || '')));
     state.sinFecha = todos.length - state.movs.length;
+    fechaPorId = new Map(); pagosHechos = new Map();
+    state.movs.forEach((m) => { if (!fechaPorId.has(m.id)) fechaPorId.set(m.id, m.fecha); if (m.pago_id) { if (!pagosHechos.has(m.pago_id)) pagosHechos.set(m.pago_id, []); pagosHechos.get(m.pago_id).push(m.a || ''); } });
   }
   function estadoCola() {
     const n = cola.get().length; const e = $('sync');
@@ -3470,6 +3403,7 @@ html.discreto :is(.sdet b, #catHint b, #hist .diah .sm small.pp, .debt .rate.det
     e.textContent = errorHoja && navigator.onLine ? 'Tu hoja no respondió · ' + cuantos + '. Se reintenta solo en un momento.'
       : 'Sin señal · ' + cuantos + '. Se suben solos al volver la conexión.';
   }
+  let rPend = 0; const pedirRender = () => { if (!rPend) rPend = setTimeout(() => { rPend = 0; render(); }, 0); }; // .91
   function encolar(accion, mov) {
     const qid = nuevoId();
     const crudo = accion === 'agregar' ? null : crudos.get(mov.id);
@@ -3477,7 +3411,7 @@ html.discreto :is(.sdet b, #catHint b, #hist .diah .sm small.pp, .debt .rate.det
     const op = { qid, accion, mov: limpiar(mov) };
     hechos.set(qid, { ...op, prev });
     cola.set(cola.get().concat(op));
-    mezclar(); render(); estadoCola(); subir();
+    mezclar(); pedirRender(); estadoCola(); subir();
     return qid;
   }
   function deshacer(qids) {
@@ -3490,7 +3424,7 @@ html.discreto :is(.sdet b, #catHint b, #hist .diah .sm small.pp, .debt .rate.det
       if (op.accion === 'agregar') inversas.push({ qid: nuevoId(), accion: 'borrar', mov: { id: op.mov.id } });
       else if (op.prev) inversas.push({ qid: nuevoId(), accion: op.accion === 'borrar' ? 'agregar' : 'editar', mov: limpiar(op.accion === 'borrar' ? op.prev : { ...op.prev, editado: new Date().toISOString() }) }); // .86: hora nueva
     }
-    cola.set(c.concat(inversas)); mezclar(); render(); estadoCola(); subir();
+    cola.set(c.concat(inversas)); mezclar(); pedirRender(); estadoCola(); subir();
   }
   // Se lee por POST: la clave va dentro del mensaje y no queda en la dirección ni en registros.
   // Con «firma», el puente responde sinCambios si tus datos no cambiaron desde la última lectura (no se descargan otra vez).
@@ -3575,7 +3509,7 @@ html.discreto :is(.sdet b, #catHint b, #hist .diah .sm small.pp, .debt .rate.det
   // ---------- Actualización automática ----------
   // El ícono de inicio del iPhone guarda su propia copia de la página. Al abrir la app se compara esta versión
   // con la publicada en GitHub y, si cambió, se descarga la nueva y se recarga una sola vez.
-  const VERSION = '2026-11-03.90';
+  const VERSION = '2026-11-03.91';
   $('ver').textContent = 'Versión ' + VERSION;
   let revisadoEn = 0;
   async function revisarVersion() {
@@ -3600,26 +3534,33 @@ html.discreto :is(.sdet b, #catHint b, #hist .diah .sm small.pp, .debt .rate.det
       let antes = null; try { antes = JSON.parse(store.get('fj_recarga') || 'null'); } catch (e) { antes = null; }
       if (antes && antes.v === m[1] && Date.now() - antes.t < 600000) return;
       store.set('fj_recarga', JSON.stringify({ v: m[1], t: Date.now() }));
-      await fetch(location.pathname, { cache: 'reload' });
+      if (!(navigator.serviceWorker && navigator.serviceWorker.controller)) await fetch(location.pathname, { cache: 'reload' }); // .91: solo sin service worker
       location.reload();
     } catch (e) { /* sin conexión: se revisa la próxima vez */ }
   }
   revisarVersion();
   // Guarda una copia de la app en el teléfono para que abra aunque no haya señal.
   if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+  // .91: pide que el teléfono no borre lo guardado (la copia de tus datos y los cambios sin subir) cuando le falte espacio
+  try { if (navigator.storage && navigator.storage.persist) navigator.storage.persisted().then((p) => { if (!p) return navigator.storage.persist(); }).catch(() => {}); } catch (e) { /* sin soporte */ }
   document.addEventListener('visibilitychange', () => { if (!document.hidden) revisarVersion(); });
 
   // .53: si la app quedó abierta y cambió el día, se vuelve a dibujar todo (semana, quincena, «Hoy» y «Mañana» de los pagos)
   // aunque la hoja no haya cambiado; antes se quedaba con lo del día anterior hasta anotar algo.
-  const alDia = () => { if (today() === diaPintado) return; ponerFecha(); if (state.loaded) render(); };
+  const alDia = () => { if (today() === diaPintado) return; const mesAntes = diaPintado.slice(0, 7); ponerFecha();
+    if (repSel === mesAntes) repSel = null; // .91: Reportes sigue al mes en curso
+    if (!$('sheet').hidden) fechaLbl(); // .91: Anotar abierto a medianoche ya no dice «Hoy» con la fecha de ayer
+    if (!state.loaded) return;
+    if (mesAplicado !== today().slice(0, 7)) { const c0 = cache.get(); if (c0) { try { aplicar(c0); return; } catch (e) { /* se dibuja abajo */ } } } // .91: cuotas del mes nuevo aunque no haya señal
+    render(); };
   document.addEventListener('visibilitychange', () => { if (!document.hidden) alDia(); });
   setInterval(() => { if (!document.hidden) alDia(); }, 60000);
 
   if (!API) { $('app').classList.add('no-db'); avisar(enlaceViejo ? 'Ese enlace es de los viejos (con «?»): abre el enlace de configuración que empieza con «#».' : 'Falta conectar con tu hoja. Abre el enlace de configuración.'); }
   else {
-    const c = cache.get(); if (c) { try { aplicar(c); } catch (e) { /* .58: copia guardada dañada; se espera la lectura de la hoja */ } }
+    const c = cache.get(); let pintado = false; if (c) { try { aplicar(c); pintado = true; } catch (e) { /* .58: copia guardada dañada; se espera la lectura de la hoja */ } }
     if (cola.get().length) fallo = true; // quedó algo de antes: se relee la hoja antes de reenviar
-    mezclar(); render(); estadoCola();
+    if (!pintado) { mezclar(); render(); } estadoCola(); // .91: aplicar ya dibujó; antes se dibujaba todo otra vez
     if (KEY && store.get('fj_k_mala') === KEY) { claveMala = true; avisar(errorClave('clave')); } else cargar(); // .86
     setInterval(() => { if (!document.hidden && !claveMala) cargar(); }, 30000);
     setInterval(() => { if (!document.hidden && !claveMala && cola.get().length && navigator.onLine) subir(); }, 15000);
