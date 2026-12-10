@@ -1912,8 +1912,9 @@ html.discreto :is(.sdet b, #catHint b, #hist .diah .sm small.pp, .debt .rate.det
       btn.addEventListener('click', async () => {
         if (!db || !tocar()) return;
         const now = new Date().toISOString(); const qs = [];
-        for (const part of partesPend(p)) qs.push(await db.collection('movs').add({ tipo: 'pago', a: part.a, monto: num(part.monto), fecha: today(), pago_id: p.id, nota: p.nombre, creado: now }));
-        avisoDeshacer('Pagado: ' + p.nombre + ' ' + fmt(partsSum(p)), qs);
+        const pend = partesPend(p), tot = pend.reduce((s, x) => s + num(x.monto), 0); // .92: el monto se toma antes de pagar (después ya cuenta como hecho y daba $0.00)
+        for (const part of pend) qs.push(await db.collection('movs').add({ tipo: 'pago', a: part.a, monto: num(part.monto), fecha: today(), pago_id: p.id, nota: p.nombre, creado: now }));
+        avisoDeshacer('Pagado: ' + p.nombre + ' ' + fmt(tot), qs);
       });
       r.append(btn);
       row.append(d, tx, r); return row;
@@ -3509,7 +3510,7 @@ html.discreto :is(.sdet b, #catHint b, #hist .diah .sm small.pp, .debt .rate.det
   // ---------- Actualización automática ----------
   // El ícono de inicio del iPhone guarda su propia copia de la página. Al abrir la app se compara esta versión
   // con la publicada en GitHub y, si cambió, se descarga la nueva y se recarga una sola vez.
-  const VERSION = '2026-11-03.91';
+  const VERSION = '2026-11-03.92';
   $('ver').textContent = 'Versión ' + VERSION;
   let revisadoEn = 0;
   async function revisarVersion() {
