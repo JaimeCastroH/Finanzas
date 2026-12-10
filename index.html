@@ -961,6 +961,103 @@ html.discreto :is(.sdet b, #catHint b, #hist .diah .sm small.pp, .debt .rate.det
 .cathint b { color: var(--ink); font-weight: 600; }
 .rcalley { margin: 10px 2px 0; font-size: 11.5px; color: var(--muted); }
 :root[data-paleta="tinta"] .badge { letter-spacing: .02em; font-weight: 700; }
+/* ===== .90 · Color «Oro, marfil, esmeralda y rubí», a partir de Coolors · Black & Gold Elegance (10 dic): el negro sigue mandando; colores intensos en toques. La semana es una tarjeta
+   de color que dice cómo vas (acento bien, ámbar vas rápido, rojo te pasaste), cada categoría tiene su color en un círculo,
+   el acento marca la acción principal (+, Guardar, pestaña activa) y el segundo acento va en el cierre de mes y las gráficas.
+   Para cambiar la paleta basta con cambiar las variables de este primer bloque. ===== */
+:root[data-paleta="tinta"] {
+  --acento: #FCA311; --acento-t: #101010; --acento2: #E5E5E5; --acento2-t: #101010;
+  --hero-ok: #FCA311; --hero-ok-t: #101010; --hero-ritmo: #E85D04; --hero-ritmo-t: #101010; --hero-mal: #E5383B; --hero-mal-t: #FFFFFF; --cal: #FCA311; --cal-t: #101010;
+  --c-interes: #E5383B; --t-interes: #101010; --c-pendiente: #E85D04; --t-pendiente: #101010; --c-ingreso: #2FBF71; --t-ingreso: #101010; --c-ahorro: #74C69D; --t-ahorro: #101010; --c-salida: #C8C8CC; --t-salida: #101010; --c-comida: #FCA311; --t-comida: #101010; --c-gasolina: #2FBF71; --t-gasolina: #101010; --c-otros: #E9D8A6; --t-otros: #101010; --c-varios: #8D99AE; --t-varios: #101010; --c-previsto: #B5835A; --t-previsto: #101010; --c-fijo: #E5E5E5; --t-fijo: #101010; --c-pago: #E5E5E5; --t-pago: #101010;
+  --verde: #2FBF71; --ok: #2FBF71; --ok-rgb: 47,191,113; --sel-ok: #2FBF71; --rojo: #E5383B; --bad: #E5383B;
+}
+/* Color de cada categoría (--kc fondo, --kt dibujo): ícono, ficha de Anotar, barras de Reportes y punto de Esta quincena */
+:root[data-paleta="tinta"] :is(.k-comida, .chip:has(.k-comida), #rep .rcat[data-f="cat:comida"]) { --kc: var(--c-comida); --kt: var(--t-comida); }
+:root[data-paleta="tinta"] :is(.k-gasolina, .chip:has(.k-gasolina), #rep .rcat[data-f="cat:gasolina"], .pvrow:has(#gasVal)) { --kc: var(--c-gasolina); --kt: var(--t-gasolina); }
+:root[data-paleta="tinta"] :is(.k-otros, .chip:has(.k-otros), #rep .rcat[data-f="cat:otros"]) { --kc: var(--c-otros); --kt: var(--t-otros); }
+:root[data-paleta="tinta"] :is(.k-varios, .chip:has(.k-varios), #rep .rcat[data-f="cat:varios"], #emerg > .row) { --kc: var(--c-varios); --kt: var(--t-varios); }
+:root[data-paleta="tinta"] :is(.k-previsto, .chip:has(.k-previsto), #rep .rcat[data-f="cat:previsto"], .pvrow:has(#pvVal)) { --kc: var(--c-previsto); --kt: var(--t-previsto); }
+:root[data-paleta="tinta"] :is(.k-fijo, #rep .rcat[data-f="cat:fijo"]) { --kc: var(--c-fijo); --kt: var(--t-fijo); }
+:root[data-paleta="tinta"] :is(.k-interes, #rep .rcat[data-f="cat:interes"]) { --kc: var(--c-interes); --kt: var(--t-interes); }
+:root[data-paleta="tinta"] :is(.k-pendiente, #rep .rcat[data-f="cat:pendiente"]) { --kc: var(--c-pendiente); --kt: var(--t-pendiente); }
+:root[data-paleta="tinta"] :is(.k-pago) { --kc: var(--c-pago); --kt: var(--t-pago); }
+:root[data-paleta="tinta"] :is(.k-ingreso) { --kc: var(--c-ingreso); --kt: var(--t-ingreso); }
+:root[data-paleta="tinta"] :is(.k-ahorro) { --kc: var(--c-ahorro); --kt: var(--t-ahorro); }
+:root[data-paleta="tinta"] :is(.k-salida) { --kc: var(--c-salida); --kt: var(--t-salida); }
+/* Íconos: círculo lleno del color de la categoría */
+:root[data-paleta="tinta"] .ic[class*="k-"] { width: 40px; height: 40px; border-radius: 50%; background: var(--kc, #3A3A3E); color: var(--kt, #F2F2F0); }
+:root[data-paleta="tinta"] .chip .ic[class*="k-"] { width: 38px; height: 38px; }
+
+/* Semana: tarjeta de color */
+:root[data-paleta="tinta"] #hero { --hc: var(--hero-ok); --ht: var(--hero-ok-t); background: var(--hc); color: var(--ht); border-radius: 28px; padding: 20px 20px 10px; }
+:root[data-paleta="tinta"] #hero.ritmo, :root[data-paleta="tinta"] #hero.warn { --hc: var(--hero-ritmo); --ht: var(--hero-ritmo-t); }
+:root[data-paleta="tinta"] #hero.bad { --hc: var(--hero-mal); --ht: var(--hero-mal-t); }
+:root[data-paleta="tinta"] #hero::after { left: 20px; top: 20px; color: color-mix(in srgb, var(--ht) 70%, transparent); font-weight: 500; }
+:root[data-paleta="tinta"] #hero .big, :root[data-paleta="tinta"] #hero.bad .big { color: var(--ht); }
+:root[data-paleta="tinta"] #hero .big :is(.dl, .ct) { color: color-mix(in srgb, var(--ht) 62%, transparent); }
+:root[data-paleta="tinta"] #hero :is(.wsub, .semp, .note) { color: color-mix(in srgb, var(--ht) 74%, transparent); }
+:root[data-paleta="tinta"] #hero .semp b, :root[data-paleta="tinta"] #hero .wmore { color: var(--ht); }
+:root[data-paleta="tinta"] #hero .wmore { font-weight: 500; }
+:root[data-paleta="tinta"] #hero .wtrack { height: 6px !important; background: color-mix(in srgb, var(--ht) 18%, transparent) !important; border-radius: 99px; overflow: visible; }
+:root[data-paleta="tinta"] #hero .wfill { background: var(--ht) !important; }
+:root[data-paleta="tinta"] #hero .wr { background: var(--ht); top: -4px; height: 14px; width: 3px; margin-left: -1.5px; box-shadow: 0 0 0 2px var(--hc); }
+/* Lo que se abre dentro de la semana va sobre negro, como una ventana en la tarjeta */
+:root[data-paleta="tinta"] #hero .wlist { background: #0C0C0D; color: var(--ink); border-radius: 20px; border-top: 0; padding: 6px 14px 12px; margin: 14px -8px -6px; }
+:root[data-paleta="tinta"] #hero .visa-alert { background: #0C0C0D !important; }
+
+/* Cierre de mes: tarjeta del segundo acento */
+:root[data-paleta="tinta"] #cierre { background: var(--acento2); border-radius: 22px; }
+:root[data-paleta="tinta"] #cierre .cver, :root[data-paleta="tinta"] #cierre .cs b { color: var(--acento2-t); }
+:root[data-paleta="tinta"] #cierre .cver strong::after { color: color-mix(in srgb, var(--acento2-t) 60%, transparent); }
+:root[data-paleta="tinta"] #cierre .cs { color: color-mix(in srgb, var(--acento2-t) 76%, transparent); }
+:root[data-paleta="tinta"] #cierre .x { background: color-mix(in srgb, var(--acento2-t) 14%, transparent); color: var(--acento2-t); }
+
+/* Esta quincena: un punto del color de cada categoría y la barra de Gastos varios en su color */
+:root[data-paleta="tinta"] :is(#emerg > .row .lbl, .pvrow .lbl)::before { content: ""; display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: var(--kc); margin-right: 10px; vertical-align: .12em; }
+:root[data-paleta="tinta"] #emerg:not(.over) .wfill { background: var(--c-varios); }
+
+/* Barras un poco más gruesas para que el color se vea; lo pagado va en el acento */
+:root[data-paleta="tinta"] :is(.wtrack, .prog, .fprog, .cam-bar) { height: 4px !important; border-radius: 99px; }
+:root[data-paleta="tinta"] :is(.wfill, .prog span, .fprog span, .cam-bar span) { border-radius: 99px; }
+:root[data-paleta="tinta"] :is(#sBar, .sobre .prog span, .fprog span, .cam-bar span, .cama .fill) { background: var(--verde, var(--acento)); }
+:root[data-paleta="tinta"] .debt .prog span, :root[data-paleta="tinta"] #debts .debt.encero .prog span { background: var(--verde, var(--acento)) !important; }
+:root[data-paleta="tinta"] .ck :is(circle, path) { stroke: var(--verde, var(--acento)); }
+/* Verde y rojo de la paleta también en los interruptores y en Borrar */
+:root[data-paleta="tinta"] .sw:checked { background: var(--ok); }
+:root.swnativo[data-paleta] .sw:is(:checked, :not(:checked)) { accent-color: var(--ok); }
+:root[data-paleta="tinta"] .mvdel { background: var(--bad); }
+.lpmenu button.rojo { color: var(--bad); }
+
+/* Pagos: el próximo pago lleva la fecha en el acento */
+:root[data-paleta="tinta"] #pagos > .pay:first-child .d { background: var(--acento); }
+:root[data-paleta="tinta"] #pagos > .pay:first-child .d :is(b, span) { color: var(--acento-t); }
+
+/* Barra de pestañas: el + y la rayita de la pestaña activa en el acento */
+:root[data-paleta="tinta"] #tabs .fab, :root[data-paleta="tinta"] #tabs .fab:is(*) { background: var(--acento) !important; color: var(--acento-t) !important; }
+:root[data-paleta="tinta"] .tabs .raya { background: var(--acento); }
+
+/* Botón principal en el acento; los secundarios siguen grises */
+:root[data-paleta="tinta"] .btn:not(.ghost) { background: var(--acento); color: var(--acento-t); }
+
+/* Anotar: tipo elegido en una píldora tenue y la categoría elegida teñida de su color */
+:root[data-paleta="tinta"] .seg label { border-radius: 99px; }
+:root[data-paleta="tinta"] .seg label:has(input:checked) { background: color-mix(in srgb, var(--acento) 18%, transparent); color: color-mix(in srgb, var(--acento) 78%, #FFFFFF); }
+:root[data-paleta="tinta"] .seg label:has(#tEntrada:checked) { background: rgba(var(--ok-rgb), .14); color: var(--ok); }
+:root[data-paleta="tinta"] .chip:has(input:checked) { background: color-mix(in srgb, var(--kc) 22%, #141416); box-shadow: inset 0 0 0 1.5px var(--kc); color: var(--ink); }
+
+/* Foto de perfil sin foto: la inicial sobre el segundo acento */
+:root[data-paleta="tinta"] .avatar-btn .avatar-ini { background: var(--acento2); color: var(--acento2-t); }
+
+/* Reportes: calendario en tonos del segundo acento (más claro, más gasto); barras de categoría en su color; historial con los dos acentos */
+#rep .rcel.t1 { background: color-mix(in srgb, var(--cal) 22%, #141416); color: #C8C8CC; }
+#rep .rcel.t2 { background: color-mix(in srgb, var(--cal) 46%, #141416); color: #F2F2F0; }
+#rep .rcel.t3 { background: color-mix(in srgb, var(--cal) 76%, #141416); color: var(--cal-t); }
+#rep .rcel.t4 { background: var(--cal); color: var(--cal-t); }
+#rep .rcat .rln { height: 8px; border-radius: 99px; }
+#rep .rcat .rln i { background: var(--kc, #F2F2F0); border-radius: 99px; }
+#rep .rcat.alerta .rln i { background: var(--warn); }
+#rep .rb.in, #rep .rley i.li { background: var(--verde, var(--acento)); }
+#rep .rb.ga, #rep .rley i.lg { background: var(--acento2); }
 </style>
 </head>
 <body data-tab="inicio">
@@ -3478,7 +3575,7 @@ html.discreto :is(.sdet b, #catHint b, #hist .diah .sm small.pp, .debt .rate.det
   // ---------- Actualización automática ----------
   // El ícono de inicio del iPhone guarda su propia copia de la página. Al abrir la app se compara esta versión
   // con la publicada en GitHub y, si cambió, se descarga la nueva y se recarga una sola vez.
-  const VERSION = '2026-11-03.89';
+  const VERSION = '2026-11-03.90';
   $('ver').textContent = 'Versión ' + VERSION;
   let revisadoEn = 0;
   async function revisarVersion() {
