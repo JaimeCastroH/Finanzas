@@ -2297,14 +2297,16 @@ html.discreto :is(.sdet b, #catHint b, #hist .diah .sm small.pp, .debt .rate.det
   const cuando = (m) => (m.fecha === today() ? 'hoy' : m.fecha === addDays(today(), -1) ? 'ayer' : short(m.fecha));
   const parecidos = () => { const desde = addDays(today(), -14), usados = new Set(), out = [], fuera = ['fijo', 'interes'], no = yaDistintos();
     const sms = state.movs.filter((m) => m.tipo === 'gasto' && esSms(m) && (m.fecha || '') >= desde && !fuera.includes(m.categoria));
-    const man = state.movs.filter((m) => m.tipo === 'gasto' && !esSms(m) && (m.fecha || '') >= addDays(desde, -2) && !fuera.includes(m.categoria));
-    sms.forEach((s) => { const m = man.find((x) => !usados.has(x.id) && !no.has(s.id + '|' + x.id) && Math.abs(num(x.monto) - num(s.monto)) < 0.005 && Math.abs(parse(x.fecha) - parse(s.fecha)) <= 2 * 864e5);
+    // .97: un fijo marcado a mano (✓ en Pagos) también, pero solo contra un cobro del SMS que sigue por clasificar y hasta 7 días de distancia.
+    const fijoAMano = (m) => m.categoria === 'fijo' && /^fijo-/.test(m.pago_id || '');
+    const man = state.movs.filter((m) => m.tipo === 'gasto' && !esSms(m) && (m.fecha || '') >= addDays(desde, -2) && (!fuera.includes(m.categoria) || fijoAMano(m)));
+    sms.forEach((s) => { const m = man.find((x) => !usados.has(x.id) && !no.has(s.id + '|' + x.id) && Math.abs(num(x.monto) - num(s.monto)) < 0.005 && Math.abs(parse(x.fecha) - parse(s.fecha)) <= (fijoAMano(x) ? 7 : 2) * 864e5 && (!fijoAMano(x) || s.categoria === 'pendiente'));
       if (m) { usados.add(m.id); out.push({ s, m }); } });
     return out; };
   // «Es el mismo»: queda el del banco (si estaba por clasificar, con tu categoría) y se borra el que anotaste. Su abono a la Visa se queda;
   // sus devoluciones pasan al del banco.
   const esElMismo = async ({ s, m }) => { if (!db || !tocar()) return; const qs = [], ahora = new Date().toISOString();
-    if (s.categoria === 'pendiente' || s.medio === 'sms') qs.push(await db.doc('movs/' + s.id).set(limpiar({ tipo: 'gasto', categoria: m.categoria, medio: s.medio && s.medio !== 'sms' ? s.medio : m.medio, monto: num(s.monto), fecha: s.fecha, nota: s._comercio || s.nota, creado: s.creado, editado: ahora })));
+    if (s.categoria === 'pendiente' || s.medio === 'sms') qs.push(await db.doc('movs/' + s.id).set(limpiar({ tipo: 'gasto', categoria: m.categoria, pago_id: m.pago_id || undefined, medio: s.medio && s.medio !== 'sms' ? s.medio : m.medio, monto: num(s.monto), fecha: s.fecha, nota: s._comercio || s.nota, creado: s.creado, editado: ahora })));
     for (const d of state.movs.filter((x) => esDev(x) && x.a === m.id)) qs.push(await db.doc('movs/' + d.id).set({ ...d, a: s.id, editado: ahora }));
     { const ab0 = ligas().abonoDe.get(m.id), ab = ab0 && ligas().cuantas.get(ab0.id) === 1 ? (crudos.get(ab0.id) || ab0) : null; // .86
       const queda = s.categoria === 'pendiente' || s.medio === 'sms' ? (s.medio && s.medio !== 'sms' ? s.medio : m.medio) : s.medio;
@@ -3488,6 +3490,8 @@ html.discreto :is(.sdet b, #catHint b, #hist .diah .sm small.pp, .debt .rate.det
       if (!j.ok && j.error === 'columnas') { fallo = true; errorHoja = true; avisar('Las columnas de Movimientos en tu hoja cambiaron de orden: tus cambios esperan en el teléfono hasta que vuelvan a su lugar.'); return; } // .86 (puente v10)
       fallo = false; errorHoja = false; version++;
       cola.set(cola.get().filter((x) => x.qid !== op.qid)); // si la hoja lo rechazó (p. ej. ya no existe), se descarta
+      // .97: un gasto que la hoja ya tenía («repetido», p. ej. un fijo que el atajo marcó antes): su abono a la Visa tampoco se sube.
+      if (!j.ok && j.error === 'repetido' && op.accion === 'agregar') cola.set(cola.get().filter((x) => !(x.accion === 'agregar' && x.mov && x.mov.concepto === 'abono:' + op.mov.id)));
       // ...pero se avisa, menos al borrar algo que ya no estaba (el resultado es el mismo).
       if (!j.ok && !(op.accion === 'borrar' && j.error === 'no_encontrado')) { rechazo = 'Tu hoja no aceptó un cambio' + (j.error === 'no_encontrado' ? ': ese movimiento ya no está en la hoja' : j.error === 'repetido' ? ': eso ya estaba marcado en tu hoja' : '') + '. Revisa Movimientos.'; rechazoHasta = Date.now() + 120000; avisar(rechazo); }
       if (j.datos) { aplicar(j.datos); guardarFirma(j, cache.set(j.datos)); } else { mezclar(); render(); }
@@ -3532,7 +3536,7 @@ html.discreto :is(.sdet b, #catHint b, #hist .diah .sm small.pp, .debt .rate.det
   // ---------- Actualización automática ----------
   // El ícono de inicio del iPhone guarda su propia copia de la página. Al abrir la app se compara esta versión
   // con la publicada en GitHub y, si cambió, se descarga la nueva y se recarga una sola vez.
-  const VERSION = '2026-11-03.96';
+  const VERSION = '2026-11-03.97';
   $('ver').textContent = 'Versión ' + VERSION;
   // .93: el grano (ruido al 12 % desde la .94, sobre las superficies grises) se dibuja una sola vez al abrir y se usa como imagen (--grano).
   // Antes era un SVG con feTurbulence que el navegador recalculaba al pintar. Se dibuja al tamaño de pantalla para que se vea igual;
