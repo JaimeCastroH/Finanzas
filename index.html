@@ -1660,15 +1660,17 @@ html.discreto :is(.sdet b, #catHint b, #hist .diah .sm small.pp, .debt .rate.det
       let estimado = 0, ultimo = null, proximo = null; const estF = []; // .80
       if (it && num(it.mensual) > 0) {
         const tasa = num(it.mensual) / 100, dia = num(it.corte) || 12;
+        // .96: «seguro» (% del saldo, como el seguro de deuda) y «cargo» (fijo, como el de desempleo) se cobran con el interés.
+        const seg = num(it.seguro) / 100, cargo = num(it.cargo), corteDe = (s) => (s > 0.005 ? round2(s * (tasa + seg) + cargo) : 0);
         const b = parse(base); let est = 0;
         for (let k = 0; k < 240; k++) {
           const c = new Date(b.getFullYear(), b.getMonth() + k, Math.min(dia, lastDay(b.getFullYear(), b.getMonth() + k)));
           const f = iso(c); if (f <= base || (it.desde && f < it.desde)) continue; // .62: «desde» en intereses
           const mes = f.slice(0, 7);
           const real = movs.find((m) => m.tipo === 'gasto' && m.categoria === 'interes' && m.pago_id === 'int-' + d.id + '-' + mes);
-          if (f > hoy) { proximo = { fecha: f, monto: round2(Math.max(0, saldo + est) * tasa) }; break; }
+          if (f > hoy) { proximo = { fecha: f, monto: corteDe(saldo + est) }; break; }
           if (real) { ultimo = { fecha: f, monto: num(real.monto), real: true }; continue; }
-          const m = round2(Math.max(0, saldoAl(f) + est) * tasa);
+          const m = corteDe(saldoAl(f) + est);
           est += m; estF.push([f, m]); ultimo = { fecha: f, monto: m, real: false };
         }
         estimado = round2(est); saldo += estimado;
@@ -1993,7 +1995,7 @@ html.discreto :is(.sdet b, #catHint b, #hist .diah .sm small.pp, .debt .rate.det
   function apartado(c) {
     const cfg = state.cfg, t = today(), pd = periodo(), hasta = pd.hasta;
     const hecho = pagoHecho;
-    const pend = (cfg.pagos || []).filter((p) => !hecho(p) && p.fecha >= addDays(t, -30)).map((p) => (p.fecha < t ? { ...p, fecha: t } : p));
+    const pend = (cfg.pagos || []).filter((p) => !hecho(p)).map((p) => (p.fecha < t ? { ...p, fecha: t } : p)); // .96: sin el tope de 30 días
     const antes0 = pend.filter((p) => p.fecha < hasta), despues = pend.filter((p) => p.fecha >= hasta).sort((a, b) => a.fecha.localeCompare(b.fecha));
     // .95: un pago (no del plan) que vence antes del próximo día de pago pero en un mes anterior al de ese día
     // (el Hyundai del 31 dic, cuando la quincena del 30 ya movió el periodo a enero) sigue siendo el grupo de «Para …».
@@ -2065,7 +2067,11 @@ html.discreto :is(.sdet b, #catHint b, #hist .diah .sm small.pp, .debt .rate.det
       sd.replaceChildren(...filas);
     } else { f.textContent = ''; $('sDet').hidden = true; }
     // .77: cuánto sobra (o falta) si se vende lo que dice Config → venta. Se borra la clave cuando ya se vendió.
-    const v = state.cfg.venta, sv = $('sVenta'); sv.hidden = !(a.proy && v);
+    const v0 = state.cfg.venta;
+    // .96: si ya hay una Entrada de la venta (nota con el nombre de lo que se vende, por la mitad del monto o más), la línea no se suma otra vez.
+    const palabras = v0 ? String(v0.que || '').toLowerCase().split(/\s+/).filter((w) => w.length > 3) : [];
+    const vendida = !!v0 && palabras.length > 0 && state.movs.some((m) => m.tipo === 'ingreso' && m.concepto !== 'Devolución' && num(m.monto) >= num(v0.monto) / 2 && palabras.some((w) => String(m.nota || '').toLowerCase().includes(w)));
+    const v = vendida ? null : v0, sv = $('sVenta'); sv.hidden = !(a.proy && v);
     if (a.proy && v) { const r = a.proy.saldo + num(v.monto), ok = r >= 0; sv.className = 'sfoot srow ' + (ok ? 'ok' : 'bad');
       sv.replaceChildren(el('span', null, 'Vendiendo ' + (v.que || 'el carro') + ' en ' + fmt0(num(v.monto))), el('b', null, (ok ? '+' : '−') + fmt0(Math.abs(r)))); }
   }
@@ -2073,7 +2079,7 @@ html.discreto :is(.sdet b, #catHint b, #hist .diah .sm small.pp, .debt .rate.det
     const cfg = state.cfg; const t = today();
     const hecho = pagoHecho;
     // Un pago vencido que no se ha marcado cuenta como si fuera hoy.
-    const pend = (cfg.pagos || []).filter((p) => !hecho(p) && p.fecha >= addDays(t, -30)).map((p) => (p.fecha < t ? { ...p, fecha: t } : p));
+    const pend = (cfg.pagos || []).filter((p) => !hecho(p)).map((p) => (p.fecha < t ? { ...p, fecha: t } : p)); // .96: sin el tope de 30 días
     const todas = [...new Set(pend.map((p) => p.fecha))].sort(); const fechas = hastaD ? todas.filter((f) => f <= hastaD) : todas.slice(0, 3); // .68
     if (!fechas.length) return [];
     const lim = num(cfg.limite_semana) || 55, ing = ingresoQ();
@@ -2117,7 +2123,7 @@ html.discreto :is(.sdet b, #catHint b, #hist .diah .sm small.pp, .debt .rate.det
     const hoy = today(), d0 = parse(hoy);
     const hecho = pagoHecho;
     // .60: igual que la proyección: un pago vencido sin marcar (hasta 30 días) cuenta como de este mes.
-    const pend = (cfg.pagos || []).filter((p) => !hecho(p) && p.fecha >= addDays(hoy, -30)).map((p) => (p.fecha < hoy ? { ...p, fecha: hoy } : p));
+    const pend = (cfg.pagos || []).filter((p) => !hecho(p)).map((p) => (p.fecha < hoy ? { ...p, fecha: hoy } : p)); // .96: sin el tope de 30 días
     // .52: las filas del plan (id «plan-…») no mueven el mes en que empieza la simulación del plan.
     const pendBase = pend.filter((p) => !esPlan(p));
     const ini = pendBase.length ? pendBase.map((p) => p.fecha.slice(0, 7)).sort().pop() : hoy.slice(0, 7);
@@ -2125,7 +2131,7 @@ html.discreto :is(.sdet b, #catHint b, #hist .diah .sm small.pp, .debt .rate.det
     for (let k = 0; k < 60; k++) {
       const md = new Date(d0.getFullYear(), d0.getMonth() + k, 1), mes = iso(md).slice(0, 7);
       for (const p of pendBase.filter((x) => x.fecha.slice(0, 7) === mes)) for (const pt of partesPend(p)) if (pt.a in bal) bal[pt.a] = Math.max(0, bal[pt.a] - num(pt.monto));
-      for (const id of plan.orden) { const it = (cfg.intereses || {})[id]; if (!it) continue; const corte = mes + '-' + String(num(it.corte) || 12).padStart(2, '0'); if (corte > hoy && (!it.desde || corte >= it.desde)) bal[id] *= 1 + num(it.mensual) / 100; }
+      for (const id of plan.orden) { const it = (cfg.intereses || {})[id]; if (!it) continue; const corte = mes + '-' + String(num(it.corte) || 12).padStart(2, '0'); if (corte > hoy && (!it.desde || corte >= it.desde) && bal[id] > 0.005) bal[id] = bal[id] * (1 + (num(it.mensual) + num(it.seguro)) / 100) + num(it.cargo); } // .96: con seguros
       for (const [id, lista] of Object.entries(cfg.cargos || {})) { if (!(id in bal) || !Array.isArray(lista)) continue;
         for (const cg of lista) { const f = mes + '-' + String(Math.min(num(cg.dia) || 15, lastDay(md.getFullYear(), md.getMonth()))).padStart(2, '0');
           if (f > hoy && (!cg.mientras || (bal[cg.mientras] || 0) > 0.005)) bal[id] += num(cg.monto); } }
@@ -3025,9 +3031,9 @@ html.discreto :is(.sdet b, #catHint b, #hist .diah .sm small.pp, .debt .rate.det
         const tg = () => { const v = !detAbiertos.has(d.id); if (v) detAbiertos.add(d.id); else detAbiertos.delete(d.id); vis(v); };
         left.addEventListener('click', tg); left.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tg(); } }); }
       if (d.ultimo || d.proximo) {
-        const falta = d.ultimo && !d.ultimo.real && d.estimado > 0.004;
-        const tx = d.ultimo && !d.ultimo.real ? (falta ? (d.cortesFalta.length > 1 ? 'Falta anotar el interés de ' + d.cortesFalta.length + ' cortes (' + d.cortesFalta.map((f) => short(f)).join(', ') + ')' : 'Falta anotar el interés del ' + short(d.ultimo.fecha)) + ' · ~' + fmt(d.estimado) + ' estimado' : 'Interés del ' + short(d.ultimo.fecha) + ': ' + fmt(0))
-          : d.proximo ? 'Próximo corte ' + short(d.proximo.fecha) + ': ~' + fmt(d.proximo.monto) + ' de interés'
+        const falta = d.cortesFalta.length > 0 && d.estimado > 0.004; // .96: también un corte anterior al último
+        const tx = falta || (d.ultimo && !d.ultimo.real) ? (falta ? (d.cortesFalta.length > 1 ? 'Falta anotar el interés de ' + d.cortesFalta.length + ' cortes (' + d.cortesFalta.map((f) => short(f)).join(', ') + ')' : 'Falta anotar el interés del ' + short(d.cortesFalta[0])) + ' · ~' + fmt(d.estimado) + ' estimado' : 'Interés del ' + short(d.ultimo.fecha) + ': ' + fmt(0))
+          : d.proximo ? 'Próximo corte ' + short(d.proximo.fecha) + ': ~' + fmt(d.proximo.monto) + ' de interés' + ((state.cfg.intereses || {})[d.id] && (num(state.cfg.intereses[d.id].seguro) || num(state.cfg.intereses[d.id].cargo)) ? ' y seguros' : '')
           : 'Interés del ' + short(d.ultimo.fecha) + ': ' + fmt(d.ultimo.monto);
         left.append(el('div', 'rate int' + (falta ? ' falta' : ''), tx));
       }
@@ -3059,7 +3065,7 @@ html.discreto :is(.sdet b, #catHint b, #hist .diah .sm small.pp, .debt .rate.det
     $('debts').replaceChildren(...filas);
 
     // Punto ámbar en la pestaña 払 y en «Deudas» del selector mientras falte anotar el interés real de algún corte.
-    const faltaInt = c.debts.some((d) => d.ultimo && !d.ultimo.real && d.estimado > 0.004);
+    const faltaInt = c.debts.some((d) => d.cortesFalta.length > 0 && d.estimado > 0.004); // .96
     const tabP = document.querySelector('#tabs [data-go="pagos"]');
     if (tabP) { tabP.classList.toggle('aviso', faltaInt); tabP.setAttribute('aria-label', faltaInt ? 'Pagos: falta anotar un interés en Deudas' : 'Pagos'); }
     const segD = document.querySelector('#pdSeg [data-sub="deudas"]');
@@ -3526,7 +3532,7 @@ html.discreto :is(.sdet b, #catHint b, #hist .diah .sm small.pp, .debt .rate.det
   // ---------- Actualización automática ----------
   // El ícono de inicio del iPhone guarda su propia copia de la página. Al abrir la app se compara esta versión
   // con la publicada en GitHub y, si cambió, se descarga la nueva y se recarga una sola vez.
-  const VERSION = '2026-11-03.95';
+  const VERSION = '2026-11-03.96';
   $('ver').textContent = 'Versión ' + VERSION;
   // .93: el grano (ruido al 12 % desde la .94, sobre las superficies grises) se dibuja una sola vez al abrir y se usa como imagen (--grano).
   // Antes era un SVG con feTurbulence que el navegador recalculaba al pintar. Se dibuja al tamaño de pantalla para que se vea igual;
