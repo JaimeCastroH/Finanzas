@@ -1564,6 +1564,8 @@ html.discreto :is(.sdet b, #catHint b, #hist .diah .sm small.pp, .debt .rate.det
     if (t === 'pago') {
       doc.a = $('destinoPago').value;
       if (!doc.a) { msg.className = 'msg err'; msg.textContent = 'Elige a qué tarjeta va el pago.'; return; }
+      // .95: si es el pago de una fila del calendario (misma deuda y monto, sin pagar), queda ligado a ella, como «Pagué».
+      if (!editing) { const pid = pagoDelCalendario(doc.a, monto); if (pid) doc.pago_id = pid; }
     }
     if (t === 'entrada') { doc.tipo = 'ingreso'; doc.concepto = 'Entrada'; }
     if (t === 'salida') { doc.tipo = 'ahorro'; doc.destino = 'salida'; }
@@ -1992,7 +1994,11 @@ html.discreto :is(.sdet b, #catHint b, #hist .diah .sm small.pp, .debt .rate.det
     const cfg = state.cfg, t = today(), pd = periodo(), hasta = pd.hasta;
     const hecho = pagoHecho;
     const pend = (cfg.pagos || []).filter((p) => !hecho(p) && p.fecha >= addDays(t, -30)).map((p) => (p.fecha < t ? { ...p, fecha: t } : p));
-    const antes = pend.filter((p) => p.fecha < hasta), despues = pend.filter((p) => p.fecha >= hasta).sort((a, b) => a.fecha.localeCompare(b.fecha));
+    const antes0 = pend.filter((p) => p.fecha < hasta), despues = pend.filter((p) => p.fecha >= hasta).sort((a, b) => a.fecha.localeCompare(b.fecha));
+    // .95: un pago (no del plan) que vence antes del próximo día de pago pero en un mes anterior al de ese día
+    // (el Hyundai del 31 dic, cuando la quincena del 30 ya movió el periodo a enero) sigue siendo el grupo de «Para …».
+    const previos = antes0.filter((p) => !esPlan(p) && p.fecha.slice(0, 7) < hasta.slice(0, 7)).sort((a, b) => a.fecha.localeCompare(b.fecha));
+    const antes = antes0.filter((p) => !previos.includes(p));
     const lim = num(cfg.limite_semana) || 55, gas = num(cfg.gasolina), vari = num(cfg.varios);
     const dias = Math.max(0, daysTo(hasta));
     const dow = (new Date().getDay() + 6) % 7, finSemana = addDays(t, 6 - dow);
@@ -2003,7 +2009,7 @@ html.discreto :is(.sdet b, #catHint b, #hist .diah .sm small.pp, .debt .rate.det
     const disp = c.cuenta - comp;
     // Grupo de pagos grandes: los pendientes del mismo mes que el primero después de la quincena.
     // .52: las filas del plan de deuda (id «plan-…») que caen en día de pago se pagan con esa misma quincena: no se apartan antes.
-    const aparte = despues.filter((p) => !(esPlan(p) && paydays(addDays(p.fecha, -1)).next === p.fecha));
+    const aparte = previos.length ? previos : despues.filter((p) => !(esPlan(p) && paydays(addDays(p.fecha, -1)).next === p.fecha));
     const mesG = aparte.length ? aparte[0].fecha.slice(0, 7) : null;
     const grupo = aparte.filter((p) => p.fecha.slice(0, 7) === mesG);
     const meta = grupo.reduce((a, p) => a + partsSum(p), 0);
@@ -3520,7 +3526,7 @@ html.discreto :is(.sdet b, #catHint b, #hist .diah .sm small.pp, .debt .rate.det
   // ---------- Actualización automática ----------
   // El ícono de inicio del iPhone guarda su propia copia de la página. Al abrir la app se compara esta versión
   // con la publicada en GitHub y, si cambió, se descarga la nueva y se recarga una sola vez.
-  const VERSION = '2026-11-03.94';
+  const VERSION = '2026-11-03.95';
   $('ver').textContent = 'Versión ' + VERSION;
   // .93: el grano (ruido al 12 % desde la .94, sobre las superficies grises) se dibuja una sola vez al abrir y se usa como imagen (--grano).
   // Antes era un SVG con feTurbulence que el navegador recalculaba al pintar. Se dibuja al tamaño de pantalla para que se vea igual;
