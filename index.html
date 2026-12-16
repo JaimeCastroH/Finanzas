@@ -690,12 +690,15 @@ html.discreto .cama .de { filter: blur(7px); }
 @media (prefers-reduced-motion: reduce) { .lpa, .lpa::before, .lpcopia, .lpmenu { transition: none; } }
 #hist .hoyh, #hist .banda { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; }
 #hist .hoyh { padding: 4px 0 10px; }
-#hist .banda { width: 100%; margin: 0; padding: 22px 0 20px; border: 0; border-top: 1px solid #232326; background: none; color: #F2F2F0; font: inherit; text-align: left; cursor: pointer; }
-#hist .hoyh + .banda, #hist .hhoy + .banda { margin-top: 8px; }
+#hist .banda { align-items: center; width: 100%; margin: 0; padding: 16px 0 15px; border: 0; border-top: 1px solid #232326; background: none; color: #F2F2F0; font: inherit; text-align: left; cursor: pointer; }
+#hist .hoyh + .banda, #hist .hhoy + .banda, #hist .mvw + .banda { margin-top: 14px; }
 #hist :is(.hoyh, .banda) .st { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
 #hist :is(.hoyh, .banda) .bt { font-size: 30px; font-weight: 800; line-height: .95; letter-spacing: -.025em; text-transform: uppercase; color: #F2F2F0; }
 #hist .hoyh .bt { font-size: 38px; }
-#hist .banda .bt { font-size: 26px; }
+#hist .banda .bt { font-size: 19px; font-weight: 700; letter-spacing: -.01em; color: #8E8E93; transition: color .2s; }
+#hist .banda .sm b { font-size: 14.5px; color: #8E8E93; }
+#hist .banda :is(.st span, .sm small) { font-size: 12px; color: #636366; }
+#hist .banda[aria-expanded="true"] .sm b { color: #F2F2F0; }
 #hist .banda[aria-expanded="true"] .bt { color: var(--acento); }
 #hist :is(.hoyh, .banda) .st span { font-size: 12.5px; color: #8E8E93; }
 #hist :is(.hoyh, .banda) .sm { display: flex; flex-direction: column; align-items: flex-end; gap: 3px; flex: none; }
@@ -3249,7 +3252,7 @@ html.discreto :is(.sdet b, #catHint b, .debt .rate.det, #hist .hres b, #pagos .m
     ocultar($('toast')); toastQ = null; clearTimeout(toastT);
   });
 
-  const VERSION = '2026-11-03.107';
+  const VERSION = '2026-11-03.108';
   $('ver').textContent = 'Versión ' + VERSION;
   (() => { try {
     const d = Math.min(3, Math.max(1, Math.round(window.devicePixelRatio || 1))), n = 160 * d;
