@@ -583,7 +583,6 @@ html.discreto :is(.fx .t .fsub .sub, #devTit, #devHint, #qHint) { filter: blur(7
 #hist .dg:first-child { margin-top: 0; }
 #hist .dtot { text-transform: none; letter-spacing: 0; font-variant-numeric: tabular-nums; font-weight: 600; font-size: 13px; color: var(--muted); }
 html.discreto #hist .dtot { filter: blur(7px); }
-.wtrack .wr { position: absolute; top: -5px; width: 2px; height: 12px; margin-left: -1px; background: var(--muted); border-radius: 1px; z-index: 2; }
 :root[data-paleta="tinta"] .hero.ok.ritmo .wfill { background: var(--warn) !important; }
 .rd { display: inline-block; position: relative; }
 .rd .rn { display: inline-block; animation: rdEntra .6s cubic-bezier(.2, .75, .25, 1) both; animation-delay: calc(var(--k) * 35ms); }
@@ -790,7 +789,6 @@ html.discreto :is(.sdet b, #catHint b, .debt .rate.det, #hist .hres b, #pagos .m
 :root[data-paleta="tinta"] #hero :is(.wsub, .note) { color: color-mix(in srgb, var(--ht) 74%, transparent); }
 :root[data-paleta="tinta"] #hero .wtrack { height: 6px !important; background: color-mix(in srgb, var(--ht) 18%, transparent) !important; border-radius: 99px; overflow: visible; }
 :root[data-paleta="tinta"] #hero .wfill { background: var(--ht) !important; }
-:root[data-paleta="tinta"] #hero .wr { background: var(--ht); top: -4px; height: 14px; width: 3px; margin-left: -1.5px; box-shadow: 0 0 0 2px var(--hc); }
 :root[data-paleta="tinta"] #hero .wlist { background: #0C0C0D; color: var(--ink); border-radius: 20px; border-top: 0; padding: 6px 14px 12px; margin: 14px -8px -6px; }
 :root[data-paleta="tinta"] #hero .visa-alert { background: #0C0C0D !important; }
 
@@ -835,6 +833,15 @@ html.discreto :is(.sdet b, #catHint b, .debt .rate.det, #hist .hres b, #pagos .m
 :is(.section-head, h2.glabel)[data-kanji]::before { content: attr(data-kanji); content: attr(data-kanji) / ""; position: absolute; z-index: -1; left: -6px; top: 50%; transform: translateY(-84%) rotate(-6deg);
   font-family: "Shippori Mincho B1", serif; font-weight: 800; font-size: 56px; line-height: 1; color: rgba(242,242,240,.09); pointer-events: none; }
 #rep .rb.ga, #rep .rley i.lg { background: var(--acento); }
+:root { --alto: "Avenir Next Condensed", "AvenirNextCondensed-Medium", "DIN Condensed", var(--num); }
+:root[data-paleta="tinta"] :is(#weekLeft, .duo > .tile > b, .pvrow b, .ehead .ev b, #sobre .sfoot.srow b) { font-family: var(--alto) !important; letter-spacing: -.01em !important; font-feature-settings: "tnum", "lnum"; }
+:root[data-paleta="tinta"] #hero #weekLeft { font-weight: 500 !important; font-size: min(132px, 30vw); line-height: .9; letter-spacing: -.02em !important; }
+:root[data-paleta="tinta"] #hero #weekLeft .dl { font-size: .26em; font-weight: 500; vertical-align: 2.3em; margin-right: .12em; }
+:root[data-paleta="tinta"] #hero #weekLeft .ct { font-size: .42em; }
+:root[data-paleta="tinta"] :is(.duo > .tile > b, .pvrow b, .ehead .ev b, #sobre .sfoot.srow b) { font-weight: 600 !important; line-height: 1; }
+:root[data-paleta="tinta"] .duo > .tile > b { font-size: 31px; }
+:root[data-paleta="tinta"] .pvrow b { font-size: 28px; }
+:root[data-paleta="tinta"] :is(.ehead .ev b, #sobre .sfoot.srow b) { font-size: 26px; }
 </style>
 </head>
 <body data-tab="inicio">
@@ -872,7 +879,7 @@ html.discreto :is(.sdet b, #catHint b, .debt .rate.det, #hist .hres b, #pagos .m
     <div class="aj-act enlace-act"><input type="password" id="enlaceIn" placeholder="Pega tu enlace" aria-label="Enlace de configuración" autocomplete="off"><button class="mini" type="submit">Conectar</button></div><span class="msg" id="enlaceMsg" role="status"></span></form>
 
   <section class="hero ok" id="hero" data-t="inicio">
-    <div class="wbar" aria-hidden="true"><div class="wtrack"><div class="wfill" id="wFill"></div><i class="wr" id="wRitmo"></i></div></div>
+    <div class="wbar" aria-hidden="true"><div class="wtrack"><div class="wfill" id="wFill"></div></div></div>
     <div class="big" id="weekLeft">$—</div>
     <p class="wsub" id="wSub">te quedan esta semana</p>
     <button class="sr" type="button" id="wMore" aria-expanded="false" aria-controls="wList">Ver gastos de la semana</button>
@@ -2781,7 +2788,6 @@ html.discreto :is(.sdet b, #catHint b, .debt .rate.det, #hist .hres b, #pagos .m
     const qf = Math.max(0, Math.min(1, c.weekSpent / lim));
     $('wFill').style.width = (qf * 100) + '%';
     const dw = (parse(today()).getDay() + 6) % 7, ritmo = lim * (dw + 1) / 7;
-    $('wRitmo').style.left = ((dw + 1) / 7 * 100) + '%';
     hero.classList.toggle('ritmo', left >= 0 && c.weekSpent > ritmo + 0.004);
     $('weekLeft').textContent = left < 0 ? fmt(-left) : fmt(left);
     renderSemana(c);
@@ -3252,7 +3258,7 @@ html.discreto :is(.sdet b, #catHint b, .debt .rate.det, #hist .hres b, #pagos .m
     ocultar($('toast')); toastQ = null; clearTimeout(toastT);
   });
 
-  const VERSION = '2026-11-03.108';
+  const VERSION = '2026-11-03.109';
   $('ver').textContent = 'Versión ' + VERSION;
   (() => { try {
     const d = Math.min(3, Math.max(1, Math.round(window.devicePixelRatio || 1))), n = 160 * d;
