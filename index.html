@@ -833,6 +833,9 @@ html.discreto :is(.sdet b, #catHint b, .debt .rate.det, #hist .hres b, #pagos .m
 :is(.section-head, h2.glabel)[data-kanji]::before { content: attr(data-kanji); content: attr(data-kanji) / ""; position: absolute; z-index: -1; left: -6px; top: 50%; transform: translateY(-84%) rotate(-6deg);
   font-family: "Shippori Mincho B1", serif; font-weight: 800; font-size: 56px; line-height: 1; color: rgba(242,242,240,.09); pointer-events: none; }
 #rep .rb.ga, #rep .rley i.lg { background: var(--acento); }
+:root[data-paleta="tinta"] #hero #weekLeft { font-family: system-ui, -apple-system, sans-serif !important; font-stretch: 25%; font-variation-settings: "wdth" 30; font-weight: 600 !important; font-size: min(290px, 66vw); line-height: .84; letter-spacing: 0 !important; margin-top: 14px; margin-bottom: .07em; }
+:root[data-paleta="tinta"] #hero #weekLeft .dl { font-size: .19em; font-weight: 600; vertical-align: 3.05em; margin-right: .1em; }
+:root[data-paleta="tinta"] #hero #weekLeft .ct { font-size: .4em; margin-left: .03em; }
 </style>
 </head>
 <body data-tab="inicio">
@@ -2976,7 +2979,9 @@ html.discreto :is(.sdet b, #catHint b, .debt .rate.det, #hist .hres b, #pagos .m
   }
 
   const renderBase = render;
-  render = function () { renderBase(); dolares(); cifrasVivas(); };
+  const ajustaGrande = () => { const e = $('weekLeft'); if (!e) return; e.style.fontSize = ''; const w = e.clientWidth; if (w && e.scrollWidth > w + 1) e.style.fontSize = Math.floor(parseFloat(getComputedStyle(e).fontSize) * w / e.scrollWidth * .97) + 'px'; };
+  render = function () { renderBase(); dolares(); cifrasVivas(); ajustaGrande(); };
+  if (window.ResizeObserver) new ResizeObserver(() => ajustaGrande()).observe($('hero'));
 
   const VIVAS = ['weekLeft', 'tCuenta', 'tAhorro', 'pvVal', 'sVal'];
   const vivas = new Map();
@@ -3249,7 +3254,7 @@ html.discreto :is(.sdet b, #catHint b, .debt .rate.det, #hist .hres b, #pagos .m
     ocultar($('toast')); toastQ = null; clearTimeout(toastT);
   });
 
-  const VERSION = '2026-11-03.111';
+  const VERSION = '2026-11-03.112';
   $('ver').textContent = 'Versión ' + VERSION;
   (() => { try {
     const d = Math.min(3, Math.max(1, Math.round(window.devicePixelRatio || 1))), n = 160 * d;
