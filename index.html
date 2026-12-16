@@ -833,9 +833,9 @@ html.discreto :is(.sdet b, #catHint b, .debt .rate.det, #hist .hres b, #pagos .m
 :is(.section-head, h2.glabel)[data-kanji]::before { content: attr(data-kanji); content: attr(data-kanji) / ""; position: absolute; z-index: -1; left: -6px; top: 50%; transform: translateY(-84%) rotate(-6deg);
   font-family: "Shippori Mincho B1", serif; font-weight: 800; font-size: 56px; line-height: 1; color: rgba(242,242,240,.09); pointer-events: none; }
 #rep .rb.ga, #rep .rley i.lg { background: var(--acento); }
-:root[data-paleta="tinta"] #hero #weekLeft { font-family: ui-rounded, "SF Pro Rounded", system-ui, -apple-system, sans-serif !important; font-weight: 600 !important; font-size: min(168px, 38vw); line-height: .9; letter-spacing: -.035em !important; margin-top: 18px; margin-bottom: .04em; }
-:root[data-paleta="tinta"] #hero #weekLeft .dl { font-size: .26em; font-weight: 600; vertical-align: 2.05em; margin-right: .1em; letter-spacing: 0; }
-:root[data-paleta="tinta"] #hero #weekLeft .ct { font-size: .42em; letter-spacing: -.01em; }
+:root[data-paleta="tinta"] #hero #weekLeft { font-size: min(164px, 37vw); line-height: .9; letter-spacing: -.055em !important; margin-top: 18px; margin-bottom: .04em; }
+:root[data-paleta="tinta"] #hero #weekLeft .dl { font-size: .24em; vertical-align: 2.3em; margin-right: .14em; letter-spacing: 0; }
+:root[data-paleta="tinta"] #hero #weekLeft .ct { font-size: .4em; letter-spacing: -.02em; }
 </style>
 </head>
 <body data-tab="inicio">
@@ -3254,7 +3254,7 @@ html.discreto :is(.sdet b, #catHint b, .debt .rate.det, #hist .hres b, #pagos .m
     ocultar($('toast')); toastQ = null; clearTimeout(toastT);
   });
 
-  const VERSION = '2026-11-03.113';
+  const VERSION = '2026-11-03.114';
   $('ver').textContent = 'Versión ' + VERSION;
   (() => { try {
     const d = Math.min(3, Math.max(1, Math.round(window.devicePixelRatio || 1))), n = 160 * d;
