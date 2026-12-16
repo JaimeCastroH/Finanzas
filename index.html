@@ -242,6 +242,7 @@ select:focus-visible, input:focus-visible { outline: 3px solid var(--brand-2); o
 .ver { font-size: 11px; opacity: .6; }
 .offline { display: none; }
 .app.no-db .offline { display: block; }
+.enlace-act { gap: 8px; margin-top: 10px; } /* .101 */
 
 .hero .big { white-space: nowrap; }
 
@@ -1022,7 +1023,8 @@ html.discreto :is(.sdet b, #catHint b, #hist .diah .sm small.pp, .debt .rate.det
   </header>
 
   <p class="sync" id="sync" role="status" hidden></p>
-  <p class="card offline small">La app todavía no está conectada con tu hoja de Google. Abre una vez el enlace de configuración que te dio Claude en este dispositivo.</p>
+  <form class="card offline small" id="enlaceForm" autocomplete="off"><p>La app todavía no está conectada con tu hoja de Google. Pega aquí tu enlace de configuración (empieza con «https://jaimecastroh.github.io/Finanzas/#api=»).</p>
+    <div class="aj-act enlace-act"><input type="password" id="enlaceIn" placeholder="Pega tu enlace" aria-label="Enlace de configuración" autocomplete="off"><button class="mini" type="submit">Conectar</button></div><span class="msg" id="enlaceMsg" role="status"></span></form>
 
   <section class="hero ok" id="hero" data-t="inicio">
     <div class="wbar" aria-hidden="true"><div class="wtrack"><div class="wfill" id="wFill"></div><i class="wr" id="wRitmo"></i></div></div>
@@ -3536,7 +3538,7 @@ html.discreto :is(.sdet b, #catHint b, #hist .diah .sm small.pp, .debt .rate.det
   // ---------- Actualización automática ----------
   // El ícono de inicio del iPhone guarda su propia copia de la página. Al abrir la app se compara esta versión
   // con la publicada en GitHub y, si cambió, se descarga la nueva y se recarga una sola vez.
-  const VERSION = '2026-11-03.100';
+  const VERSION = '2026-11-03.101';
   $('ver').textContent = 'Versión ' + VERSION;
   // .93: el grano (ruido al 12 % desde la .94, sobre las superficies grises) se dibuja una sola vez al abrir y se usa como imagen (--grano).
   // Antes era un SVG con feTurbulence que el navegador recalculaba al pintar. Se dibuja al tamaño de pantalla para que se vea igual;
@@ -3594,7 +3596,16 @@ html.discreto :is(.sdet b, #catHint b, #hist .diah .sm small.pp, .debt .rate.det
   document.addEventListener('visibilitychange', () => { if (!document.hidden) alDia(); });
   setInterval(() => { if (!document.hidden) alDia(); }, 60000);
 
-  if (!API) { $('app').classList.add('no-db'); avisar(enlaceViejo ? 'Ese enlace es de los viejos (con «?»): abre el enlace de configuración que empieza con «#».' : 'Falta conectar con tu hoja. Abre el enlace de configuración.'); }
+  // .101: el ícono de inicio del iPhone abre en ./ (start_url del manifiesto) y pierde el #api=…&k=… del enlace;
+  // por eso el enlace también se puede pegar dentro de la app. Solo se ve sin conexión.
+  $('enlaceForm').addEventListener('submit', (e) => {
+    e.preventDefault(); const t = $('enlaceIn').value.trim(), i = t.indexOf('#');
+    const p = new URLSearchParams(i >= 0 ? t.slice(i + 1) : '');
+    if (!API_OK.test(p.get('api') || '') || (p.get('k') || '').length < 8) { $('enlaceMsg').textContent = 'Ese no es el enlace de configuración. Pégalo completo, con la parte de «#api=» y «&k=».'; return; }
+    store.set('fj_api', p.get('api')); store.set('fj_k', p.get('k')); store.set('fj_k_manual', ''); store.set('fj_k_mala', ''); store.set('fj_firma', '');
+    $('enlaceIn').value = ''; $('enlaceMsg').textContent = 'Conectada. Recargando…'; setTimeout(() => location.reload(), 600);
+  });
+  if (!API) { $('app').classList.add('no-db'); avisar(enlaceViejo ? 'Ese enlace es de los viejos (con «?»): abre el enlace de configuración que empieza con «#».' : 'Falta conectar con tu hoja. Pega tu enlace de configuración arriba.'); }
   else {
     const c = cache.get(); let pintado = false; if (c) { try { aplicar(c); pintado = true; } catch (e) { /* .58: copia guardada dañada; se espera la lectura de la hoja */ } }
     if (cola.get().length) fallo = true; // quedó algo de antes: se relee la hoja antes de reenviar
