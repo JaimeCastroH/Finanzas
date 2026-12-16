@@ -688,17 +688,22 @@ html.discreto :is(#dup .v) { filter: blur(7px); }
 .fx.fhecho .sub.sube { color: var(--warn); }
 html.discreto .cama .de { filter: blur(7px); }
 @media (prefers-reduced-motion: reduce) { .lpa, .lpa::before, .lpcopia, .lpmenu { transition: none; } }
-#hist .diah { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; margin: 0; padding: 12px 0; border: 0; border-top: 1px solid #1E1E20; background: none; color: #F2F2F0; font: inherit; text-align: left; cursor: pointer; }
-#hist .dg + .diah { border-top: 0; padding-top: 8px; }
-#hist .diah .st { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-#hist .diah .st b { font-size: 15.5px; font-weight: 600; }
-#hist .diah .st span { font-size: 12.5px; color: #8E8E93; }
-#hist .diah .sv { display: flex; align-items: center; gap: 10px; flex: none; }
-#hist .diah .sv b { font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; }
-#hist .diah .sv i { font-style: normal; font-size: 12px; color: #8E8E93; transition: transform .2s; }
-#hist .diah[aria-expanded="true"] .sv i { transform: rotate(180deg); }
+#hist .hoyh, #hist .banda { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; }
+#hist .hoyh { padding: 4px 0 10px; }
+#hist .banda { width: 100%; margin: 0; padding: 22px 0 20px; border: 0; border-top: 1px solid #232326; background: none; color: #F2F2F0; font: inherit; text-align: left; cursor: pointer; }
+#hist .hoyh + .banda, #hist .hhoy + .banda { margin-top: 8px; }
+#hist :is(.hoyh, .banda) .st { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+#hist :is(.hoyh, .banda) .bt { font-size: 30px; font-weight: 800; line-height: .95; letter-spacing: -.025em; text-transform: uppercase; color: #F2F2F0; }
+#hist .hoyh .bt { font-size: 38px; }
+#hist .banda .bt { font-size: 26px; }
+#hist .banda[aria-expanded="true"] .bt { color: var(--acento); }
+#hist :is(.hoyh, .banda) .st span { font-size: 12.5px; color: #8E8E93; }
+#hist :is(.hoyh, .banda) .sm { display: flex; flex-direction: column; align-items: flex-end; gap: 3px; flex: none; }
+#hist :is(.hoyh, .banda) .sm b { font-size: 16px; font-weight: 600; font-variant-numeric: tabular-nums; }
+#hist :is(.hoyh, .banda) .sm small { font-size: 12.5px; color: #8E8E93; }
+#hist .banda + .dg { margin-top: 2px; }
 #hist .hhoy { margin: 0 0 6px; font-size: 13.5px; color: #8E8E93; }
-html.discreto #hist .diah .sv b { filter: blur(7px); }
+html.discreto #hist :is(.hoyh, .banda) .sm b { filter: blur(7px); }
 .seg:not(.seg4) { grid-template-columns: repeat(3, 1fr); }
 #cierre { display: flex; flex-direction: row; align-items: center; gap: 8px; padding: 6px 10px 6px 18px; }
 #cierre .cver { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; padding: 10px 0; border: 0; background: none; color: #F2F2F0; font: inherit; text-align: left; cursor: pointer; }
@@ -723,8 +728,6 @@ html.discreto #cierre .cs b { filter: blur(7px); }
 #gasVal { font-size: 22px; }
 .gasbox.neg #gasVal { color: var(--bad); }
 #gasForm { margin-top: 10px; }
-#hist .diah .sm { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; }
-#hist .diah .sm small { font-size: 12.5px; color: #8E8E93; }
 .edacc { display: flex; gap: 10px; }
 .edacc .btn { flex: 1; }
 .edacc .rojo { color: var(--bad); }
@@ -733,7 +736,7 @@ html.discreto #cierre .cs b { filter: blur(7px); }
 
 :is(#pagos .pay .r .mini, #ajAdd, #gasBtn, #ahVer, #ahAdd, #ahOut, #pdSeg button, #camino .cam-ver, #cierre .x, #eyeBtn, #close, #ajustesClose, #ajClose)::before { content: ''; position: absolute; inset: -8px -4px; }
 :is(#pagos .pay .r .mini, #ajAdd, #gasBtn, #ahVer, #ahAdd, #ahOut, #eyeBtn, #close, #ajustesClose, #ajClose) { position: relative; }
-#hist :is(.diah, .semh):focus-visible { outline: 3px solid var(--brand-2); outline-offset: 2px; }
+#hist .banda:focus-visible { outline: 3px solid var(--brand-2); outline-offset: 2px; }
 #debts .dcero .v i { font-style: normal; }
 @media (prefers-reduced-motion: reduce) { .ck.dibuja path { animation: none; } }
 :root[data-paleta="tinta"] #emerg .ebar { margin-top: 14px; }
@@ -745,13 +748,7 @@ html.discreto #cierre .cs b { filter: blur(7px); }
 .sdet .sdr { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-size: 13.5px; color: var(--muted); }
 .sdet .sdr b { color: var(--ink); font-weight: 500; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .sdet .sdr b .dl { color: var(--muted); }
-html.discreto :is(.sdet b, #catHint b, #hist .diah .sm small.pp, .debt .rate.det, #hist .hres b, #pagos .masad .mq, .frec button i) { filter: blur(7px); }
-#hist .daygrp.semh { width: 100%; padding: 14px 0; margin: 0; border: 0; border-top: 1px solid #1E1E20; background: none; color: var(--muted); font: inherit; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; text-align: left; cursor: pointer; align-items: center; }
-#hist .dg + .daygrp.semh, #hist .daygrp.semh:first-child { margin-top: 18px; }
-#hist .daygrp.semh + .daygrp.semh { margin-top: 0; }
-#hist .semh .sv { display: flex; align-items: center; gap: 10px; }
-#hist .semh .sv i { font-style: normal; font-size: 12px; color: #8E8E93; transition: transform .2s; }
-#hist .semh[aria-expanded="true"] .sv i { transform: rotate(180deg); }
+html.discreto :is(.sdet b, #catHint b, .debt .rate.det, #hist .hres b, #pagos .masad .mq, .frec button i) { filter: blur(7px); }
 #debts .debt .rate.det { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 1; overflow: hidden; }
 #debts .debt.detab .rate.det { display: block; -webkit-line-clamp: unset; }
 #debts .dleft { cursor: pointer; min-width: 0; }
@@ -1410,7 +1407,7 @@ html.discreto :is(.sdet b, #catHint b, #hist .diah .sm small.pp, .debt .rate.det
       z.addEventListener('pointerup', end); z.addEventListener('pointercancel', end); });
   })();
   $('fab').addEventListener('click', () => openSheet(null, true));
-  const PLIEGA = ['#sFoot .sver', '#camino .cam-ver', '#debts .dcero', '#pagos .masad', '#hist .diah', '#hist .semh', '#rep .rcat', '#ahTile', '#ajAdd', '#ajClose', '#gasBtn'];
+  const PLIEGA = ['#sFoot .sver', '#camino .cam-ver', '#debts .dcero', '#pagos .masad', '#hist .banda', '#rep .rcat', '#ahTile', '#ajAdd', '#ajClose', '#gasBtn'];
   let sv = null;
   const svFin = () => { if (!sv) return; const s = sv; sv = null; s.todos.forEach((a) => a.cancel()); s.k.style.minHeight = ''; };
   const plegar = (pre) => {
@@ -2114,8 +2111,6 @@ html.discreto :is(.sdet b, #catHint b, #hist .diah .sm small.pp, .debt .rate.det
     });
   }
 
-  const diasAbiertos = new Map();
-  let diaTocado = null;
   let gasAbierto = false;
   const normCom = (x) => String(x || '').toUpperCase().replace(/[^A-Z0-9Ñ ]/g, ' ').replace(/\s+/g, ' ').trim();
   function sugerir(comercio) {
@@ -2142,7 +2137,7 @@ html.discreto :is(.sdet b, #catHint b, #hist .diah .sm small.pp, .debt .rate.det
   let toqueLibre = 0;
   const tocar = () => { const t = Date.now(); if (t < toqueLibre) return false; toqueLibre = t + 900; return true; };
   const detAbiertos = new Set();
-  const semanasAbiertas = new Set(); let semTocada = null;
+  const bandasAbiertas = new Set(); let bandaTocada = null;
   let cerosAbiertos = false;
   const CERRABLES = ['amex_rev', 'amex_ole', 'siman', 'atl_cuotas', 'prestamo', 'visa_extra'];
   let vistosCero = null;
@@ -2896,11 +2891,9 @@ html.discreto :is(.sdet b, #catHint b, #hist .diah .sm small.pp, .debt .rate.det
     const ligadosM = ligas().ligados, list = todosM.filter((m) => !ligadosM.has(m.id));
     const h = $('hist');
     if (!list.length) { h.replaceChildren(emptyP('Todavía no hay movimientos. Toca + para anotar el primero.')); return; }
-    const out = []; let lastF = null; const ayer = addDays(t, -1);
+    const ayer = addDays(t, -1);
     const lunes = (f) => addDays(f, -((parse(f).getDay() + 6) % 7)), ws0 = weekStart(), wsAnt = addDays(ws0, -7);
     const cuantos = new Map(); list.forEach((m) => cuantos.set(m.fecha, (cuantos.get(m.fecha) || 0) + 1));
-    const abierto = (f) => (diasAbiertos.has(f) ? diasAbiertos.get(f) : f === t);
-    const visibles = new Set([...cuantos.keys()].filter(abierto));
     const diaTxt = (f) => (f === t ? 'Hoy' : f === ayer ? 'Ayer' : DIAS[parse(f).getDay()].slice(0, 3) + ' ' + short(f)) + (f.slice(0, 4) !== t.slice(0, 4) && f < wsAnt ? ' ' + f.slice(0, 4) : '');
     const hq = $('hQ').value.trim().toLowerCase(); $('hQx').hidden = !hq;
     if (hq) {
@@ -2914,52 +2907,49 @@ html.discreto :is(.sdet b, #catHint b, #hist .diah .sm small.pp, .debt .rate.det
       if (hall.length > 60) out.push(el('p', 'hres', 'Se ven los 60 más recientes de ' + hall.length + '. Escribe más para afinar.'));
       h.replaceChildren(...out); return;
     }
-    const idx0 = new Map(list.map((m) => [m.id, m])); const conPadre = new Set(list.filter((d) => { if (!esDev(d)) return false; const g = idx0.get(d.a); return !!g && visibles.has(g.fecha) && (lunes(g.fecha) >= wsAnt || semanasAbiertas.has(lunes(g.fecha))); }).map((d) => d.id));
+    const B = (f) => f === t ? 'hoy' : f === ayer ? 'ayer' : f >= ws0 ? 'sem' : lunes(f) === wsAnt ? 'ant' : 'w' + lunes(f);
+    const vis = (f) => B(f) === 'hoy' || bandasAbiertas.has(B(f));
     const porId = new Map(list.map((m) => [m.id, m])), gastoDia = new Map();
+    const conPadre = new Set(list.filter((d) => { if (!esDev(d)) return false; const g = porId.get(d.a); return !!g && vis(g.fecha); }).map((d) => d.id));
     list.forEach((m) => { const g = m.tipo === 'gasto' ? m : esDev(m) ? porId.get(m.a) : null; if (!g || g.tipo !== 'gasto') return;
       gastoDia.set(g.fecha, (gastoDia.get(g.fecha) || 0) + (g === m ? 1 : -1) * num(m.monto)); });
-    const gastoSem = new Map(); gastoDia.forEach((v, f) => { const w = lunes(f); gastoSem.set(w, (gastoSem.get(w) || 0) + v); });
     const pagoDia = new Map(); list.forEach((m) => { if (m.tipo === 'pago' && !(m.a === 'visa' && !m.pago_id)) pagoDia.set(m.fecha, (pagoDia.get(m.fecha) || 0) + num(m.monto)); });
     const nFila = new Map(); list.forEach((m) => { const g = esDev(m) ? porId.get(m.a) : null; if (g && (g.fecha === m.fecha || conPadre.has(m.id))) return; nFila.set(m.fecha, (nFila.get(m.fecha) || 0) + 1); });
     const rango = (w) => { const f = addDays(w, 6), a = parse(w), b = parse(f), y = b.getFullYear() !== parse(t).getFullYear() ? ' ' + b.getFullYear() : '';
       return (a.getMonth() === b.getMonth() ? a.getDate() : short(w)) + ' – ' + short(f) + y; };
-    const nuevos = []; let lastW = null, tocado = null, tocadoS = null, semCerrada = false;
-    if (!cuantos.has(t)) out.push(el('p', 'hhoy', 'Hoy todavía no hay movimientos.'));
-    list.filter((m) => !conPadre.has(m.id)).forEach((m) => {
-      const w = lunes(m.fecha), f = m.fecha;
-      if (w !== lastW) { lastW = w;
-        const vieja = w < wsAnt, abiertaS = !vieja || semanasAbiertas.has(w);
-        const g = el(vieja ? 'button' : 'div', 'daygrp dg' + (vieja ? ' semh' : '')); g.append(el('span', null, w === ws0 ? 'Esta semana' : w === wsAnt ? 'Semana pasada' : rango(w)));
-        const tt = round2(gastoSem.get(w) || 0), dt = el('span', 'dtot', tt > 0.004 ? fmt(tt) + ' gastado' : 'sin gastos');
-        if (vieja) { g.type = 'button'; g.setAttribute('aria-expanded', String(abiertaS));
-          const fl = el('i', null, '▾'), sv = el('span', 'sv'); fl.setAttribute('aria-hidden', 'true'); sv.append(dt, fl); g.append(sv);
-          g.addEventListener('click', () => { if (semanasAbiertas.has(w)) semanasAbiertas.delete(w); else semanasAbiertas.add(w); semTocada = w; renderHist(); });
-          if (w === semTocada) tocadoS = g; }
-        else if (tt > 0.004) g.append(dt);
-        out.push(g); semCerrada = !abiertaS; }
-      if (semCerrada) return;
-      if (f !== lastF) { lastF = f;
-        const ab = abierto(f), n = nFila.get(f) || 0, b = el('button', 'diah'), pp = round2(pagoDia.get(f) || 0); b.type = 'button'; b.setAttribute('aria-expanded', String(ab));
-        const titulo = diaTxt(f).replace(/^./, (c) => c.toUpperCase()), tt = round2(gastoDia.get(f) || 0);
-        const st = el('span', 'st'); st.append(el('b', null, titulo), el('span', null, n + (n === 1 ? ' movimiento' : ' movimientos')));
-        const sv = el('span', 'sv'), sm = el('span', 'sm');
-        if (tt > 0.004) sm.append(el('b', null, fmt(tt))); else sm.append(el('small', null, 'sin gastos'));
-        if (pp > 0.004) sm.append(el('small', 'pp', fmt(pp) + ' en pagos'));
-        const fl = el('i', null, '▾'); fl.setAttribute('aria-hidden', 'true'); sv.append(sm, fl); b.append(st, sv);
-        b.setAttribute('aria-label', titulo + ', ' + n + (n === 1 ? ' movimiento' : ' movimientos') + (tt > 0.004 ? ', gastado ' + fmt(tt) : ', sin gastos') + (pp > 0.004 ? ', pagos ' + fmt(pp) : ''));
-        b.addEventListener('click', () => { diasAbiertos.set(f, !ab); diaTocado = f; renderHist(); });
-        if (f === diaTocado) tocado = b;
-        out.push(b); }
-      if (!visibles.has(f)) return;
-      const nv = f === diaTocado ? nuevos : null;
-      const r = rowFor(m); out.push(r); if (nv) nv.push(r);
-      const dv = bloqueDevs(m, list); if (dv) { out.push(dv); if (nv) nv.push(dv); }
+    const fechasB = new Map(); [...cuantos.keys()].forEach((f) => { const k = B(f); if (!fechasB.has(k)) fechasB.set(k, []); fechasB.get(k).push(f); });
+    const suma = (mp, k) => round2((fechasB.get(k) || []).reduce((a, f) => a + (mp.get(f) || 0), 0));
+    const may = (s) => s.replace(/^./, (c) => c.toUpperCase());
+    const totales = (k) => { const n = suma(nFila, k), g = suma(gastoDia, k), pg = suma(pagoDia, k), sm = el('span', 'sm');
+      sm.append(g > 0.004 ? el('b', null, fmt(g)) : el('small', null, 'sin gastos'), el('small', null, n + (n === 1 ? ' movimiento' : ' movimientos')));
+      return { sm, txt: n + (n === 1 ? ' movimiento' : ' movimientos') + (g > 0.004 ? ', gastado ' + fmt(g) : ', sin gastos') + (pg > 0.004 ? ', pagos ' + fmt(pg) : '') }; };
+    const tramo = (fs) => { const de = fs[fs.length - 1], a = fs[0]; if (de === a) return may(DIAS[parse(a).getDay()]) + ' ' + short(a);
+      return (parse(de).getMonth() === parse(a).getMonth() ? parse(de).getDate() : short(de)) + ' – ' + short(a); };
+    const out = [], hh = el('div', 'hoyh'), hs = el('span', 'st'), d0 = parse(t);
+    hs.append(el('b', 'bt', 'Hoy'), el('span', null, may(DIAS[d0.getDay()]) + ' ' + d0.getDate() + ' de ' + MESES[d0.getMonth()]));
+    hh.append(hs); if (cuantos.has(t)) hh.append(totales('hoy').sm); out.push(hh);
+    if (!cuantos.has(t)) out.push(el('p', 'hhoy', 'Todavía no anotas nada hoy.'));
+    const filas = list.filter((m) => !conPadre.has(m.id));
+    let lastK = null, lastF = null, tocado = null;
+    filas.filter((m) => B(m.fecha) === 'hoy').concat(filas.filter((m) => B(m.fecha) !== 'hoy')).forEach((m) => {
+      const f = m.fecha, k = B(f);
+      if (k !== lastK) { lastK = k; lastF = null;
+        if (k !== 'hoy') {
+          const ab = bandasAbiertas.has(k), b = el('button', 'banda'), tot = totales(k), st = el('span', 'st');
+          const titulo = k === 'ayer' ? 'Ayer' : k === 'sem' ? 'Esta semana' : k === 'ant' ? 'Semana pasada' : rango(k.slice(1)), sub = k[0] === 'w' ? '' : tramo(fechasB.get(k));
+          st.append(el('b', 'bt', titulo)); if (sub) st.append(el('span', null, sub));
+          b.type = 'button'; b.setAttribute('aria-expanded', String(ab)); b.append(st, tot.sm);
+          b.setAttribute('aria-label', titulo + (sub ? ', ' + sub : '') + ', ' + tot.txt);
+          b.addEventListener('click', () => { if (bandasAbiertas.has(k)) bandasAbiertas.delete(k); else bandasAbiertas.add(k); bandaTocada = k; renderHist(); });
+          if (k === bandaTocada) tocado = b;
+          out.push(b); } }
+      if (!vis(f)) return;
+      if (k !== 'hoy' && k !== 'ayer' && f !== lastF) { lastF = f; const g = el('div', 'daygrp dg'), tt = round2(gastoDia.get(f) || 0);
+        g.append(el('span', null, may(diaTxt(f)))); if (tt > 0.004) g.append(el('span', 'dtot', fmt(tt))); out.push(g); }
+      out.push(rowFor(m)); const dv = bloqueDevs(m, list); if (dv) out.push(dv);
     });
     h.replaceChildren(...out);
-    if (semTocada) { semTocada = null; if (tocadoS) tocadoS.focus({ preventScroll: true }); }
-    if (diaTocado) { diaTocado = null;
-      if (tocado) tocado.focus({ preventScroll: true });
-    }
+    if (bandaTocada) { bandaTocada = null; if (tocado) tocado.focus({ preventScroll: true, focusVisible: false }); }
   }
 
   const CON_DOLAR = '#weekLeft, #tCuenta, #sVal, #tAhorro, #gasVal, #eVal, .sdet b, #catHint b, .pay .r b, .fx .r b, .debt .amt, .mov .v, .sfoot.srow b, .cerr .intv, #pvVal, .fbig b, .bx .top b, .devln .v, .rdet b, .hres b';
@@ -3259,7 +3249,7 @@ html.discreto :is(.sdet b, #catHint b, #hist .diah .sm small.pp, .debt .rate.det
     ocultar($('toast')); toastQ = null; clearTimeout(toastT);
   });
 
-  const VERSION = '2026-11-03.106';
+  const VERSION = '2026-11-03.107';
   $('ver').textContent = 'Versión ' + VERSION;
   (() => { try {
     const d = Math.min(3, Math.max(1, Math.round(window.devicePixelRatio || 1))), n = 160 * d;
