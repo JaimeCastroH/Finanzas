@@ -530,6 +530,7 @@ html.discreto :is(.fx .t .fsub .sub, #devTit, #devHint, #qHint) { filter: blur(7
   .scrim.an-sale { animation: an-fadeout .22s ease both; pointer-events: none; }
   .sheet:not([hidden]) { animation: an-up .32s var(--entra) backwards; }
   .sheet.an-sale { animation: an-down .22s var(--sale) both; pointer-events: none; }
+  #sheet[data-desde="fab"] { animation: none; }
   .toast.an-sale { animation: toastOut .18s var(--sale) both; pointer-events: none; }
   #ahForm:not([hidden]), #qForm:not([hidden]), #devForm:not([hidden]) { animation: an-drop .26s var(--entra) backwards; }
   .prog span, #sBar, .fprog span, .cam-bar span { transition: width .7s var(--entra); }
@@ -1250,7 +1251,34 @@ html.discreto :is(.sdet b, #catHint b, #hist .diah .sm small.pp, .debt .rate.det
     e.classList.add('an-sale'); if (s) s();
     salidas.set(e, setTimeout(() => { salidas.delete(e); e.classList.remove('an-sale'); e.hidden = true; }, 220));
   };
-  const openSheet = (m) => {
+  const morfos = () => [$('sheet'), $('sheet').firstElementChild].flatMap((x) => x.getAnimations().filter((a) => a.id === 'morfo'));
+  const morfo = (abre) => {
+    const sh = $('sheet'), fab = $('fab'), dentro = sh.firstElementChild;
+    if (!MOV() || sh.dataset.desde !== 'fab') return false;
+    const cs = getComputedStyle(sh), cd = getComputedStyle(dentro), vivo = morfos().length > 0;
+    const s = sh.getBoundingClientRect(), f = fab.getBoundingClientRect(), t = fab.offsetWidth / 2, cx = f.left + f.width / 2, cy = f.top + f.height / 2;
+    const chico = 'inset(' + (cy - t - s.top) + 'px ' + (s.right - cx - t) + 'px ' + (s.bottom - cy - t) + 'px ' + (cx - t - s.left) + 'px round ' + t + 'px)';
+    const r = cs.borderTopLeftRadius, grande = 'inset(0px 0px -120px 0px round ' + r + ' ' + r + ' 0px 0px)';
+    const ya = vivo ? { clip: cs.clipPath, color: cs.backgroundColor, sombra: cs.boxShadow, op: cs.opacity, dop: cd.opacity, dtr: cd.transform } : null;
+    morfos().forEach((a) => a.cancel());
+    const fondo = cs.backgroundColor, sombra = cs.boxShadow, am = getComputedStyle(fab).backgroundColor, som = (c) => sombra === 'none' ? sombra : sombra.replace(/rgba?\([^)]*\)/, c);
+    const de = ya || (abre ? { clip: chico, color: am, sombra: som(am), op: 1, dop: 0, dtr: 'translateY(12px)' } : { clip: grande, color: fondo, sombra, op: 1, dop: 1, dtr: 'none' });
+    const E = 'cubic-bezier(.2, 0, 0, 1)', dur = abre ? 400 : 300, an = (e, k, o) => { e.animate(k, o).id = 'morfo'; };
+    an(sh, { clipPath: [de.clip, abre ? grande : chico] }, { duration: dur, easing: E, fill: abre ? 'none' : 'forwards' });
+    if (abre) {
+      an(sh, { backgroundColor: [de.color, fondo], boxShadow: [de.sombra, sombra] }, { duration: 110, delay: ya ? 0 : 30, easing: 'ease-out', fill: 'backwards' });
+      if (+de.op < 1) an(sh, { opacity: [de.op, 1] }, { duration: 60, easing: 'linear' });
+      an(dentro, { opacity: [de.dop, 1], transform: [de.dtr, 'none'] }, { duration: 240, delay: ya ? 0 : 120, easing: E, fill: 'backwards' });
+    } else {
+      an(sh, { backgroundColor: [de.color, am], boxShadow: [de.sombra, som(am)] }, { duration: 140, delay: 40, easing: 'ease-in', fill: 'both' });
+      an(sh, { opacity: [de.op, 0] }, { duration: 80, delay: dur - 80, easing: 'linear', fill: 'both' });
+      an(dentro, { opacity: [de.dop, 0] }, { duration: 70, easing: 'linear', fill: 'forwards' });
+      sh.classList.add('an-sale');
+      salidas.set(sh, setTimeout(() => { salidas.delete(sh); sh.classList.remove('an-sale'); sh.hidden = true; morfos().forEach((a) => a.cancel()); }, dur));
+    }
+    return true;
+  };
+  const openSheet = (m, desde) => {
     editing = m && m.id ? m : null; montoAuto = null; soloDev = false;
     $('fecha').value = editing ? m.fecha : today();
     $('msg').textContent = ''; $('msg').className = 'msg';
@@ -1274,12 +1302,15 @@ html.discreto :is(.sdet b, #catHint b, #hist .diah .sm small.pp, .debt .rate.det
     $('edAcc').hidden = !editing; $('dupBtn').hidden = !(editing && editing.tipo === 'gasto' && !['fijo', 'interes', 'pendiente'].includes(editing.categoria));
     $('form').hidden = false; $('devForm').hidden = true;
     const ae = document.activeElement; if (ae && ae !== document.body && !$('sheet').contains(ae)) volverA = ae;
-    mostrar($('scrim')); mostrar($('sheet')); $('app').inert = true; $('tabs').inert = true;
+    { const sh = $('sheet'), era = sh.dataset.desde === 'fab' && salidas.has(sh), nace = !!desde && MOV() && (era || !salidas.has(sh));
+      if (era) { clearTimeout(salidas.get(sh)); salidas.delete(sh); if (!nace) morfos().forEach((a) => a.cancel()); }
+      sh.dataset.desde = nace ? 'fab' : ''; mostrar($('scrim')); mostrar(sh); morfo(true); }
+    $('app').inert = true; $('tabs').inert = true;
     setTimeout(() => $('monto').focus(), 50);
   };
   let volverA = null;
   let cerrandoArrastre = false;
-  const closeSheet = (como) => { if ($('sheet').hidden) return; if (salidas.has($('sheet')) || (cerrandoArrastre && como !== 'arrastre')) return; cerrandoArrastre = false; $('app').inert = false; $('tabs').inert = false; finHoja(); ocultar($('scrim'), como === 'arrastre'); ocultar($('sheet'), como === 'arrastre'); $('sheet').style.transform = ''; $('scrim').style.opacity = ''; $('scrim').style.transition = ''; editing = null;
+  const closeSheet = (como) => { if ($('sheet').hidden) return; if (salidas.has($('sheet')) || (cerrandoArrastre && como !== 'arrastre')) return; cerrandoArrastre = false; $('app').inert = false; $('tabs').inert = false; finHoja(); ocultar($('scrim'), como === 'arrastre'); if (como === 'arrastre' || !morfo(false)) ocultar($('sheet'), como === 'arrastre'); $('sheet').style.transform = ''; $('scrim').style.opacity = ''; $('scrim').style.transition = ''; editing = null;
     const v = volverA; volverA = null; (v && v.isConnected && !v.closest('[inert]') ? v : $('fab')).focus({ preventScroll: true }); };
   let finHoja = () => {};
   (() => {
@@ -1310,7 +1341,7 @@ html.discreto :is(.sdet b, #catHint b, #hist .diah .sm small.pp, .debt .rate.det
   })();
   (() => {
     const sh = $('sheet'), sc = $('scrim'); let y0 = null, dy = 0, ly = 0, lt = 0, vy = 0, vuelta = 0;
-    const start = (e) => { if (!$('grab').offsetParent || e.target.closest('button') || salidas.has(sh) || cerrandoArrastre) return;
+    const start = (e) => { if (!$('grab').offsetParent || e.target.closest('button') || salidas.has(sh) || cerrandoArrastre || morfos().length) return;
       const b = Math.max(0, new DOMMatrix(getComputedStyle(sh).transform).m42);
       finHoja(); [sh, sc].forEach((x) => x.getAnimations().forEach((a) => a.cancel()));
       clearTimeout(vuelta); sh.classList.remove('drag-anim'); sc.style.transition = '';
@@ -1330,7 +1361,7 @@ html.discreto :is(.sdet b, #catHint b, #hist .diah .sm small.pp, .debt .rate.det
       z.addEventListener('pointerdown', start); z.addEventListener('pointermove', move);
       z.addEventListener('pointerup', end); z.addEventListener('pointercancel', end); });
   })();
-  $('fab').addEventListener('click', () => openSheet(null));
+  $('fab').addEventListener('click', () => openSheet(null, true));
   const PLIEGA = ['#sFoot .sver', '#camino .cam-ver', '#debts .dcero', '#pagos .masad', '#hist .diah', '#hist .semh', '#rep .rcat', '#ahTile', '#ajAdd', '#ajClose', '#gasBtn'];
   let sv = null;
   const svFin = () => { if (!sv) return; const s = sv; sv = null; s.todos.forEach((a) => a.cancel()); s.k.style.minHeight = ''; };
@@ -3179,7 +3210,7 @@ html.discreto :is(.sdet b, #catHint b, #hist .diah .sm small.pp, .debt .rate.det
     ocultar($('toast')); toastQ = null; clearTimeout(toastT);
   });
 
-  const VERSION = '2026-11-03.104';
+  const VERSION = '2026-11-03.105';
   $('ver').textContent = 'Versión ' + VERSION;
   (() => { try {
     const d = Math.min(3, Math.max(1, Math.round(window.devicePixelRatio || 1))), n = 160 * d;
