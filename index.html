@@ -11,8 +11,8 @@
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <link rel="manifest" href="manifest.json">
-<link rel="apple-touch-icon" href="icono.png?v=2">
-<link rel="icon" href="icono.png?v=2">
+<link rel="apple-touch-icon" href="icono.png?v=3">
+<link rel="icon" href="icono.png?v=3">
 <title>Finanzas de Jaime</title>
 <script>document.documentElement.dataset.paleta = 'tinta'; if ('switch' in HTMLInputElement.prototype) document.documentElement.classList.add('swnativo'); /* .82: interruptores del iPhone */</script>
 <style>
@@ -1233,7 +1233,7 @@ html.discreto :is(.sdet b, #catHint b, #hist .diah .sm small.pp, .debt .rate.det
     { id: 'interes', label: 'Intereses', oculto: true }, // interés real del estado de cuenta; lo anota Claude
     { id: 'pendiente', label: 'Por clasificar', oculto: true } // cobro leído de un SMS del banco
   ];
-  const MEDIO = { visa: 'Visa', cuenta: 'Débito', atl: 'Atlántida', amex_rev: 'AMEX', amex_ole: 'AMEX OLE', siman: 'Simán', prestamo: 'Préstamo' };
+  const MEDIO = { visa: 'Visa', cuenta: 'Débito', atl: 'Atlántida', amex_rev: 'AMEX', amex_ole: 'AMEX OLE', siman: 'Simán', prestamo: 'Préstamo', visa_extra: 'Visa extra' };
   const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
   const MES3 = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
   const DIAS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
@@ -2275,7 +2275,7 @@ html.discreto :is(.sdet b, #catHint b, #hist .diah .sm small.pp, .debt .rate.det
   const detAbiertos = new Set(); // .86: deudas con el detalle entero
   const semanasAbiertas = new Set(); let semTocada = null; // .86: semanas viejas abiertas en Movimientos
   let cerosAbiertos = false; // .77: renglón «N en cero» de Deudas abierto
-  const CERRABLES = ['amex_rev', 'amex_ole', 'siman', 'atl_cuotas', 'prestamo']; // deudas que se cierran (las tarjetas de uso diario no)
+  const CERRABLES = ['amex_rev', 'amex_ole', 'siman', 'atl_cuotas', 'prestamo', 'visa_extra']; // deudas que se cierran (las tarjetas de uso diario no)
   // .82: la palomita de una deuda en cero se dibuja la primera vez que la ves en pantalla (se recuerda en este teléfono).
   let vistosCero = null;
   const cerosVistos = () => vistosCero || (vistosCero = new Set((store.get('fj_cero_visto') || '').split(',').filter(Boolean)));
@@ -3536,7 +3536,7 @@ html.discreto :is(.sdet b, #catHint b, #hist .diah .sm small.pp, .debt .rate.det
   // ---------- Actualización automática ----------
   // El ícono de inicio del iPhone guarda su propia copia de la página. Al abrir la app se compara esta versión
   // con la publicada en GitHub y, si cambió, se descarga la nueva y se recarga una sola vez.
-  const VERSION = '2026-11-03.97';
+  const VERSION = '2026-11-03.99';
   $('ver').textContent = 'Versión ' + VERSION;
   // .93: el grano (ruido al 12 % desde la .94, sobre las superficies grises) se dibuja una sola vez al abrir y se usa como imagen (--grano).
   // Antes era un SVG con feTurbulence que el navegador recalculaba al pintar. Se dibuja al tamaño de pantalla para que se vea igual;
