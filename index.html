@@ -399,7 +399,7 @@ body[data-tab="reportes"] .app [data-t]:not([data-t~="reportes"]) { display: non
 
 .rm.curso .lb { font-style: italic; font-size: 10.5px; }
 .rb { width: 100%; min-height: 0; border-radius: 99px; }
-html.discreto :is(.rtot, .rgr, .rcat .rv, .rdet b, .rm .rq, .cerr .intv) { filter: blur(7px); }
+html.discreto :is(.rtot, .rgr, .rprom b, .rcat .rv, .rdet b, .rm .rq, .cerr .intv) { filter: blur(7px); }
 :is(.rtot, .rcat .rv, .rm .rq) { transition: filter .25s; }
 
 .card, .tile, .hero, .pay, .abono, .visa-alert, .msg.notice, .sync, .pill, .chip, .qchips span, .bchips button, select, input[type=text], input[type=date], input[type=password], .gasin input, .bx .pie select { border-color: transparent !important; }
@@ -872,6 +872,23 @@ html.discreto :is(.sdet b, #catHint b, .debt .rate.det, #hist .hres b, #pagos .m
   #rep .rgr :is(.dl, .ct) { font-size: .14em; vertical-align: top; position: relative; top: .1em; letter-spacing: 0; font-weight: 600; color: color-mix(in srgb, var(--ht) 62%, transparent); }
   #rep .rgr .dl { margin: 0 .12em 0 0; }
   #rep .rlab { margin: 0; padding-top: 14px; font-weight: 600; font-size: 17px; }
+  #rep .rhist { background: #151517; border-radius: 24px; padding: 18px 16px 14px; }
+  #rep .rhist .rtit { margin: 0; }
+  #rep .rhcab { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 0 4px; }
+  #rep .rhcab small { font-size: 12px; color: #8E8E93; }
+  #rep .rhist .rley { padding: 0 4px; margin-top: 10px; }
+  #rep .rprom { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 14px 4px 0; padding-bottom: 16px; border-bottom: 1px solid #232326; }
+  #rep .rprom > span { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+  #rep .rprom em { font-style: normal; font-size: 12.5px; color: #8E8E93; display: flex; align-items: center; }
+  #rep .rprom em i { display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-right: 6px; }
+  #rep .rprom em i.li { background: var(--verde, var(--acento)); } #rep .rprom em i.lg { background: var(--acento2); }
+  #rep .rprom b { font-size: 30px; line-height: 1.05; font-weight: 600; letter-spacing: -.03em; font-variant-numeric: tabular-nums; color: #F2F2F0; transition: filter .25s; }
+  #rep .rprom b .dl { font-size: .55em; vertical-align: .5em; color: #8E8E93; letter-spacing: 0; }
+  #rep .rhist .rbars { margin-top: 14px; justify-content: space-between; gap: 6px; }
+  #rep .rhist .rbars .rm { flex: 1 1 0; max-width: 96px; padding: 12px 0 10px; border-radius: 16px; transition: background .2s; }
+  #rep .rhist .rbars .rm .col { height: 120px; }
+  #rep .rhist .rb2 { width: 16px; }
+  #rep .rhist .rbars .rm[aria-pressed="true"] { background: #222225; }
   #rep .rsub { margin: 2px 0 0; font-size: 15px; color: color-mix(in srgb, var(--ht) 74%, transparent); }
   :root[data-paleta="tinta"] #cierre { background: var(--grano-n) 0 0 / 160px 160px, var(--acento2); }
   :root[data-paleta="tinta"] #tabs .fab, :root[data-paleta="tinta"] #tabs .fab:is(*) { background: var(--grano-n) 0 0 / 160px 160px, var(--acento) !important; }
@@ -2825,8 +2842,16 @@ html.discreto :is(.sdet b, #catHint b, .debt .rate.det, #hist .hres b, #pagos .m
     const hist = mk('div', 'rhist');
     const meses = []; for (let k = 5; k >= 0; k--) { const m = repSuma(sel, -k); if (m >= primero) meses.push(m); }
     const datos = meses.map((m) => ({ m, ...flujoMes(movs, m) }));
-    hist.append(titulo('Historial'));
-    const ley = mk('div', 'rley'); ley.innerHTML = '<span><i class="li"></i>Entró</span><span><i class="lg"></i>Salió</span>'; hist.append(ley);
+    const hcab = mk('div', 'rhcab'); hcab.append(titulo('Historial')); hist.append(hcab);
+    const cojo = fechas.length && +fechas[0].slice(8, 10) > 5 ? primero : null;
+    const llenos = datos.filter((d) => d.m !== mesHoy && d.m !== cojo);
+    if (llenos.length) {
+      const pi = llenos.reduce((a, d) => a + d.ing, 0) / llenos.length, ps = llenos.reduce((a, d) => a + d.sale, 0) / llenos.length;
+      const pr = mk('small'); pr.textContent = llenos.length > 1 ? 'promedio al mes' : 'en ' + repNombre(llenos[0].m).largo; hcab.append(pr);
+      const prom = mk('div', 'rprom');
+      prom.innerHTML = '<span><em><i class="li"></i>Entra</em><b>' + repDl(pi, 0) + '</b></span><span><em><i class="lg"></i>Sale</em><b>' + repDl(ps, 0) + '</b></span>';
+      hist.append(prom);
+    } else { const ley = mk('div', 'rley'); ley.innerHTML = '<span><i class="li"></i>Entró</span><span><i class="lg"></i>Salió</span>'; hist.append(ley); }
     const bars = mk('div', 'rbars');
     const max = Math.max(1, ...datos.map((d) => Math.max(d.ing, d.sale)));
     datos.forEach((d) => {
@@ -3345,7 +3370,7 @@ html.discreto :is(.sdet b, #catHint b, .debt .rate.det, #hist .hres b, #pagos .m
     ocultar($('toast')); toastQ = null; clearTimeout(toastT);
   });
 
-  const VERSION = '2026-11-03.118';
+  const VERSION = '2026-11-03.119';
   $('ver').textContent = 'Versión ' + VERSION;
   (() => { try {
     const d = Math.min(3, Math.max(1, Math.round(window.devicePixelRatio || 1))), n = 160 * d;
