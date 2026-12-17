@@ -2840,7 +2840,8 @@ html.discreto :is(.sdet b, #catHint b, .debt .rate.det, #hist .hres b, #pagos .m
     card.append(cab, gr, lab, sub);
 
     const hist = mk('div', 'rhist');
-    const meses = []; for (let k = 5; k >= 0; k--) { const m = repSuma(sel, -k); if (m >= primero) meses.push(m); }
+    const fin = sel > repSuma(mesHoy, -6) ? mesHoy : repSuma(sel, 5);
+    const meses = []; for (let k = 5; k >= 0; k--) { const m = repSuma(fin, -k); if (m >= primero) meses.push(m); }
     const datos = meses.map((m) => ({ m, ...flujoMes(movs, m) }));
     const hcab = mk('div', 'rhcab'); hcab.append(titulo('Historial')); hist.append(hcab);
     const cojo = fechas.length && +fechas[0].slice(8, 10) > 5 ? primero : null;
@@ -3370,7 +3371,7 @@ html.discreto :is(.sdet b, #catHint b, .debt .rate.det, #hist .hres b, #pagos .m
     ocultar($('toast')); toastQ = null; clearTimeout(toastT);
   });
 
-  const VERSION = '2026-11-03.119';
+  const VERSION = '2026-11-03.120';
   $('ver').textContent = 'Versión ' + VERSION;
   (() => { try {
     const d = Math.min(3, Math.max(1, Math.round(window.devicePixelRatio || 1))), n = 160 * d;
