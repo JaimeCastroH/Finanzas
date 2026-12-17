@@ -847,6 +847,20 @@ html.discreto :is(#catHint b, .debt .rate.det, #hist .hres b, #pagos .masad .mq,
   :root[data-paleta="tinta"] #tabs .fab, :root[data-paleta="tinta"] #tabs .fab:is(*) { background: var(--grano-n) 0 0 / 160px 160px, var(--acento) !important; }
   :root[data-paleta="tinta"] .avatar-btn .avatar-ini { background: var(--grano-n) 0 0 / 160px 160px, var(--acento2); }
   html.tapa body > :not(#lock) { visibility: hidden; }
+#debeRow .dfila { display: grid; grid-template-columns: 1fr 104px 28px; gap: 8px; align-items: center; }
+#debeRow .dfila + .dfila { margin-top: 8px; }
+#debeRow .dfila input { min-width: 0; width: 100%; }
+#debeRow .dx { border: 0; background: none; color: var(--muted); font: inherit; font-size: 20px; line-height: 1; cursor: pointer; padding: 0; }
+#debeRow .lnk { align-self: flex-start; margin-top: 10px; padding: 0; border: 0; font: inherit; font-size: 13px; cursor: pointer; background: none; color: var(--muted); font-size: 13px; }
+.debechips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.debechips:empty { display: none; }
+.debechips button { font: inherit; font-size: 12.5px; font-weight: 600; padding: 6px 12px; border-radius: 99px; border: 0; background: var(--surface-2); color: var(--ink); cursor: pointer; }
+.debenl { grid-column: 1 / -1; display: flex; flex-direction: column; margin-top: 8px; }
+.debenl .dr { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 12px; align-items: center; padding: 8px 0; border-top: 1px solid rgba(255, 255, 255, .06); }
+.debenl .dq { font: inherit; font-size: 15px; font-weight: 600; text-align: left; background: none; border: 0; color: var(--ink); padding: 0; cursor: pointer; min-width: 0; }
+.debenl .dq small { display: block; font-size: 12px; font-weight: 400; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.debenl .v { font-size: 15px; font-weight: 600; font-feature-settings: "tnum"; }
+html.discreto .debenl .v { filter: blur(7px); }
 </style>
 </head>
 <body data-tab="inicio">
@@ -922,6 +936,11 @@ html.discreto :is(#catHint b, .debt .rate.det, #hist .hres b, #pagos .masad .mq,
       <div class="row"><button class="lbl ahver" type="button" id="ahVer" aria-expanded="false" aria-label="Ahorro: ver opciones">Ahorro</button><button class="mini" type="button" id="ahAdd" aria-expanded="false" aria-controls="ahForm">+ Extra</button></div>
       <b id="tAhorro">—</b>
       <span class="libre"><button class="lnk" type="button" id="ahOut" aria-expanded="false" aria-controls="ahForm">Pasar a mi cuenta →</button></span>
+    </div>
+    <div class="tile" id="debenTile" data-t="inicio" hidden>
+      <div class="row"><span class="lbl">Te deben</span></div>
+      <b id="tDeben">—</b>
+      <div class="debenl" id="debenList"></div>
     </div>
     <h2 data-kanji="給" class="glabel" data-t="inicio">Esta quincena</h2>
     <div class="tile" id="emerg" data-t="inicio" role="group" aria-label="Gastos varios" hidden>
@@ -1044,8 +1063,10 @@ html.discreto :is(#catHint b, .debt .rate.det, #hist .hres b, #pagos .masad .mq,
         <label class="pill" id="medioPill"><select id="medio" aria-label="Pagado con"><option value="visa">Visa</option><option value="cuenta">Débito</option><option value="atl">Atlántida</option><option value="siman">Simán</option><option value="amex_rev">AMEX</option></select></label>
         <label class="pill" id="fechaPill"><span id="fechaTxt">Hoy</span><span aria-hidden="true" class="pv">▾</span><input type="date" id="fecha" aria-label="Fecha"></label>
         <button class="pill" type="button" id="notaBtn" aria-expanded="false" aria-controls="notaRow">+ Nota</button>
+        <button class="pill" type="button" id="debeBtn" aria-expanded="false" aria-controls="debeRow">+ Me deben</button>
       </div>
       <div class="field full" id="notaRow" hidden><label for="nota">Nota</label><input type="text" id="nota" maxlength="80" placeholder="Ej. almuerzo con el equipo"></div>
+      <div class="field full" id="debeRow" hidden><label>¿Quién te debe una parte?</label><div id="debeFilas"></div><div class="debechips" id="debeChips"></div><button class="lnk" type="button" id="debeMas">+ Otra persona</button></div>
       <label class="abono absw" id="abonoRow"><input type="checkbox" class="sw" switch id="yaAbone" checked><span>Ya lo aboné a la Visa <small>Si no, Inicio te recuerda abonarla.</small></span></label>
       <button class="btn block" type="submit" id="save">Guardar</button>
       <button class="btn block ghost" type="button" id="devBtn" hidden>Me devolvieron una parte</button>
@@ -1174,6 +1195,7 @@ html.discreto :is(#catHint b, .debt .rate.det, #hist .hres b, #pagos .masad .mq,
     const t = tipo();
     $('gastoFields').hidden = t !== 'gasto'; $('pagoFields').hidden = t !== 'pago'; $('entradaFields').hidden = t !== 'entrada';
     $('medioPill').hidden = t !== 'gasto'; $('entChips').hidden = !!editing;
+    { const conD = t === 'gasto' && $('debeFilas').children.length > 0; $('debeRow').hidden = !conD; $('debeBtn').hidden = t !== 'gasto' || conD; }
     $('frec').hidden = t !== 'gasto' || !$('frec').children.length;
     showAbono(); showQuincena(); pintarCatHint();
   };
@@ -1391,6 +1413,39 @@ html.discreto :is(#catHint b, .debt .rate.det, #hist .hres b, #pagos .masad .mq,
     };
     return { va, fin };
   })();
+  const normNom = (t) => String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, ' ').trim();
+  const debeDe = (g) => { const x = /^debe:(.+)$/.exec((g && g.destino) || ''); if (!x) return [];
+    return x[1].split(';').map((p) => { const i = p.lastIndexOf('='); return { quien: p.slice(0, i).trim(), monto: round2(num(p.slice(i + 1))) }; }).filter((p) => p.quien && p.monto > 0); };
+  const debeFila = (quien, monto) => {
+    const f = el('div', 'dfila'), n = el('input', 'dn'), m = el('input', 'dm'), x = el('button', 'dx', '×');
+    n.type = 'text'; n.maxLength = 30; n.placeholder = 'Nombre'; n.autocomplete = 'off'; n.value = quien || ''; n.setAttribute('aria-label', 'Quién te debe');
+    m.type = 'text'; m.inputMode = 'decimal'; m.placeholder = '$0.00'; m.autocomplete = 'off'; m.setAttribute('aria-label', 'Cuánto te debe');
+    if (monto) { m.value = num(monto).toFixed(2); m.dataset.tocado = '1'; }
+    m.addEventListener('input', () => { m.dataset.tocado = '1'; });
+    n.addEventListener('input', () => pintarDebeChips());
+    x.type = 'button'; x.setAttribute('aria-label', 'Quitar');
+    x.addEventListener('click', () => { f.remove(); if (!$('debeFilas').children.length) verDebe(null); else { repartir(); pintarDebeChips(); } });
+    f.append(n, m, x); return f;
+  };
+  const repartir = () => { const tot = parseMonto($('monto').value) || 0, fs = [...$('debeFilas').children]; if (!(tot > 0) || !fs.length) return;
+    const cada = round2(tot / (fs.length + 1)); fs.forEach((f) => { const m = f.querySelector('.dm'); if (!m.dataset.tocado) m.value = cada.toFixed(2); }); };
+  const pintarDebeChips = () => {
+    const usados = new Set([...document.querySelectorAll('#debeFilas .dn')].map((i) => normNom(i.value)).filter(Boolean)), cuenta = new Map();
+    state.movs.forEach((m) => { const ns = esDev(m) ? [m.nota] : m.tipo === 'gasto' ? debeDe(m).map((p) => p.quien) : [];
+      ns.forEach((n0) => { const n = String(n0 || '').trim(); if (!n || n.length > 20 || /[\d$]/.test(n) || n.split(' ').length > 2) return;
+        const k = normNom(n); if (usados.has(k)) return; const c = cuenta.get(k) || { n, v: 0 }; c.v++; cuenta.set(k, c); }); });
+    $('debeChips').replaceChildren(...[...cuenta.values()].sort((a, b) => b.v - a.v).slice(0, 6).map((c) => { const b = el('button', null, c.n); b.type = 'button';
+      b.addEventListener('click', () => { let i = [...document.querySelectorAll('#debeFilas .dn')].find((x) => !x.value.trim());
+        if (!i) { $('debeFilas').append(debeFila()); repartir(); i = $('debeFilas').lastChild.querySelector('.dn'); }
+        i.value = c.n; pintarDebeChips(); }); return b; }));
+  };
+  const verDebe = (ps) => { const on = !!ps;
+    $('debeFilas').replaceChildren(...(on ? (ps.length ? ps : [{}]).map((p) => debeFila(p.quien, p.monto)) : []));
+    $('debeRow').hidden = !on; $('debeBtn').hidden = on || tipo() !== 'gasto'; $('debeBtn').setAttribute('aria-expanded', String(on));
+    if (on) { repartir(); pintarDebeChips(); } };
+  $('debeBtn').addEventListener('click', () => { verDebe([]); const n = $('debeFilas').querySelector('.dn'); if (n) n.focus(); });
+  $('debeMas').addEventListener('click', () => { $('debeFilas').append(debeFila()); repartir(); pintarDebeChips(); $('debeFilas').lastChild.querySelector('.dn').focus(); });
+  $('monto').addEventListener('input', () => { if (!$('debeRow').hidden) repartir(); });
   const openSheet = (m, desde) => {
     editing = m && m.id ? m : null; montoAuto = null; soloDev = false;
     $('fecha').value = editing ? m.fecha : today();
@@ -1410,6 +1465,7 @@ html.discreto :is(#catHint b, .debt .rate.det, #hist .hres b, #pagos .masad .mq,
         const o = [...sel.options].find((x) => { const d = dd.find((y) => y.id === x.value); return d && d.saldo > 0.004; }); if (o) sel.value = o.value; }
     }
     verNota(!!$('nota').value); fechaLbl(); anchoMonto(); pintarFrec();
+    verDebe(editing && editing.tipo === 'gasto' && debeDe(editing).length ? debeDe(editing) : null);
     $('yaAbone').checked = true; showFields();
     $('devBtn').hidden = !(editing && editing.tipo === 'gasto' && ['comida', 'gasolina', 'otros', 'varios', 'previsto'].includes(editing.categoria));
     $('edAcc').hidden = !editing; $('dupBtn').hidden = !(editing && editing.tipo === 'gasto' && !['fijo', 'interes', 'pendiente'].includes(editing.categoria));
@@ -1578,6 +1634,20 @@ html.discreto :is(#catHint b, .debt .rate.det, #hist .hres b, #pagos .masad .mq,
     }
     const doc = { tipo: t, monto, fecha: f, nota: $('nota').value.trim(), creado: new Date().toISOString() };
     if (t === 'gasto') { doc.categoria = document.querySelector('input[name=cat]:checked').value; doc.medio = $('medio').value; }
+    if (t === 'gasto') {
+      const ps = []; let sumD = 0;
+      if (!$('debeRow').hidden) for (const fl of $('debeFilas').children) {
+        const ni = fl.querySelector('.dn'), mi = fl.querySelector('.dm'), q = ni.value.replace(/[=;]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 30), v = parseMonto(mi.value);
+        if (!q && (!(v > 0) || !mi.dataset.tocado)) continue;
+        if (!q) { msg.className = 'msg err'; msg.textContent = 'Escribe quién te debe.'; ni.focus(); return; }
+        if (!(v > 0)) { msg.className = 'msg err'; msg.textContent = 'Escribe cuánto te debe ' + q + '.'; mi.focus(); return; }
+        ps.push(q + '=' + round2(v)); sumD = round2(sumD + v);
+      }
+      if (sumD > monto + 0.004) { msg.className = 'msg err'; msg.textContent = 'Te deben más que el gasto: hasta ' + fmt(monto) + ' en total.'; return; }
+      const debe = ps.length ? 'debe:' + ps.join(';') : '';
+      if (debe.length > 200) { msg.className = 'msg err'; msg.textContent = 'Son demasiadas personas para un gasto.'; return; }
+      if (debe) doc.destino = debe; else if (editing && editing.destino) doc.destino = '';
+    }
     if (t === 'pago') {
       doc.a = $('destinoPago').value;
       if (!doc.a) { msg.className = 'msg err'; msg.textContent = 'Elige a qué tarjeta va el pago.'; return; }
@@ -2269,6 +2339,36 @@ html.discreto :is(#catHint b, .debt .rate.det, #hist .hres b, #pagos .masad .mq,
       box.append(top, ...(fq ? [fq] : []), chips, pie); return box;
     }));
   }
+  let debenDe0 = null, debenRes = [];
+  const debenPend = () => {
+    if (debenDe0 === state.movs) return debenRes;
+    const out = [];
+    state.movs.forEach((g) => { if (g.tipo !== 'gasto' || !/^debe:/.test(g.destino || '')) return;
+      const devs = state.movs.filter((d) => esDev(d) && d.a === g.id), resto = round2(num(g.monto) - devs.reduce((a, d) => a + num(d.monto), 0));
+      debeDe(g).forEach((p) => { const n = normNom(p.quien);
+        const pag = devs.filter((d) => { const x = normNom(d.nota); return x === n || x.startsWith(n + ' '); }).reduce((a, d) => a + num(d.monto), 0);
+        const q = round2(Math.min(Math.max(0, p.monto - pag), Math.max(0, resto))); if (q > 0.004) out.push({ g, quien: p.quien, queda: q }); }); });
+    debenDe0 = state.movs; debenRes = out.sort((a, b) => (b.g.fecha || '').localeCompare(a.g.fecha || '') || a.quien.localeCompare(b.quien)); return debenRes;
+  };
+  const debenMap = () => { const mp = new Map(); debenPend().forEach((p) => { if (!mp.has(p.g.id)) mp.set(p.g.id, []); mp.get(p.g.id).push(p); }); return mp; };
+  function renderDeben() {
+    const ps = debenPend(), t = $('debenTile'); t.hidden = !ps.length;
+    if (!ps.length) { $('debenList').replaceChildren(); return; }
+    $('tDeben').textContent = fmt(round2(ps.reduce((a, p) => a + p.queda, 0)));
+    $('debenList').replaceChildren(...ps.map((p) => {
+      const r = el('div', 'dr'), q = el('button', 'dq', p.quien); q.type = 'button';
+      q.append(el('small', null, (p.g.nota || desc(p.g).what) + ' · ' + short(p.g.fecha)));
+      q.addEventListener('click', () => { openSheet(p.g); soloDev = true; abrirDev(); $('devQuien').value = p.quien; $('devMonto').value = p.queda.toFixed(2); devPreview(); anchoMonto($('devMonto')); });
+      const b = el('button', 'mini', 'Ya me pagó'); b.type = 'button';
+      b.addEventListener('click', async () => {
+        if (!db || b.disabled || !tocar()) return; b.disabled = true;
+        try {
+          const q2 = await db.collection('movs').add({ tipo: 'ingreso', concepto: 'Devolución', categoria: p.g.categoria, a: p.g.id, monto: p.queda, fecha: today(), nota: p.quien, creado: new Date().toISOString() });
+          avisoDeshacer(p.quien + ' te pagó ' + fmt(p.queda), [q2]);
+        } finally { b.disabled = false; }
+      });
+      r.append(q, el('span', 'v', fmt(p.queda)), b); return r; }));
+  }
   function renderGas() {
     const cfg = state.cfg, box = $('gasBox'); if (!cfg) return;
     const gLim = num(cfg.gasolina); box.hidden = !(gLim > 0); if (box.hidden) return;
@@ -2381,7 +2481,7 @@ html.discreto :is(#catHint b, .debt .rate.det, #hist .hres b, #pagos .masad .mq,
   };
   const duplicarMov = (m) => {
     openSheet(m); editing = null; medioTocado = true;
-    $('fecha').value = today(); fechaLbl(); $('sheetTitle').textContent = 'Anotar'; $('devBtn').hidden = true; $('edAcc').hidden = true; showFields();
+    $('fecha').value = today(); fechaLbl(); $('sheetTitle').textContent = 'Anotar'; $('devBtn').hidden = true; $('edAcc').hidden = true; verDebe(null); showFields();
   };
   let ligasDe = null, ligasRes = null;
   const ligas = () => {
@@ -2433,6 +2533,7 @@ html.discreto :is(#catHint b, .debt .rate.det, #hist .hres b, #pagos .masad .mq,
   function rowFor(m) {
     const D = desc(m); const what = D.what, key = D.key, sign = D.sign, inClass = D.inClass;
     let sub = D.medio; if (m.tipo === 'gasto' && ligas().abonoDe.has(m.id)) sub = (sub || 'Visa') + ' · abonada';
+    if (m.tipo === 'gasto' && debenMap().has(m.id)) sub = (sub ? sub + ' · ' : '') + 'te debe ' + debenMap().get(m.id).map((p) => p.quien).join(' y ');
     if (D.nota) sub = sub ? sub + ' · ' + D.nota : D.nota;
     const info = el('div'); info.append(el('div', 'what', what)); if (sub) info.append(el('div', /\$\s?\d/.test(sub) ? 'sub conmonto' : 'sub', sub));
     const editable = D.editable;
@@ -2727,6 +2828,7 @@ html.discreto :is(#catHint b, .debt .rate.det, #hist .hres b, #pagos .masad .mq,
 
     $('tCuenta').textContent = fmt(c.cuenta);
     $('tAhorro').textContent = fmt(c.ahorro);
+    renderDeben();
     const eLim = num(cfg.varios); const ec = $('emerg'); ec.hidden = !(eLim > 0);
     if (eLim > 0) {
       const eLeft = round2(eLim - c.emergUsed);
@@ -2889,7 +2991,7 @@ html.discreto :is(#catHint b, .debt .rate.det, #hist .hres b, #pagos .masad .mq,
     if (bandaTocada) { bandaTocada = null; if (tocado) tocado.focus({ preventScroll: true, focusVisible: false }); }
   }
 
-  const CON_DOLAR = '#weekLeft, #tCuenta, #tAhorro, #gasVal, #eVal, #catHint b, .pay .r b, .fx .r b, .debt .amt, .mov .v, .cerr .intv, #pvVal, .fbig b, .bx .top b, .devln .v, .hres b';
+  const CON_DOLAR = '#weekLeft, #tCuenta, #tAhorro, #tDeben, .debenl .v, #gasVal, #eVal, #catHint b, .pay .r b, .fx .r b, .debt .amt, .mov .v, .cerr .intv, #pvVal, .fbig b, .bx .top b, .devln .v, .hres b';
   function dolares(root) {
     (root || document).querySelectorAll(CON_DOLAR).forEach((e) => {
       if (e.querySelector('.dl') || !e.textContent.includes('$')) return;
@@ -2920,7 +3022,7 @@ html.discreto :is(#catHint b, .debt .rate.det, #hist .hres b, #pagos .masad .mq,
   render = function () { renderBase(); dolares(); ajustaGrande(); cifrasVivas(); };
   if (window.ResizeObserver) new ResizeObserver((es) => { if (es[0] && es[0].contentRect.width) ajustaGrande(); }).observe($('hero'));
 
-  const VIVAS = ['weekLeft', 'tCuenta', 'tAhorro', 'pvVal'];
+  const VIVAS = ['weekLeft', 'tCuenta', 'tAhorro', 'tDeben', 'pvVal'];
   const vivas = new Map();
   const formaCifra = (e) => { const ch = e.childNodes; return ch.length === 4 && ch[0].nodeType === 3 && /^−?$/.test(ch[0].nodeValue) && ch[1].nodeType === 1 && ch[1].classList.contains('dl')
     && ch[2].nodeType === 3 && /^\d{1,3}(,\d{3})*$/.test(ch[2].nodeValue) && ch[3].nodeType === 1 && ch[3].classList.contains('ct') && /^\.\d\d$/.test(ch[3].textContent); };
@@ -3187,7 +3289,7 @@ html.discreto :is(#catHint b, .debt .rate.det, #hist .hres b, #pagos .masad .mq,
     ocultar($('toast')); toastQ = null; clearTimeout(toastT);
   });
 
-  const VERSION = '2026-11-03.124';
+  const VERSION = '2026-11-03.125';
   $('ver').textContent = 'Versión ' + VERSION;
   (() => { try {
     const d = Math.min(3, Math.max(1, Math.round(window.devicePixelRatio || 1))), n = 160 * d;
