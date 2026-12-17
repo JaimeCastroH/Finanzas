@@ -847,7 +847,7 @@ html.discreto :is(.sdet b, #catHint b, .debt .rate.det, #hist .hres b, #pagos .m
 :is(.section-head, h2.glabel)[data-kanji] { position: relative; isolation: isolate; }
 :is(.section-head, h2.glabel)[data-kanji]::before { content: attr(data-kanji); content: attr(data-kanji) / ""; position: absolute; z-index: -1; left: -6px; top: 50%; transform: translateY(-84%) rotate(-6deg);
   font-family: "Shippori Mincho B1", serif; font-weight: 800; font-size: 56px; line-height: 1; color: rgba(242,242,240,.09); pointer-events: none; }
-#rep .rb.ga, #rep .rley i.lg { background: var(--acento); }
+#rep .rb.ga, #rep .rley i.lg { background: var(--acento2); }
 :root[data-paleta="tinta"] #hero #weekLeft { font-size: min(164px, 37vw); line-height: .9; letter-spacing: -.055em !important; margin-top: 18px; margin-bottom: .04em; }
 :root[data-paleta="tinta"] #hero #weekLeft .dl { font-size: .24em; vertical-align: 2.3em; margin-right: .14em; letter-spacing: 0; }
 :root[data-paleta="tinta"] #hero #weekLeft .ct { font-size: .4em; letter-spacing: -.02em; }
@@ -2811,32 +2811,9 @@ html.discreto :is(.sdet b, #catHint b, .debt .rate.det, #hist .hres b, #pagos .m
     const titulo = (t) => { const p = mk('p', 'rtit'); p.textContent = t; return p; };
     const tot = mk('div', 'rtop'); tot.innerHTML = '<small>Gastado</small><div class="rtot">' + repDl(total, 2) + '</div>';
 
-    const cats = mk('div', 'rcats'), mayor = s.reduce((a, y) => Math.max(a, y.v), 0);
-    s.forEach((x) => {
-      const b = mk('button', 'rcat conbarra' + (x.alerta ? ' alerta' : '')); b.type = 'button';
-      const clave = x.ids.join(','); b.setAttribute('aria-expanded', repAbierta === clave);
-      const pct = Math.round(x.v / total * 100);
-      b.innerHTML = '<span class="n"></span><span class="p">' + pct + '%</span><span class="rv">' + repDl(x.v, 2) + '</span><span class="rln"><i style="width:' + Math.max(1.5, x.v / mayor * 100) + '%"></i></span>';
-      b.querySelector('.n').textContent = x.nombre; b.dataset.f = 'cat:' + clave;
-      b.addEventListener('click', () => { repAbierta = repAbierta === clave ? null : clave; repFoco = 'cat:' + clave; renderReportes(); });
-      cats.append(b);
-      if (repAbierta === clave) {
-        const det = mk('div', 'rdet');
-        movs.filter((m) => repMes(esDev(m) ? fechaDev(m) : m.fecha) === sel && x.ids.includes(m.categoria || 'pendiente') && (m.tipo === 'gasto' || esDev(m)))
-          .sort((a, c) => String(c.fecha).localeCompare(String(a.fecha)))
-          .forEach((m) => {
-            const r = mk('div', esDev(m) ? 'dev' : ''); const t = mk('span'); const b2 = mk('b');
-            t.textContent = short(m.fecha) + ' · ' + (esDev(m) ? (m.nota ? m.nota + ' te devolvió' : 'Devolución') : (m._comercio && m.categoria === 'pendiente' ? m._comercio : (m.nota || x.nombre)));
-            b2.textContent = (esDev(m) ? '−' : '') + fmt(num(m.monto));
-            r.append(t, b2); det.append(r);
-          });
-        cats.append(det);
-      }
-    });
-
     const dist = mk('div', 'rdist');
-    if (!total) { dist.innerHTML = '<p class="rvacio">Sin gastos este mes</p>'; cats.hidden = true; }
-    else dist.append(tot, titulo('En qué'));
+    if (!total) { dist.innerHTML = '<p class="rvacio">Sin gastos este mes</p>'; }
+    else dist.append(tot);
 
     const hist = mk('div', 'rhist');
     const meses = []; for (let k = 5; k >= 0; k--) { const m = repSuma(sel, -k); if (m >= primero) meses.push(m); }
@@ -2860,7 +2837,7 @@ html.discreto :is(.sdet b, #catHint b, .debt .rate.det, #hist .hres b, #pagos .m
     });
     hist.append(bars);
 
-    box.replaceChildren(cab, dist, cats, hist);
+    box.replaceChildren(cab, dist, hist);
     if (repFoco) { const f = [...box.querySelectorAll('[data-f]')].find((x) => x.dataset.f === repFoco); repFoco = null;
       if (f && !f.disabled) f.focus({ preventScroll: true }); else { const o = box.querySelector('.rmes button:not(:disabled)'); if (o) o.focus({ preventScroll: true }); } }
   }
@@ -3359,7 +3336,7 @@ html.discreto :is(.sdet b, #catHint b, .debt .rate.det, #hist .hres b, #pagos .m
     ocultar($('toast')); toastQ = null; clearTimeout(toastT);
   });
 
-  const VERSION = '2026-11-03.116';
+  const VERSION = '2026-11-03.117';
   $('ver').textContent = 'Versión ' + VERSION;
   (() => { try {
     const d = Math.min(3, Math.max(1, Math.round(window.devicePixelRatio || 1))), n = 160 * d;
