@@ -377,7 +377,6 @@ body[data-tab="reportes"] .app [data-t]:not([data-t~="reportes"]) { display: non
 .rmes div { text-align: center; }
 .rmes b { display: block; font-weight: 600; font-size: 16px; }
 .rmes span { display: block; font-size: 11px; color: var(--muted); letter-spacing: .14em; text-transform: uppercase; min-height: 16px; }
-.rvacio { color: var(--muted); font-size: 14px; text-align: center; padding: 48px 8px; margin: 0; }
 .rcats { display: flex; flex-direction: column; }
 .rcat { width: 100%; display: grid; grid-template-columns: 10px 1fr auto auto; gap: 12px; align-items: center; padding: 11px 2px; background: none; border: 0; color: var(--ink); font: inherit; text-align: left; cursor: pointer; }
 .rcat .n { font-size: 14.5px; font-weight: 500; }
@@ -400,7 +399,7 @@ body[data-tab="reportes"] .app [data-t]:not([data-t~="reportes"]) { display: non
 
 .rm.curso .lb { font-style: italic; font-size: 10.5px; }
 .rb { width: 100%; min-height: 0; border-radius: 99px; }
-html.discreto :is(.rtot, .rcat .rv, .rdet b, .rm .rq, .cerr .intv) { filter: blur(7px); }
+html.discreto :is(.rtot, .rgr, .rcat .rv, .rdet b, .rm .rq, .cerr .intv) { filter: blur(7px); }
 :is(.rtot, .rcat .rv, .rm .rq) { transition: filter .25s; }
 
 .card, .tile, .hero, .pay, .abono, .visa-alert, .msg.notice, .sync, .pill, .chip, .qchips span, .bchips button, select, input[type=text], input[type=date], input[type=password], .gasin input, .bx .pie select { border-color: transparent !important; }
@@ -634,9 +633,6 @@ html.discreto :is(#dup .v) { filter: blur(7px); }
 #pagos .masad .mq { color: #8E8E93; font-size: 13px; font-variant-numeric: tabular-nums; }
 #pagos .masad .mq::after { content: " ›"; display: inline-block; margin-left: 4px; transition: transform .2s; }
 #pagos .masad[aria-expanded="true"] .mq::after { transform: rotate(90deg); }
-#rep .rtop { display: flex; flex-direction: column; gap: 2px; padding: 6px 2px 4px; }
-#rep .rtop small { font-size: 13px; color: #8E8E93; }
-#rep .rtop .rtot { font-size: 46px !important; line-height: 1.05; }
 #rep .rtit { margin: 26px 2px 10px; font-size: 11px; letter-spacing: .22em; text-transform: uppercase; color: #8E8E93; }
 #rep .rcat.conbarra { grid-template-columns: 1fr auto auto; row-gap: 8px; padding: 12px 2px; }
 #rep .rcat .rln { grid-column: 1 / -1; height: 3px; border-radius: 2px; background: #1E1E20; overflow: hidden; display: block; }
@@ -867,6 +863,16 @@ html.discreto :is(.sdet b, #catHint b, .debt .rate.det, #hist .hres b, #pagos .m
   :root[data-paleta="tinta"] { --grano-n: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .15 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); --grano-b: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
   :root[data-paleta="tinta"] #hero { --gr: var(--grano-n); background: var(--gr) 0 0 / 160px 160px, var(--hc); }
   :root[data-paleta="tinta"] #hero.ritmo, :root[data-paleta="tinta"] #hero.warn { --gr: var(--grano-n); }
+  #rep .rcard { --ht: var(--hero-ok-t, #101010); display: flex; flex-direction: column; background: var(--grano-n) 0 0 / 160px 160px, var(--hero-ok, #C6F432); color: var(--ht); border-radius: 28px; padding: 8px 20px 22px; }
+  #rep .rcard .rmes { margin: 0 -10px; }
+  #rep .rcard .rmes button { color: var(--ht); }
+  #rep .rcard .rmes button:disabled { opacity: .22; }
+  #rep .rcard .rmes span { color: color-mix(in srgb, var(--ht) 62%, transparent); }
+  #rep .rgr { box-sizing: content-box; width: fit-content; max-width: 100%; height: .62em; overflow: hidden; white-space: nowrap; margin: 18px 0 0; font-size: min(224px, 51vw); line-height: .76; font-weight: 600; letter-spacing: -.06em; font-feature-settings: "pnum"; border-bottom: 2px solid var(--ht); transition: filter .25s; }
+  #rep .rgr :is(.dl, .ct) { font-size: .14em; vertical-align: top; position: relative; top: .1em; letter-spacing: 0; font-weight: 600; color: color-mix(in srgb, var(--ht) 62%, transparent); }
+  #rep .rgr .dl { margin: 0 .12em 0 0; }
+  #rep .rlab { margin: 0; padding-top: 14px; font-weight: 600; font-size: 17px; }
+  #rep .rsub { margin: 2px 0 0; font-size: 15px; color: color-mix(in srgb, var(--ht) 74%, transparent); }
   :root[data-paleta="tinta"] #cierre { background: var(--grano-n) 0 0 / 160px 160px, var(--acento2); }
   :root[data-paleta="tinta"] #tabs .fab, :root[data-paleta="tinta"] #tabs .fab:is(*) { background: var(--grano-n) 0 0 / 160px 160px, var(--acento) !important; }
   :root[data-paleta="tinta"] .avatar-btn .avatar-ini { background: var(--grano-n) 0 0 / 160px 160px, var(--acento2); }
@@ -2809,11 +2815,12 @@ html.discreto :is(.sdet b, #catHint b, .debt .rate.det, #hist .hres b, #pagos .m
     const porCat = gastosPorCategoria(movs, sel), s = rebanadas(porCat);
     const total = round2(s.reduce((a, x) => a + x.v, 0));
     const titulo = (t) => { const p = mk('p', 'rtit'); p.textContent = t; return p; };
-    const tot = mk('div', 'rtop'); tot.innerHTML = '<small>Gastado</small><div class="rtot">' + repDl(total, 2) + '</div>';
-
-    const dist = mk('div', 'rdist');
-    if (!total) { dist.innerHTML = '<p class="rvacio">Sin gastos este mes</p>'; }
-    else dist.append(tot);
+    const fl = flujoMes(movs, sel);
+    const card = mk('div', 'rcard');
+    const gr = mk('div', 'rgr'); gr.innerHTML = repDl(total, 2).replace(/,/g, '');
+    const lab = mk('p', 'rlab'); lab.textContent = total ? 'Gastado en ' + n.largo : 'Sin gastos en ' + n.largo;
+    const sub = mk('p', 'rsub'); sub.textContent = 'entró ' + fmt0(fl.ing) + ' y salió ' + fmt0(fl.sale);
+    card.append(cab, gr, lab, sub);
 
     const hist = mk('div', 'rhist');
     const meses = []; for (let k = 5; k >= 0; k--) { const m = repSuma(sel, -k); if (m >= primero) meses.push(m); }
@@ -2837,7 +2844,8 @@ html.discreto :is(.sdet b, #catHint b, .debt .rate.det, #hist .hres b, #pagos .m
     });
     hist.append(bars);
 
-    box.replaceChildren(cab, dist, hist);
+    box.replaceChildren(card, hist);
+    ajustaCifra(gr);
     if (repFoco) { const f = [...box.querySelectorAll('[data-f]')].find((x) => x.dataset.f === repFoco); repFoco = null;
       if (f && !f.disabled) f.focus({ preventScroll: true }); else { const o = box.querySelector('.rmes button:not(:disabled)'); if (o) o.focus({ preventScroll: true }); } }
   }
@@ -3059,8 +3067,9 @@ html.discreto :is(.sdet b, #catHint b, .debt .rate.det, #hist .hres b, #pagos .m
   }
 
   const renderBase = render;
-  const pegaCifras = (e) => { const t = [...e.childNodes].filter((n) => n.nodeType === 3).map((n) => n.nodeValue).join('').replace(/[^\d]/g, ''); if (!t) return; const cs = getComputedStyle(e), fs = parseFloat(cs.fontSize), ls = parseFloat(cs.letterSpacing) || 0, g = fs * .045, L = [50, 46, 62, 52, 52, 68, 50, 41, 50, 50], R = [50, 73, 60, 50, 49, 50, 50, 41, 50, 50], dl = e.querySelector('.dl'), ct = e.querySelector('.ct'); if (dl) dl.style.marginRight = (g - L[+t[0]] * fs / 1000) + 'px'; if (ct) ct.style.marginLeft = (g - R[+t[t.length - 1]] * fs / 1000 - ls) + 'px'; };
-  const ajustaGrande = () => { const e = $('weekLeft'); if (!e) return; e.style.fontSize = ''; pegaCifras(e); const w = e.clientWidth; if (w && e.scrollWidth > w + 1) { e.style.fontSize = Math.floor(parseFloat(getComputedStyle(e).fontSize) * w / e.scrollWidth * .97) + 'px'; pegaCifras(e); } };
+  function pegaCifras(e) { const t = [...e.childNodes].filter((n) => n.nodeType === 3).map((n) => n.nodeValue).join('').replace(/[^\d]/g, ''); if (!t) return; const cs = getComputedStyle(e), fs = parseFloat(cs.fontSize), ls = parseFloat(cs.letterSpacing) || 0, g = fs * .045, L = [50, 46, 62, 52, 52, 68, 50, 41, 50, 50], R = [50, 73, 60, 50, 49, 50, 50, 41, 50, 50], dl = e.querySelector('.dl'), ct = e.querySelector('.ct'); if (dl) dl.style.marginRight = (g - L[+t[0]] * fs / 1000) + 'px'; if (ct) ct.style.marginLeft = (g - R[+t[t.length - 1]] * fs / 1000 - ls) + 'px'; }
+  function ajustaCifra(e) { if (!e || !e.isConnected) return; e.style.fontSize = ''; pegaCifras(e); const w = e.clientWidth; if (w && e.scrollWidth > w + 1) { e.style.fontSize = Math.floor(parseFloat(getComputedStyle(e).fontSize) * w / e.scrollWidth * .97) + 'px'; pegaCifras(e); } }
+  const ajustaGrande = () => { ajustaCifra($('weekLeft')); ajustaCifra(document.querySelector('#rep .rgr')); };
   if (document.fonts) document.fonts.ready.then(() => ajustaGrande());
   render = function () { renderBase(); dolares(); cifrasVivas(); ajustaGrande(); };
   if (window.ResizeObserver) new ResizeObserver(() => ajustaGrande()).observe($('hero'));
@@ -3336,7 +3345,7 @@ html.discreto :is(.sdet b, #catHint b, .debt .rate.det, #hist .hres b, #pagos .m
     ocultar($('toast')); toastQ = null; clearTimeout(toastT);
   });
 
-  const VERSION = '2026-11-03.117';
+  const VERSION = '2026-11-03.118';
   $('ver').textContent = 'Versión ' + VERSION;
   (() => { try {
     const d = Math.min(3, Math.max(1, Math.round(window.devicePixelRatio || 1))), n = 160 * d;
