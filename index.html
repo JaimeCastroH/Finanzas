@@ -863,7 +863,7 @@ html.discreto :is(.sdet b, #catHint b, .debt .rate.det, #hist .hres b, #pagos .m
   :root[data-paleta="tinta"] { --grano-n: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .15 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); --grano-b: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
   :root[data-paleta="tinta"] #hero { --gr: var(--grano-n); background: var(--gr) 0 0 / 160px 160px, var(--hc); }
   :root[data-paleta="tinta"] #hero.ritmo, :root[data-paleta="tinta"] #hero.warn { --gr: var(--grano-n); }
-  #rep .rcard { --ht: var(--hero-ok-t, #101010); display: flex; flex-direction: column; background: var(--grano-n) 0 0 / 160px 160px, var(--hero-ok, #C6F432); color: var(--ht); border-radius: 28px; padding: 8px 20px 22px; }
+  #rep .rcard { --ht: var(--hero-ok-t, #101010); display: flex; flex-direction: column; background: var(--grano-n) 0 0 / 160px 160px, #FF7A1A; color: var(--ht); border-radius: 28px; padding: 8px 20px 22px; }
   #rep .rcard .rmes { margin: 0 -10px; }
   #rep .rcard .rmes button { color: var(--ht); }
   #rep .rcard .rmes button:disabled { opacity: .22; }
@@ -3371,7 +3371,7 @@ html.discreto :is(.sdet b, #catHint b, .debt .rate.det, #hist .hres b, #pagos .m
     ocultar($('toast')); toastQ = null; clearTimeout(toastT);
   });
 
-  const VERSION = '2026-11-03.120';
+  const VERSION = '2026-11-03.121';
   $('ver').textContent = 'Versión ' + VERSION;
   (() => { try {
     const d = Math.min(3, Math.max(1, Math.round(window.devicePixelRatio || 1))), n = 160 * d;
