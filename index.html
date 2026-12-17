@@ -177,6 +177,19 @@ html.discreto :is(#weekLeft, #wSub, .tile b, .fx .r b, .fbig b, .pay .r b, .mov 
 #sheet[data-desde="fab"] #fabx { display: grid; place-items: center; position: absolute; z-index: 2; left: var(--fx, 50%); top: calc(100% - 4px); width: 46px; height: 46px; margin: 0 0 0 -23px; padding: 0; border: 0; border-radius: 50%; background: var(--acento); color: var(--acento-t); cursor: pointer; -webkit-tap-highlight-color: transparent; }
 #fabx svg { width: 24px; height: 24px; rotate: 45deg; }
 #fabx:focus-visible { outline: 3px solid var(--brand-2); outline-offset: 2px; }
+#ajustes { left: max(12px, env(safe-area-inset-left, 0px)); right: max(12px, env(safe-area-inset-right, 0px)); top: var(--jt, calc(env(safe-area-inset-top, 0px) + 60px)); bottom: auto; max-height: none; overflow: visible; padding: 0; border-radius: 28px; box-shadow: none; }
+#ajustes .sheet-inner { position: relative; z-index: 1; box-sizing: border-box; max-height: calc(100dvh - var(--jt, 60px) - env(safe-area-inset-bottom, 0px) - 16px); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; border-radius: inherit; padding: 20px 18px 22px; }
+#ajustes .sheet-inner::-webkit-scrollbar { display: none; }
+#ajustes #ajustesClose { display: none; }
+#jgota { position: absolute; left: 0; right: 0; top: -51px; height: 82px; background-size: 160px 160px; pointer-events: none; }
+#ajustes.gotea { background: none; }
+#ajustes.gotea #jgota { height: auto; bottom: -24px; }
+#ajustes.gotea .sheet-inner { pointer-events: none; }
+#jotax { display: grid; place-items: center; position: absolute; z-index: 2; left: var(--jx, calc(100% - 31px)); top: -42px; width: 46px; height: 46px; margin: 0 0 0 -23px; padding: 0; border: 0; border-radius: 50%; background: var(--acento2); color: var(--acento2-t); font: 800 18px var(--font); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+#jotax > * { grid-area: 1 / 1; }
+#jotax span { opacity: 0; }
+#jotax svg { width: 24px; height: 24px; rotate: 45deg; }
+#jotax:focus-visible { outline: 3px solid var(--brand-2); outline-offset: 2px; }
 .amount input:focus, .amount input:focus-visible { outline: none; }
 
 .sheet h2 { font-size: 20px; }
@@ -545,6 +558,8 @@ html.discreto :is(.fx .t .fsub .sub, #devTit, #devHint, #qHint) { filter: blur(7
   .sheet.an-sale { animation: an-down .22s var(--sale) both; pointer-events: none; }
   #sheet[data-desde="fab"] { animation: none; transition: translate .28s var(--entra); }
   #fabx:active { scale: .92; }
+  #ajustes { animation: none; }
+  #jotax:active { scale: .92; }
   .toast.an-sale { animation: toastOut .18s var(--sale) both; pointer-events: none; }
   #ahForm:not([hidden]), #qForm:not([hidden]), #devForm:not([hidden]) { animation: an-drop .26s var(--entra) backwards; }
   .prog span, #sBar, .fprog span, .cam-bar span { transition: width .7s var(--entra); }
@@ -836,6 +851,25 @@ html.discreto :is(.sdet b, #catHint b, .debt .rate.det, #hist .hres b, #pagos .m
 :root[data-paleta="tinta"] #hero #weekLeft { font-size: min(164px, 37vw); line-height: .9; letter-spacing: -.055em !important; margin-top: 18px; margin-bottom: .04em; }
 :root[data-paleta="tinta"] #hero #weekLeft .dl { font-size: .24em; vertical-align: 2.3em; margin-right: .14em; letter-spacing: 0; }
 :root[data-paleta="tinta"] #hero #weekLeft .ct { font-size: .4em; letter-spacing: -.02em; }
+  :root[data-paleta="tinta"] #hero #weekLeft { order: 1; box-sizing: content-box; width: fit-content; max-width: 100%; height: .62em; overflow: hidden; font-size: min(224px, 51vw); line-height: .76; letter-spacing: -.06em !important; margin: 6px 0 0; border-bottom: 2px solid var(--ht); font-feature-settings: "pnum"; }
+  :root[data-paleta="tinta"] #hero #weekLeft :is(.dl, .ct) { font-size: .14em; vertical-align: top; position: relative; top: .1em; letter-spacing: 0; font-weight: 600; }
+  :root[data-paleta="tinta"] #hero #weekLeft .dl { margin: 0 .12em 0 0; }
+  :root[data-paleta="tinta"] #hero #weekLeft .ct { margin-left: 0; }
+  :root[data-paleta="tinta"] #hero::after { position: static; order: 2; padding-top: 14px; color: var(--ht); font-weight: 600; font-size: 17px; }
+  :root[data-paleta="tinta"] #hero .wsub { order: 3; margin-top: 2px; }
+  :root[data-paleta="tinta"] #hero .wbar { order: 4; }
+  :root[data-paleta="tinta"] {
+  --acento: #C6F432; --acento-t: #101010; --acento2: #EFEFEC; --acento2-t: #101010; --acento-rgb: 198,244,50;
+  --hero-ok: #C6F432; --hero-ok-t: #101010; --hero-ritmo: #FFE53B; --hero-ritmo-t: #101010; --hero-mal: #F2464A; --hero-mal-t: #101010;
+  --c-interes: #F2464A; --c-pendiente: #8E8E93; --c-ingreso: #C6F432; --c-comida: #FFE53B; --c-gasolina: #C6F432; --c-otros: #A9A9AD; --c-fijo: #EFEFEC; --c-pago: #EFEFEC;
+  --verde: #C6F432; --ok: #C6F432; --ok-rgb: 198,244,50; --sel-ok: #C6F432; --bad: #FF5A5E;
+  }
+  :root[data-paleta="tinta"] { --grano-n: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .15 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); --grano-b: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+  :root[data-paleta="tinta"] #hero { --gr: var(--grano-n); background: var(--gr) 0 0 / 160px 160px, var(--hc); }
+  :root[data-paleta="tinta"] #hero.ritmo, :root[data-paleta="tinta"] #hero.warn { --gr: var(--grano-n); }
+  :root[data-paleta="tinta"] #cierre { background: var(--grano-n) 0 0 / 160px 160px, var(--acento2); }
+  :root[data-paleta="tinta"] #tabs .fab, :root[data-paleta="tinta"] #tabs .fab:is(*) { background: var(--grano-n) 0 0 / 160px 160px, var(--acento) !important; }
+  :root[data-paleta="tinta"] .avatar-btn .avatar-ini { background: var(--grano-n) 0 0 / 160px 160px, var(--acento2); }
 </style>
 </head>
 <body data-tab="inicio">
@@ -1001,6 +1035,8 @@ html.discreto :is(.sdet b, #catHint b, .debt .rate.det, #hist .hres b, #pagos .m
 
 <div class="scrim" id="scrim" hidden></div>
 <div class="sheet" id="ajustes" role="dialog" aria-modal="true" aria-labelledby="ajTit" hidden>
+  <div id="jgota" aria-hidden="true"></div>
+  <button type="button" id="jotax" aria-label="Cerrar"><span aria-hidden="true"></span><svg aria-hidden="true"><use href="#i-plus"/></svg></button>
   <div class="sheet-inner stack">
     <div class="row"><h2 id="ajTit">Ajustes</h2><button class="close" type="button" id="ajustesClose" aria-label="Cerrar">×</button></div>
     <div class="aj-row"><div><b>Foto de perfil</b><span>Se guarda solo en este teléfono, no en internet.</span></div>
@@ -1324,6 +1360,72 @@ html.discreto :is(.sdet b, #catHint b, .debt .rate.det, #hist .hres b, #pagos .m
       const max = bot - sh.offsetHeight - arriba, con = tapa + G.r * 2 + 14;
       sh.style.setProperty('--sube', -(con <= max ? con : Math.max(0, Math.min(tapa + 10, max))) + 'px'); };
     if (vv) ['resize', 'scroll'].forEach((e) => vv.addEventListener(e, sube));
+    return { va, fin };
+  })();
+  const jota = (() => {
+    const sh = $('ajustes'), g = $('jgota'), dentro = sh.querySelector('.sheet-inner'), bx = $('jotax'), ini = bx.firstElementChild, ico = bx.lastElementChild;
+    const D = 420, N = 28, VARS = ['--jt', '--jx'];
+    let G = null, ans = [], abre = false, tm = 0;
+    const c01 = (v) => Math.min(1, Math.max(0, v)), o3 = (v) => 1 - (1 - c01(v)) ** 3, sm = (v) => { v = c01(v); return v * v * (3 - 2 * v); };
+    const n = (v) => Math.round(v * 10) / 10, rgb = (c) => c.match(/[\d.]+/g).slice(0, 3).map(Number);
+    const forma = (t, cuerpo) => {
+      const { W, H, fx, fy, r, E } = G, P = (x, y) => n(x) + ' ' + n(y + E);
+      const v = o3((t - .1) / .9), e = 44 * o3(t / .3), h = r * 2 + e + (H - r * 2 - e) * v;
+      const yt = (fy - r) * (1 - o3(t / .4)) + 22 * Math.sin(Math.PI * c01((t - .08) / .8)) ** 2, yb = yt + h;
+      const x2 = fx + r + (W - fx - r) * o3(t / .3), x1 = Math.max(0, (fx - r - e) * (1 - o3((t - .1) / .6))), w = x2 - x1;
+      const k = sm((v - .6) / .4), rr = Math.min(w, h) / 2 * (1 - k) + Math.min(28, w / 2, h / 2) * k, A = 'A' + n(rr) + ' ' + n(rr) + ' 0 0 1 ';
+      const R = r + 8 * o3(t / .25), C = 'A' + n(R) + ' ' + n(R) + ' 0 1 1 ';
+      let d = cuerpo ? 'M' + P(x1 + rr, yt) + 'L' + P(x2 - rr, yt) + A + P(x2, yt + rr) + 'L' + P(x2, yb - rr) + A + P(x2 - rr, yb) + 'L' + P(x1 + rr, yb) + A + P(x1, yb - rr) + 'L' + P(x1, yt + rr) + A + P(x1 + rr, yt) + 'Z' : '';
+      d += 'M' + P(fx - R, fy) + C + P(fx + R, fy) + C + P(fx - R, fy) + 'Z';
+      const pega = (s) => { const ang = Math.PI / 2 + (1.75 - Math.PI / 2) * c01(((s > 0 ? x2 - fx : fx - x1) - R) / 30), sn = Math.sin(ang), cs = Math.cos(ang), ax = R * sn, by = fy + R * cs, z = P(fx + s * ax, by);
+        let x = fx + s * ax, y = yt, f = 0, q = 0, dd = 0, lado = 0;
+        for (let i = 0; i < 2; i++) { f = Math.min(30, Math.max(0, y - by) / (1 + cs)); x = Math.min(x2, Math.max(x1, fx + s * (ax + f * sn)));
+          const qr = x - (x2 - rr), ql = x1 + rr - x; lado = qr > 0 ? 1 : ql > 0 ? -1 : 0; q = Math.min(rr, Math.max(0, qr, ql)); dd = rr - Math.sqrt(Math.max(0, rr * rr - q * q)); y = yt + dd; }
+        if (y - by <= .5) return { z, a: z, c1: z, c2: z, x: fx + s * ax, y: by };
+        const m = .62 * Math.max(f, (y - by) * .35), tx = lado ? -lado * (rr - dd) / rr : -s;
+        return { z, a: P(x, y), c1: P(x + tx * m, y - q / rr * m), c2: P(fx + s * (ax - cs * m), by + sn * m), x, y }; };
+      const i = pega(-1), o = pega(1), baja = cuerpo ? 0 : 2;
+      d += 'M' + i.a + 'C' + i.c1 + ' ' + i.c2 + ' ' + i.z + 'L' + o.z + 'C' + o.c2 + ' ' + o.c1 + ' ' + o.a + 'L' + P(o.x, o.y + baja) + 'L' + P(i.x, i.y + baja) + 'Z';
+      return 'path("' + d + '")';
+    };
+    const coloca = () => {
+      const b = $('avatarBtn').getBoundingClientRect(), r = b.width / 2, cx = b.left + r, cy = Math.max(b.top + b.height / 2, r + 9), E = r * 2 + 5;
+      VARS.forEach((p) => sh.style.removeProperty(p)); sh.style.setProperty('--jt', cy + r - 4 + 'px');
+      const s = sh.getBoundingClientRect(), cs = getComputedStyle(sh);
+      sh.style.setProperty('--jx', cx - s.left + 'px');
+      g.style.top = -E + 'px'; g.style.backgroundImage = cs.backgroundImage; g.style.backgroundPosition = '0 ' + E + 'px';
+      G = { W: s.width, H: s.height, fx: cx - s.left, fy: 4 - r, r, E, de: rgb(getComputedStyle(bx).backgroundColor), a: rgb(cs.backgroundColor) };
+    };
+    const suelta = () => { clearTimeout(tm); const v = ans; ans = []; v.forEach((a) => { a.onfinish = null; a.cancel(); }); sh.classList.remove('gotea'); ini.textContent = ''; };
+    const reposo = () => { suelta(); g.style.backgroundColor = 'rgb(' + G.a + ')'; g.style.clipPath = forma(1, false); };
+    const fin = () => { suelta(); G = null; g.removeAttribute('style'); VARS.forEach((p) => sh.style.removeProperty(p)); if (!sh.style.length) sh.removeAttribute('style'); };
+    const llega = () => { if (!ans.length) return; if (abre) return reposo(); salidas.delete(sh); sh.classList.remove('an-sale'); sh.hidden = true; fin(); };
+    const arma = () => {
+      const de = 'rgb(' + G.de + ')', a = 'rgb(' + G.a + ')', S = 'ease-in-out', O = 'cubic-bezier(.33, 1, .68, 1)', op = { duration: D, fill: 'both' };
+      g.style.clipPath = ''; g.style.backgroundColor = ''; ini.textContent = $('avatarIni').hidden ? '' : $('avatarIni').textContent;
+      ans = [
+        g.animate({ clipPath: Array.from({ length: N + 1 }, (_, i) => forma(i / N, true)) }, op),
+        g.animate([{ backgroundColor: de }, { backgroundColor: de, offset: .04, easing: S }, { backgroundColor: a, offset: .34 }, { backgroundColor: a }], op),
+        dentro.animate([{ opacity: 0, transform: 'translateY(-10px)' }, { opacity: 0, transform: 'translateY(-10px)', offset: .55, easing: S }, { opacity: 1, transform: 'translateY(0)' }], op),
+        g.animate([{ opacity: 0 }, { opacity: 1, offset: .08 }, { opacity: 1 }], op),
+        bx.animate([{ opacity: 0 }, { opacity: 1, offset: .08 }, { opacity: 1 }], op),
+        ini.animate([{ opacity: 1 }, { opacity: 1, offset: .1 }, { opacity: 0, offset: .34 }, { opacity: 0 }], op),
+        ico.animate([{ opacity: 0, rotate: '0deg', easing: O }, { opacity: 1, offset: .3 }, { opacity: 1, rotate: '45deg', offset: .6 }, { opacity: 1, rotate: '45deg' }], op),
+      ];
+      ans.forEach((x) => { x.id = 'jota'; }); ans[0].onfinish = llega; sh.classList.add('gotea');
+    };
+    const va = (v) => {
+      if (!MOV()) { if (v) { coloca(); reposo(); } return false; }
+      if (!v && (sh.hidden || salidas.has(sh))) return true;
+      abre = v;
+      if (v) { if (!G) coloca(); }
+      else { if (!G) coloca(); if (!ans.length) G.H = sh.getBoundingClientRect().height; salidas.set(sh, 0); sh.classList.add('an-sale'); }
+      if (!ans.length) { arma(); if (!v) ans.forEach((x) => { x.currentTime = D; }); }
+      const vel = v ? 1 : -D / 300, ya = +ans[0].currentTime || 0;
+      ans.forEach((x) => { x.playbackRate = vel; if (x.playState !== 'running') x.play(); });
+      clearTimeout(tm); tm = setTimeout(llega, (v ? D - ya : ya * 300 / D) + 150);
+      return true;
+    };
     return { va, fin };
   })();
   const openSheet = (m, desde) => {
@@ -2062,9 +2164,10 @@ html.discreto :is(.sdet b, #catHint b, .debt .rate.det, #hist .hres b, #pagos .m
   function iniciarAjustes() {
     const foto = () => { const f = store.get('fj_foto'); $('avatar').hidden = !f; $('avatarIni').hidden = !!f; if (f) $('avatar').src = f; };
     foto();
-    const abrir = (v) => { if (v) setTimeout(() => $('ajustesClose').focus(), 30); else if (!$('ajustes').hidden) setTimeout(() => $('avatarBtn').focus(), 30); if (v) { mostrar($('ajustes')); mostrar($('scrim')); } else { ocultar($('ajustes')); ocultar($('scrim')); } $('app').inert = v; $('tabs').inert = v; if (v) { $('discretoIn').checked = document.documentElement.classList.contains('discreto'); $('lockIn').checked = !!store.get('fj_lock'); $('claveMsg').textContent = ''; } };
+    const abrir = (v) => { if (v) setTimeout(() => $('jotax').focus(), 30); else if (!$('ajustes').hidden) setTimeout(() => $('avatarBtn').focus(), 30); if (v) { salidas.delete($('ajustes')); mostrar($('ajustes')); mostrar($('scrim')); jota.va(true); } else { if (!jota.va(false)) { ocultar($('ajustes')); jota.fin(); } ocultar($('scrim')); } $('app').inert = v; $('tabs').inert = v; if (v) { $('discretoIn').checked = document.documentElement.classList.contains('discreto'); $('lockIn').checked = !!store.get('fj_lock'); $('claveMsg').textContent = ''; } };
     $('avatarBtn').addEventListener('click', () => abrir(true));
     $('ajustesClose').addEventListener('click', () => abrir(false));
+    $('jotax').addEventListener('click', () => abrir(false));
     $('scrim').addEventListener('click', () => { if (!$('ajustes').hidden) abrir(false); });
     $('fotoIn').addEventListener('change', () => {
       const file = $('fotoIn').files[0]; if (!file) return;
@@ -2979,7 +3082,9 @@ html.discreto :is(.sdet b, #catHint b, .debt .rate.det, #hist .hres b, #pagos .m
   }
 
   const renderBase = render;
-  const ajustaGrande = () => { const e = $('weekLeft'); if (!e) return; e.style.fontSize = ''; const w = e.clientWidth; if (w && e.scrollWidth > w + 1) e.style.fontSize = Math.floor(parseFloat(getComputedStyle(e).fontSize) * w / e.scrollWidth * .97) + 'px'; };
+  const pegaCifras = (e) => { const t = [...e.childNodes].filter((n) => n.nodeType === 3).map((n) => n.nodeValue).join('').replace(/[^\d]/g, ''); if (!t) return; const cs = getComputedStyle(e), fs = parseFloat(cs.fontSize), ls = parseFloat(cs.letterSpacing) || 0, g = fs * .045, L = [50, 46, 62, 52, 52, 68, 50, 41, 50, 50], R = [50, 73, 60, 50, 49, 50, 50, 41, 50, 50], dl = e.querySelector('.dl'), ct = e.querySelector('.ct'); if (dl) dl.style.marginRight = (g - L[+t[0]] * fs / 1000) + 'px'; if (ct) ct.style.marginLeft = (g - R[+t[t.length - 1]] * fs / 1000 - ls) + 'px'; };
+  const ajustaGrande = () => { const e = $('weekLeft'); if (!e) return; e.style.fontSize = ''; pegaCifras(e); const w = e.clientWidth; if (w && e.scrollWidth > w + 1) { e.style.fontSize = Math.floor(parseFloat(getComputedStyle(e).fontSize) * w / e.scrollWidth * .97) + 'px'; pegaCifras(e); } };
+  if (document.fonts) document.fonts.ready.then(() => ajustaGrande());
   render = function () { renderBase(); dolares(); cifrasVivas(); ajustaGrande(); };
   if (window.ResizeObserver) new ResizeObserver(() => ajustaGrande()).observe($('hero'));
 
@@ -3254,7 +3359,7 @@ html.discreto :is(.sdet b, #catHint b, .debt .rate.det, #hist .hres b, #pagos .m
     ocultar($('toast')); toastQ = null; clearTimeout(toastT);
   });
 
-  const VERSION = '2026-11-03.114';
+  const VERSION = '2026-11-03.116';
   $('ver').textContent = 'Versión ' + VERSION;
   (() => { try {
     const d = Math.min(3, Math.max(1, Math.round(window.devicePixelRatio || 1))), n = 160 * d;
