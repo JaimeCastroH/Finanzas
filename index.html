@@ -316,7 +316,8 @@ body[data-tab="pagos"] :is(#fijosHead, #fijos) { order: 2; }
 
 .qchips label:has(input:focus-visible) span { outline: 3px solid var(--brand-2); }
 .qhint { margin: 0; font-size: 12.5px; color: var(--ok); background: rgba(var(--ok-rgb), .14); border-radius: 12px; padding: 9px 12px; }
-.opts-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.opts-row { display: flex; flex-wrap: wrap; gap: 6px; }
+.opts-row .pill { padding: 0 12px; }
 .pill { position: relative; display: inline-flex; align-items: center; gap: 4px; height: 38px; padding: 0 14px; border-radius: 99px; background: var(--surface-2); border: 1px solid var(--line); font: inherit; font-size: 14px; font-weight: 600; color: var(--ink); cursor: pointer; }
 .pill .pv { color: var(--muted); font-size: 11px; }
 .pill select, .pill select:is(*) { height: 36px; width: auto; padding: 0 20px 0 0; border: 0; background-color: transparent; background-position: right center; font: inherit; font-weight: 600; color: inherit; }
@@ -578,13 +579,6 @@ html.discreto #hist .dtot { filter: blur(7px); }
 @keyframes rdEntra { from { transform: translateY(var(--d)); opacity: 0; filter: blur(3px); } to { transform: none; opacity: 1; filter: none; } }
 @keyframes rdSale { from { transform: none; opacity: 1; } to { transform: translateY(calc(var(--d) * -1)); opacity: 0; filter: blur(3px); } }
 @media (prefers-reduced-motion: reduce) { .rd .rn, .rd .ro { animation: none; } .rd .ro { display: none; } }
-.frec { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; margin: -2px -18px 0; padding: 0 18px 2px; }
-.frec::-webkit-scrollbar { display: none; }
-.frec button { flex: none; display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 14px; border-radius: 99px; border: 0; background: #1E1E20;
-  color: #F2F2F0; font: inherit; font-size: 14px; font-weight: 500; cursor: pointer; white-space: nowrap; }
-.frec button i { font-style: normal; color: #8E8E93; font-variant-numeric: tabular-nums; }
-.frec button[aria-pressed="true"] { background: #F2F2F0; color: #0C0C0D; }
-.frec button[aria-pressed="true"] i { color: #55555A; }
 #dup { padding: 18px 18px 16px; margin-top: 12px; }
 #dup h3 { margin: 0 0 6px; font-size: 17px; font-weight: 600; }
 #dup .par { display: grid; grid-template-columns: 1fr auto; column-gap: 12px; padding: 10px 0; border-top: 1px solid #232326; }
@@ -721,7 +715,7 @@ html.discreto #cierre .cs b { filter: blur(7px); }
 @media (prefers-reduced-motion: reduce) { .ck.dibuja path { animation: none; } }
 :root[data-paleta="tinta"] #emerg .ebar { margin-top: 14px; }
 :root[data-paleta="tinta"] #emerg.over #eVal { color: var(--bad); }
-html.discreto :is(#catHint b, .debt .rate.det, #hist .hres b, #pagos .masad .mq, .frec button i) { filter: blur(7px); }
+html.discreto :is(#catHint b, .debt .rate.det, #hist .hres b, #pagos .masad .mq) { filter: blur(7px); }
 #debts .debt .rate.det { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 1; overflow: hidden; }
 #debts .debt.detab .rate.det { display: block; -webkit-line-clamp: unset; }
 #debts .dleft { cursor: pointer; min-width: 0; }
@@ -1047,7 +1041,6 @@ html.discreto .debenl .v { filter: blur(7px); }
         <label id="segSal" hidden><input type="radio" name="tipo" value="salida"><span>Salida</span></label>
       </div>
       <div class="amount"><span>$</span><input id="monto" inputmode="decimal" autocomplete="off" placeholder="0.00" aria-label="Monto"></div>
-      <div class="frec" id="frec" role="group" aria-label="Frecuentes" hidden></div>
 
       <div id="gastoFields"><div class="chips" role="radiogroup" aria-label="Categoría" id="cats"></div><p class="cathint" id="catHint" aria-live="polite" hidden></p></div>
       <div id="pagoFields" hidden><div class="field full"><label for="destinoPago">Pago a</label><select id="destinoPago"></select></div></div>
@@ -1196,7 +1189,6 @@ html.discreto .debenl .v { filter: blur(7px); }
     $('gastoFields').hidden = t !== 'gasto'; $('pagoFields').hidden = t !== 'pago'; $('entradaFields').hidden = t !== 'entrada';
     $('medioPill').hidden = t !== 'gasto'; $('entChips').hidden = !!editing;
     { const conD = t === 'gasto' && $('debeFilas').children.length > 0; $('debeRow').hidden = !conD; $('debeBtn').hidden = t !== 'gasto' || conD; }
-    $('frec').hidden = t !== 'gasto' || !$('frec').children.length;
     showAbono(); showQuincena(); pintarCatHint();
   };
   document.querySelectorAll('input[name=tipo], input[name=ent]').forEach((r) => r.addEventListener('change', showFields));
@@ -1213,45 +1205,17 @@ html.discreto .debenl .v { filter: blur(7px); }
   $('fecha').addEventListener('change', () => { fechaLbl(); showQuincena(); pintarCatHint(); });
   const verNota = (v) => { $('notaRow').hidden = !v; $('notaBtn').hidden = v; $('notaBtn').setAttribute('aria-expanded', String(v)); };
   $('notaBtn').addEventListener('click', () => { verNota(true); $('nota').focus(); });
-  let medioTocado = false, frecSel = null, montoFrec = null;
+  let medioTocado = false;
   const nombreCat = (id) => (CATS.find((c) => c.id === id) || {}).label || id;
   const aMano = () => { const d = addDays(today(), -90);
     return state.movs.filter((m) => m.tipo === 'gasto' && !String(m.id || '').startsWith('sms') && (m.fecha || '') >= d && CATS.some((c) => c.id === m.categoria && !c.oculto))
       .sort((a, b) => (b.creado || b.fecha || '').localeCompare(a.creado || a.fecha || '')); };
   const medioDe = (cat) => (aMano().find((m) => m.categoria === cat) || {}).medio;
   const ponerMedio = (mv) => { const sm = $('medio'); if (![...sm.options].some((o) => o.value === mv)) sm.add(new Option(MEDIO[mv] || mv, mv)); sm.value = mv; };
-  const palabras = (s) => String(s || '').trim().split(/\s+/);
-  const frecuentes = () => { const g = new Map();
-    aMano().forEach((m) => { const k = normCom(m.nota).split(' ').slice(0, 2).join(' '); if (!k) return; if (!g.has(k)) g.set(k, []); g.get(k).push(m); });
-    return [...g.values()].filter((l) => l.length >= 2).map((l) => { const u = l[0];
-      let w = palabras(u.nota); l.forEach((x) => { const p = palabras(x.nota); let i = 0; while (i < w.length && i < p.length && normCom(w[i]) === normCom(p[i])) i++; w = w.slice(0, i); });
-      const entera = l.every((x) => normCom(x.nota) === normCom(u.nota)), nota = entera ? u.nota.trim() : w.join(' ').replace(/[\s·,.-]+$/, '');
-      const pal = palabras(nota), corta = pal.slice(0, 3).join(' ').replace(/[\s·,.-]+$/, '');
-      const fijo = l.every((x) => Math.abs(num(x.monto) - num(u.monto)) < 0.005);
-      return { nota, mas: !entera, lbl: corta + (!entera || pal.length > 3 ? '…' : ''), cat: u.categoria, medio: u.medio, monto: fijo ? num(u.monto) : null, n: l.length, ult: u.fecha }; })
-      .sort((a, b) => b.n - a.n || b.ult.localeCompare(a.ult)).slice(0, 5); };
-  const soltarFrec = () => { frecSel = null; document.querySelectorAll('#frec button').forEach((x) => x.setAttribute('aria-pressed', 'false')); };
-  const ponerFrec = (f, b) => {
-    setTipo('gasto'); const r = $('cat-' + f.cat); if (r) r.checked = true;
-    if (f.medio) { const sm = $('medio'); if (![...sm.options].some((o) => o.value === f.medio)) sm.add(new Option(MEDIO[f.medio] || f.medio, f.medio)); sm.value = f.medio; }
-    $('nota').value = f.nota + (f.mas ? ' ' : ''); verNota(true);
-    if (montoFrec != null && $('monto').value === montoFrec) { $('monto').value = ''; anchoMonto(); } montoFrec = null;
-    if (f.monto != null && !(parseMonto($('monto').value) > 0)) { $('monto').value = montoFrec = f.monto.toFixed(2); anchoMonto(); }
-    frecSel = f; showAbono(); pintarCatHint();
-    document.querySelectorAll('#frec button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-    const foco = f.mas ? $('nota') : !(parseMonto($('monto').value) > 0) ? $('monto') : null;
-    if (foco) { foco.focus(); if (foco === $('nota')) foco.setSelectionRange(foco.value.length, foco.value.length); } };
-  function pintarFrec() { const box = $('frec'); frecSel = null; montoFrec = null;
-    const fs = editing ? [] : frecuentes(); box.hidden = !fs.length || tipo() !== 'gasto';
-    box.replaceChildren(...fs.map((f) => { const b = el('button'); b.type = 'button'; b.setAttribute('aria-pressed', 'false');
-      b.append(el('span', null, f.lbl)); if (f.monto != null) b.append(el('i', null, fmt(f.monto)));
-      b.setAttribute('aria-label', f.lbl.replace('…', '') + ': ' + nombreCat(f.cat) + ', ' + (MEDIO[f.medio] || f.medio) + (f.monto != null ? ', ' + fmt(f.monto) : ''));
-      b.addEventListener('click', () => ponerFrec(f, b)); return b; }));
-    box.scrollLeft = 0; }
   document.querySelectorAll('input[name=cat]').forEach((r) => r.addEventListener('change', () => {
-    if (!r.checked) return; pintarCatHint(); if (frecSel && frecSel.cat !== r.value) soltarFrec();
+    if (!r.checked) return; pintarCatHint();
     if (editing || medioTocado) return; ponerMedio(medioDe(r.value) || 'visa'); showAbono(); }));
-  $('medio').addEventListener('change', () => { medioTocado = true; if (frecSel && frecSel.medio !== $('medio').value) soltarFrec(); });
+  $('medio').addEventListener('change', () => { medioTocado = true; });
 
   const setTipo = (v) => { const r = document.querySelector('input[name=tipo][value="' + v + '"]'); if (r) r.checked = true;
     const sl = $('segSal'); sl.hidden = v !== 'salida'; sl.parentNode.classList.toggle('seg4', v === 'salida');
@@ -1464,7 +1428,7 @@ html.discreto .debenl .v { filter: blur(7px); }
       { const dd = state.last ? state.last.debts : [], sel = $('destinoPago');
         const o = [...sel.options].find((x) => { const d = dd.find((y) => y.id === x.value); return d && d.saldo > 0.004; }); if (o) sel.value = o.value; }
     }
-    verNota(!!$('nota').value); fechaLbl(); anchoMonto(); pintarFrec();
+    verNota(!!$('nota').value); fechaLbl(); anchoMonto();
     verDebe(editing && editing.tipo === 'gasto' && debeDe(editing).length ? debeDe(editing) : null);
     $('yaAbone').checked = true; showFields();
     $('devBtn').hidden = !(editing && editing.tipo === 'gasto' && ['comida', 'gasolina', 'otros', 'varios', 'previsto'].includes(editing.categoria));
@@ -3289,7 +3253,7 @@ html.discreto .debenl .v { filter: blur(7px); }
     ocultar($('toast')); toastQ = null; clearTimeout(toastT);
   });
 
-  const VERSION = '2026-11-03.125';
+  const VERSION = '2026-11-03.126';
   $('ver').textContent = 'Versión ' + VERSION;
   (() => { try {
     const d = Math.min(3, Math.max(1, Math.round(window.devicePixelRatio || 1))), n = 160 * d;
