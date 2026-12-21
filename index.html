@@ -855,6 +855,16 @@ html.discreto :is(#catHint b, .debt .rate.det, #hist .hres b, #pagos .masad .mq)
 .debenl .dq small { display: block; font-size: 12px; font-weight: 400; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .debenl .v { font-size: 15px; font-weight: 600; font-feature-settings: "tnum"; }
 html.discreto .debenl .v { filter: blur(7px); }
+:root[data-paleta="tinta"] .duo > #ptsTile { --pt: #101010; background: var(--grano-n) 0 0 / 160px 160px, #FF2B3B !important; color: var(--pt); cursor: pointer; }
+#ptsTile :is(.lbl, b, .ptsl .pn, .ptsl .v) { color: var(--pt) !important; }
+#ptsTile :is(.dl, .ct) { color: color-mix(in srgb, var(--pt) 62%, transparent) !important; }
+#ptsTile:not(.abierta) .ptsl { display: none; }
+.ptsl { grid-column: 1 / -1; display: flex; flex-direction: column; margin-top: 8px; }
+.ptsl .pr { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 10px 0; border-top: 1px solid rgba(16, 16, 16, .18); }
+.ptsl .pn { font-size: 15px; font-weight: 600; min-width: 0; }
+.ptsl .pn small { display: block; font-size: 12.5px; font-weight: 400; color: color-mix(in srgb, var(--pt) 72%, transparent); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ptsl .v { font-size: 15px; font-weight: 600; font-feature-settings: "tnum"; }
+html.discreto :is(.ptsl .v, .ptsl small) { filter: blur(7px); }
 </style>
 </head>
 <body data-tab="inicio">
@@ -914,6 +924,11 @@ html.discreto .debenl .v { filter: blur(7px); }
     <div class="tile" data-t="inicio">
       <div class="row"><span class="lbl">Cuenta</span><button class="mini" type="button" id="ajAdd" aria-expanded="false" aria-controls="ajForm">Ajustar</button></div>
       <b id="tCuenta">—</b>
+    </div>
+    <div class="tile" id="ptsTile" data-t="inicio" hidden>
+      <div class="row"><button class="lbl ahver" type="button" id="ptsVer" aria-expanded="false" aria-controls="ptsList">Puntos</button></div>
+      <b id="tPts">—</b>
+      <div class="ptsl" id="ptsList"></div>
     </div>
     <div class="tile ahc" id="ahTile" data-t="inicio">
       <div class="row"><button class="lbl ahver" type="button" id="ahVer" aria-expanded="false" aria-label="Ahorro: ver opciones">Ahorro</button><button class="mini" type="button" id="ahAdd" aria-expanded="false" aria-controls="ahForm">+ Extra</button></div>
@@ -1484,7 +1499,7 @@ html.discreto .debenl .v { filter: blur(7px); }
       z.addEventListener('pointerup', end); z.addEventListener('pointercancel', end); });
   })();
   $('fab').addEventListener('click', () => openSheet(null, true));
-  const PLIEGA = ['#camino .cam-ver', '#debts .dcero', '#pagos .masad', '#hist .banda', '#ahTile', '#ajAdd', '#ajClose'];
+  const PLIEGA = ['#camino .cam-ver', '#debts .dcero', '#pagos .masad', '#hist .banda', '#ahTile', '#ptsTile', '#ajAdd', '#ajClose'];
   let sv = null;
   const svFin = () => { if (!sv) return; const s = sv; sv = null; s.todos.forEach((a) => a.cancel()); s.k.style.minHeight = ''; };
   const plegar = (pre) => {
@@ -2331,6 +2346,20 @@ html.discreto .debenl .v { filter: blur(7px); }
       });
       r.append(q, el('span', 'v', fmt(p.queda)), b); return r; }));
   }
+  function renderPuntos() {
+    const ps = (state.cfg && state.cfg.puntos) || [], t = $('ptsTile'); t.hidden = !ps.length;
+    if (!ps.length) { $('ptsList').replaceChildren(); return; }
+    const usd = (p) => p.dolares != null ? p.dolares : p.puntos != null && p.valor ? round2(p.puntos * p.valor) : null;
+    const con = ps.map(usd).filter((v) => v != null);
+    $('tPts').textContent = con.length ? fmt(round2(con.reduce((a, v) => a + v, 0))) : '—';
+    $('ptsList').replaceChildren(...ps.map((p) => {
+      const v = usd(p), r = el('div', 'pr'), n = el('span', 'pn', p.nombre);
+      const sub = [p.puntos != null ? p.puntos.toLocaleString('en-US', { maximumFractionDigits: 2 }) + ' ' + p.unidad : p.unidad];
+      if (p.fecha) sub.push('al ' + short(p.fecha));
+      if (v == null) sub.push('falta cuánto vale');
+      n.append(el('small', null, sub.join(' · ')));
+      r.append(n, el('span', 'v', v == null ? '—' : fmt(v))); return r; }));
+  }
   function renderGas() {
     const cfg = state.cfg, box = $('gasBox'); if (!cfg) return;
     const gLim = num(cfg.gasolina); box.hidden = !(gLim > 0); if (box.hidden) return;
@@ -2637,6 +2666,8 @@ html.discreto .debenl .v { filter: blur(7px); }
     });
     w.replaceChildren(...out);
   }
+  $('ptsTile').addEventListener('click', () => {
+    const v = !$('ptsTile').classList.contains('abierta'); $('ptsTile').classList.toggle('abierta', v); $('ptsVer').setAttribute('aria-expanded', String(v)); });
   $('ahTile').addEventListener('click', (e) => { if (e.target.closest('button:not(#ahVer)')) return;
     const v = !$('ahTile').classList.contains('abierta'); $('ahTile').classList.toggle('abierta', v); $('ahVer').setAttribute('aria-expanded', String(v)); });
   $('wMore').addEventListener('click', () => {
@@ -2791,6 +2822,7 @@ html.discreto .debenl .v { filter: blur(7px); }
     $('tCuenta').textContent = fmt(c.cuenta);
     $('tAhorro').textContent = fmt(c.ahorro);
     renderDeben();
+    renderPuntos();
     const eLim = num(cfg.varios); const ec = $('emerg'); ec.hidden = !(eLim > 0);
     if (eLim > 0) {
       const eLeft = round2(eLim - c.emergUsed);
@@ -2953,7 +2985,7 @@ html.discreto .debenl .v { filter: blur(7px); }
     if (bandaTocada) { bandaTocada = null; if (tocado) tocado.focus({ preventScroll: true, focusVisible: false }); }
   }
 
-  const CON_DOLAR = '#weekLeft, #tCuenta, #tAhorro, #tDeben, .debenl .v, #gasVal, #eVal, #catHint b, .pay .r b, .fx .r b, .debt .amt, .mov .v, .cerr .intv, #pvVal, .fbig b, .bx .top b, .devln .v, .hres b';
+  const CON_DOLAR = '#weekLeft, #tCuenta, #tAhorro, #tPts, .ptsl .v, #tDeben, .debenl .v, #gasVal, #eVal, #catHint b, .pay .r b, .fx .r b, .debt .amt, .mov .v, .cerr .intv, #pvVal, .fbig b, .bx .top b, .devln .v, .hres b';
   function dolares(root) {
     (root || document).querySelectorAll(CON_DOLAR).forEach((e) => {
       if (e.querySelector('.dl') || !e.textContent.includes('$')) return;
@@ -3056,6 +3088,8 @@ html.discreto .debenl .v { filter: blur(7px); }
       ingreso_quincena: numTxt(c.ingreso_quincena), varios: numTxt(c.varios_quincena), previstos: numTxt(c.previstos_quincena), previstos_desde: String(c.previstos_desde || '').slice(0, 10),
       previstos_aparte: (() => { try { const x = JSON.parse(c.previstos_aparte || '[]'); const d = /^\d{4}-\d{2}-\d{2}$/;
         return (Array.isArray(x) ? x : [x]).filter((f) => f && f.nombre && d.test(f.desde || '') && d.test(f.hasta || '')).map((f) => ({ nombre: String(f.nombre), monto: num(f.monto), clave: normNom(f.clave || f.nombre), desde: f.desde, hasta: f.hasta })).filter((f) => f.clave); } catch (e) { return []; } })(),
+      puntos: (() => { try { const x = JSON.parse(c.puntos || '[]'); const n = (v) => (v == null || v === '' ? null : num(v));
+        return (Array.isArray(x) ? x : [x]).filter((p) => p && p.nombre).map((p) => ({ nombre: String(p.nombre), unidad: String(p.unidad || 'puntos'), puntos: n(p.puntos), valor: num(p.valor) > 0 ? num(p.valor) : null, dolares: n(p.dolares), fecha: /^\d{4}-\d{2}-\d{2}$/.test(p.fecha || '') ? p.fecha : '' })); } catch (e) { return []; } })(),
       gasolina: numTxt(c.gasolina_quincena), fijos_desde: String(c.fijos_desde || '').slice(0, 7),
       plan_deuda: c.plan_deuda || '',
       tarjetas: (() => { try { const x = JSON.parse(c.tarjetas || '{}'); return x && typeof x === 'object' ? x : {}; } catch (e) { return {}; } })(),
@@ -3254,7 +3288,7 @@ html.discreto .debenl .v { filter: blur(7px); }
     ocultar($('toast')); toastQ = null; clearTimeout(toastT);
   });
 
-  const VERSION = '2026-11-03.129';
+  const VERSION = '2026-11-03.130';
   $('ver').textContent = 'Versión ' + VERSION;
   (() => { try {
     const d = Math.min(3, Math.max(1, Math.round(window.devicePixelRatio || 1))), n = 160 * d;
