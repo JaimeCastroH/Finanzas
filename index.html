@@ -2347,17 +2347,28 @@ html.discreto :is(.ptsl .v, .ptsl small) { filter: blur(7px); }
       r.append(q, el('span', 'v', fmt(p.queda)), b); return r; }));
   }
   function renderPuntos() {
-    const ps = (state.cfg && state.cfg.puntos) || [], t = $('ptsTile'); t.hidden = !ps.length;
+    const ganado = (p) => {
+      if (!p.medio || !p.fecha || p.dolares == null) return null;
+      let s = 0, n = 0;
+      for (const m of state.movs) {
+        if (m.tipo !== 'gasto' || m.medio !== p.medio || !(m.fecha > p.fecha)) continue;
+        const tx = normNom(m.nota), g = p.reglas.find((x) => (x.categoria && m.categoria === x.categoria) || x.claves.some((k) => tx.includes(k)));
+        const pct = g ? g.pct : p.resto; if (pct > 0) { n++; s += num(m.monto) * pct / 100; }
+      }
+      return { s: round2(s), n };
+    };
+    const ps = ((state.cfg && state.cfg.puntos) || []).map((p) => ({ ...p, est: ganado(p) })), t = $('ptsTile'); t.hidden = !ps.length;
     if (!ps.length) { $('ptsList').replaceChildren(); return; }
-    const usd = (p) => p.dolares != null ? p.dolares : p.puntos != null && p.valor ? round2(p.puntos * p.valor) : null;
+    const usd = (p) => p.dolares != null ? round2(p.dolares + (p.est ? p.est.s : 0)) : p.puntos != null && p.valor ? round2(p.puntos * p.valor) : null;
     const con = ps.map(usd).filter((v) => v != null);
     $('tPts').textContent = con.length ? fmt(round2(con.reduce((a, v) => a + v, 0))) : '—';
     $('ptsList').replaceChildren(...ps.map((p) => {
       const v = usd(p), r = el('div', 'pr'), n = el('span', 'pn', p.nombre);
       const sub = [p.puntos != null ? p.puntos.toLocaleString('en-US', { maximumFractionDigits: 2 }) + ' ' + p.unidad : p.unidad];
-      if (p.fecha) sub.push('al ' + short(p.fecha));
+      if (p.fecha) sub.push((p.est ? fmt(p.dolares) + ' ' : '') + 'al ' + short(p.fecha));
       if (v == null) sub.push('falta cuánto vale');
       n.append(el('small', null, sub.join(' · ')));
+      if (p.est) n.append(el('small', null, p.est.n ? '+ ~' + fmt(p.est.s) + ' de ' + p.est.n + (p.est.n === 1 ? ' compra' : ' compras') + ' desde entonces' : 'Sin compras desde entonces'));
       r.append(n, el('span', 'v', v == null ? '—' : fmt(v))); return r; }));
   }
   function renderGas() {
@@ -3089,7 +3100,8 @@ html.discreto :is(.ptsl .v, .ptsl small) { filter: blur(7px); }
       previstos_aparte: (() => { try { const x = JSON.parse(c.previstos_aparte || '[]'); const d = /^\d{4}-\d{2}-\d{2}$/;
         return (Array.isArray(x) ? x : [x]).filter((f) => f && f.nombre && d.test(f.desde || '') && d.test(f.hasta || '')).map((f) => ({ nombre: String(f.nombre), monto: num(f.monto), clave: normNom(f.clave || f.nombre), desde: f.desde, hasta: f.hasta })).filter((f) => f.clave); } catch (e) { return []; } })(),
       puntos: (() => { try { const x = JSON.parse(c.puntos || '[]'); const n = (v) => (v == null || v === '' ? null : num(v));
-        return (Array.isArray(x) ? x : [x]).filter((p) => p && p.nombre).map((p) => ({ nombre: String(p.nombre), unidad: String(p.unidad || 'puntos'), puntos: n(p.puntos), valor: num(p.valor) > 0 ? num(p.valor) : null, dolares: n(p.dolares), fecha: /^\d{4}-\d{2}-\d{2}$/.test(p.fecha || '') ? p.fecha : '' })); } catch (e) { return []; } })(),
+        return (Array.isArray(x) ? x : [x]).filter((p) => p && p.nombre).map((p) => ({ nombre: String(p.nombre), unidad: String(p.unidad || 'puntos'), puntos: n(p.puntos), valor: num(p.valor) > 0 ? num(p.valor) : null, dolares: n(p.dolares), fecha: /^\d{4}-\d{2}-\d{2}$/.test(p.fecha || '') ? p.fecha : '',
+          medio: String(p.medio || ''), resto: num(p.resto), reglas: (Array.isArray(p.reglas) ? p.reglas : []).filter((g) => g && typeof g === 'object').map((g) => ({ pct: num(g.pct), categoria: String(g.categoria || ''), claves: (Array.isArray(g.claves) ? g.claves : []).map(normNom).filter(Boolean) })) })); } catch (e) { return []; } })(),
       gasolina: numTxt(c.gasolina_quincena), fijos_desde: String(c.fijos_desde || '').slice(0, 7),
       plan_deuda: c.plan_deuda || '',
       tarjetas: (() => { try { const x = JSON.parse(c.tarjetas || '{}'); return x && typeof x === 'object' ? x : {}; } catch (e) { return {}; } })(),
@@ -3288,7 +3300,7 @@ html.discreto :is(.ptsl .v, .ptsl small) { filter: blur(7px); }
     ocultar($('toast')); toastQ = null; clearTimeout(toastT);
   });
 
-  const VERSION = '2026-11-03.130';
+  const VERSION = '2026-11-03.131';
   $('ver').textContent = 'Versión ' + VERSION;
   (() => { try {
     const d = Math.min(3, Math.max(1, Math.round(window.devicePixelRatio || 1))), n = 160 * d;
