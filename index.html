@@ -20,7 +20,10 @@
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
 body { margin: 0; }
-[hidden] { display: none !important; }
+[hidden]:not(.saliendo) { display: none !important; }
+.saliendo, .saliendo * { pointer-events: none !important; }
+:where(.saliendo[hidden]) { display: block; }
+html.plg, html.plg * { overflow-anchor: none !important; }
 
 :root { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
 :root { --surface: #1b1a17; --surface-2: #23211d; --ink: #ece3d2; --muted: #9c917f; --line: #2e2b25;
@@ -697,7 +700,7 @@ html.discreto #cierre .cs b { filter: blur(7px); }
 #camino .cam-ver[aria-expanded="true"] i { transform: rotate(180deg); }
 #camino .cam-meses { margin-top: 12px; }
 .tile.ahc { cursor: pointer; }
-.tile.ahc:not(.abierta) #ahAdd, .tile.ahc:not(.abierta) > .libre { display: none; }
+.tile.ahc:not(.abierta):not(.saliendo) #ahAdd, .tile.ahc:not(.abierta):not(.saliendo) > .libre { display: none; }
 .ahver { padding: 0; border: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; }
 #gasVal { font-size: 22px; }
 .gasbox.neg #gasVal { color: var(--bad); }
@@ -1264,14 +1267,13 @@ html.discreto :is(.ptsl .v, .ptsl small) { filter: blur(7px); }
   };
   const gota = (() => {
     const sh = $('sheet'), g = $('gota'), dentro = sh.querySelector('.sheet-inner'), ico = $('fabx').firstElementChild, vv = window.visualViewport;
-    let t = 0, dir = 0, raf = 0, ult = 0, G = null;
+    let t = 0, dir = 0, raf = 0, ult = 0, G = null, cuad = false;
     const c01 = (v) => Math.min(1, Math.max(0, v)), o3 = (v) => 1 - (1 - c01(v)) ** 3, sm = (v) => { v = c01(v); return v * v * (3 - 2 * v); };
     const n = (v) => Math.round(v * 10) / 10, rgb = (c) => c.match(/[\d.]+/g).slice(0, 3).map(Number), VARS = ['--pb', '--fx', '--sube', '--mh'];
     const forma = (t, oy, cuerpo) => {
       const { W, H, fx, fy, r } = G, P = (x, y) => n(x) + ' ' + n(y - oy);
-      const v = o3((t - .1) / .9), e = 44 * o3(t / .3), w = r * 2 + e + (W - r * 2 - e) * v, h = r * 2 + e + (H - r * 2 - e) * v;
-      const yb = fy + r + (H - fy - r) * o3(t / .4) - 22 * Math.sin(Math.PI * c01((t - .08) / .8)) ** 2, yt = yb - h;
-      const k = sm((v - .6) / .4), rr = Math.min(w, h) / 2 * (1 - k) + 28 * k, cx = fx + (W / 2 - fx) * v, x1 = cx - w / 2, x2 = x1 + w, A = 'A' + n(rr) + ' ' + n(rr) + ' 0 0 1 ';
+      const hv = o3(t / .9), wv = hv, x1 = (fx - r) * (1 - wv), x2 = fx + r + (W - fx - r) * wv, yb = fy + r + (H - fy - r) * hv, yt = (fy - r) * (1 - hv);
+      const w = x2 - x1, rr = Math.min(28, w / 2, (yb - yt) / 2), cx = (x1 + x2) / 2, A = 'A' + n(rr) + ' ' + n(rr) + ' 0 0 1 ';
       const R = r + 8 * o3(t / .25), sn = Math.sin(1.75), cs = Math.cos(1.75), bx = R * sn, by = fy - R * cs, C = 'A' + n(R) + ' ' + n(R) + ' 0 1 1 ';
       let d = cuerpo ? 'M' + P(x1 + rr, yt) + 'H' + n(x2 - rr) + A + P(x2, yt + rr) + 'V' + n(yb - rr - oy) + A + P(x2 - rr, yb) + 'H' + n(x1 + rr) + A + P(x1, yb - rr) + 'V' + n(yt + rr - oy) + A + P(x1 + rr, yt) + 'Z' : '';
       d += 'M' + P(fx - R, fy) + C + P(fx + R, fy) + C + P(fx - R, fy) + 'Z';
@@ -1292,11 +1294,11 @@ html.discreto :is(.ptsl .v, .ptsl small) { filter: blur(7px); }
       G = { W: s.width, H: s.height, fx: cx - s.left, fy: s.height - 4 + r, r, de: rgb(getComputedStyle(fab).backgroundColor), a: rgb(cs.backgroundColor) };
     };
     const suelta = () => { cancelAnimationFrame(raf); raf = 0; dir = 0; sh.classList.remove('gotea'); [dentro, ico].forEach((x) => x.removeAttribute('style')); };
-    const reposo = () => { suelta(); t = 1; g.style.backgroundColor = 'rgb(' + G.a + ')'; g.style.clipPath = forma(1, G.H - 1, false); };
-    const fin = () => { suelta(); t = 0; G = null; g.removeAttribute('style'); VARS.forEach((p) => sh.style.removeProperty(p)); if (!sh.style.length) sh.removeAttribute('style'); sh.dataset.desde = ''; };
-    const pinta = () => { const c = sm((t - .04) / .3), k = sm((t - .55) / .45);
-      g.style.clipPath = forma(t, 0, true); g.style.backgroundColor = 'rgb(' + G.de.map((v, i) => Math.round(v + (G.a[i] - v) * c)) + ')';
-      dentro.style.opacity = Math.round(k * 1000) / 1000; dentro.style.transform = 'translateY(' + n((1 - k) * 10) + 'px)'; ico.style.rotate = n(45 * o3(t / .6)) + 'deg'; };
+    const reposo = () => { suelta(); t = 1; cuad = false; g.style.backgroundColor = 'rgb(' + G.a + ')'; g.style.clipPath = forma(1, G.H - 1, false); };
+    const fin = () => { suelta(); t = 0; cuad = false; G = null; g.removeAttribute('style'); VARS.forEach((p) => sh.style.removeProperty(p)); if (!sh.style.length) sh.removeAttribute('style'); sh.dataset.desde = ''; };
+    const pinta = () => { const T = cuad ? t * t : t, k = sm((T - .38) / .47);
+      g.style.clipPath = forma(T, 0, true); g.style.backgroundColor = 'rgb(' + G.a + ')';
+      dentro.style.opacity = Math.round(k * 1000) / 1000; dentro.style.transform = 'translateY(' + n((1 - k) * 10) + 'px)'; ico.style.rotate = n(45 * o3(T / .6)) + 'deg'; };
     const paso = (ts) => { raf = 0; if (ult) t = c01(t + dir * (ts - ult) / (dir > 0 ? 420 : 300)); ult = ts;
       if (dir > 0 && t >= 1) return reposo();
       if (dir < 0 && t <= 0) { salidas.delete(sh); sh.classList.remove('an-sale'); sh.hidden = true; return fin(); }
@@ -1304,8 +1306,8 @@ html.discreto :is(.ptsl .v, .ptsl small) { filter: blur(7px); }
     const va = (abre) => {
       if (sh.dataset.desde !== 'fab') return false;
       if (!MOV()) { if (abre) { coloca(); reposo(); } return false; }
-      if (abre) { if (!G) coloca(); }
-      else { G.H = sh.getBoundingClientRect().height; G.fy = G.H - 4 + G.r; salidas.set(sh, 0); sh.classList.add('an-sale'); }
+      if (abre) { if (!G) coloca(); if (cuad) { t *= t; cuad = false; } }
+      else { G.H = sh.getBoundingClientRect().height; G.fy = G.H - 4 + G.r; salidas.set(sh, 0); sh.classList.add('an-sale'); if (t >= 1) cuad = true; }
       sh.classList.add('gotea'); dir = abre ? 1 : -1; pinta(); if (!raf) { ult = 0; raf = requestAnimationFrame(paso); }
       clearTimeout(va.t); va.t = setTimeout(() => { if (dir > 0) reposo(); else if (dir < 0) { salidas.delete(sh); sh.classList.remove('an-sale'); sh.hidden = true; fin(); } }, (abre ? 420 : 300) + 250);
       return true;
@@ -1328,10 +1330,8 @@ html.discreto :is(.ptsl .v, .ptsl small) { filter: blur(7px); }
     const n = (v) => Math.round(v * 10) / 10, rgb = (c) => c.match(/[\d.]+/g).slice(0, 3).map(Number);
     const forma = (t, cuerpo) => {
       const { W, H, fx, fy, r, E } = G, P = (x, y) => n(x) + ' ' + n(y + E);
-      const v = o3((t - .1) / .9), e = 44 * o3(t / .3), h = r * 2 + e + (H - r * 2 - e) * v;
-      const yt = (fy - r) * (1 - o3(t / .4)) + 22 * Math.sin(Math.PI * c01((t - .08) / .8)) ** 2, yb = yt + h;
-      const x2 = fx + r + (W - fx - r) * o3(t / .3), x1 = Math.max(0, (fx - r - e) * (1 - o3((t - .1) / .6))), w = x2 - x1;
-      const k = sm((v - .6) / .4), rr = Math.min(w, h) / 2 * (1 - k) + Math.min(28, w / 2, h / 2) * k, A = 'A' + n(rr) + ' ' + n(rr) + ' 0 0 1 ';
+      const hv = o3(t / .9), wv = hv, yt = (fy - r) * (1 - hv), yb = fy + r + (H - fy - r) * hv;
+      const x1 = (fx - r) * (1 - wv), x2 = fx + r + (W - fx - r) * wv, w = x2 - x1, rr = Math.min(28, w / 2, (yb - yt) / 2), A = 'A' + n(rr) + ' ' + n(rr) + ' 0 0 1 ';
       const R = r + 8 * o3(t / .25), C = 'A' + n(R) + ' ' + n(R) + ' 0 1 1 ';
       let d = cuerpo ? 'M' + P(x1 + rr, yt) + 'L' + P(x2 - rr, yt) + A + P(x2, yt + rr) + 'L' + P(x2, yb - rr) + A + P(x2 - rr, yb) + 'L' + P(x1 + rr, yb) + A + P(x1, yb - rr) + 'L' + P(x1, yt + rr) + A + P(x1 + rr, yt) + 'Z' : '';
       d += 'M' + P(fx - R, fy) + C + P(fx + R, fy) + C + P(fx - R, fy) + 'Z';
@@ -1363,8 +1363,8 @@ html.discreto :is(.ptsl .v, .ptsl small) { filter: blur(7px); }
       g.style.clipPath = ''; g.style.backgroundColor = ''; ini.textContent = $('avatarIni').hidden ? '' : $('avatarIni').textContent;
       ans = [
         g.animate({ clipPath: Array.from({ length: N + 1 }, (_, i) => forma(i / N, true)) }, op),
-        g.animate([{ backgroundColor: de }, { backgroundColor: de, offset: .04, easing: S }, { backgroundColor: a, offset: .34 }, { backgroundColor: a }], op),
-        dentro.animate([{ opacity: 0, transform: 'translateY(-10px)' }, { opacity: 0, transform: 'translateY(-10px)', offset: .55, easing: S }, { opacity: 1, transform: 'translateY(0)' }], op),
+        g.animate([{ backgroundColor: a }, { backgroundColor: a }], op),
+        dentro.animate([{ opacity: 0, transform: 'translateY(-10px)' }, { opacity: 0, transform: 'translateY(-10px)', offset: .38, easing: S }, { opacity: 1, transform: 'translateY(0)', offset: .85 }, { opacity: 1, transform: 'translateY(0)' }], op),
         g.animate([{ opacity: 0 }, { opacity: 1, offset: .08 }, { opacity: 1 }], op),
         bx.animate([{ opacity: 0 }, { opacity: 1, offset: .08 }, { opacity: 1 }], op),
         ini.animate([{ opacity: 1 }, { opacity: 1, offset: .1 }, { opacity: 0, offset: .34 }, { opacity: 0 }], op),
@@ -1378,7 +1378,7 @@ html.discreto :is(.ptsl .v, .ptsl small) { filter: blur(7px); }
       abre = v;
       if (v) { if (!G) coloca(); }
       else { if (!G) coloca(); if (!ans.length) G.H = sh.getBoundingClientRect().height; salidas.set(sh, 0); sh.classList.add('an-sale'); }
-      if (!ans.length) { arma(); if (!v) ans.forEach((x) => { x.currentTime = D; }); }
+      if (!ans.length) { arma(); if (!v) ans.forEach((x) => { x.currentTime = D; x.effect.updateTiming({ easing: 'cubic-bezier(.11, 0, .5, 0)' }); }); }
       const vel = v ? 1 : -D / 300, ya = +ans[0].currentTime || 0;
       ans.forEach((x) => { x.playbackRate = vel; if (x.playState !== 'running') x.play(); });
       clearTimeout(tm); tm = setTimeout(llega, (v ? D - ya : ya * 300 / D) + 150);
@@ -1506,7 +1506,6 @@ html.discreto :is(.ptsl .v, .ptsl small) { filter: blur(7px); }
       z.addEventListener('pointerup', end); z.addEventListener('pointercancel', end); });
   })();
   $('fab').addEventListener('click', () => openSheet(null, true));
-  const PLIEGA = ['#camino .cam-ver', '#debts .dcero', '#pagos .masad', '#hist .banda', '#ahTile', '#ajAdd', '#ajClose'];
   let sv = null;
   const svFin = () => { if (!sv) return; const s = sv; sv = null; s.todos.forEach((a) => a.cancel()); s.k.style.minHeight = ''; };
   const plegar = (pre) => {
@@ -1530,14 +1529,92 @@ html.discreto :is(.ptsl .v, .ptsl small) { filter: blur(7px); }
     const an = todos[0]; sv = { an, todos, s, k, sel: pre.sel, i: pre.i };
     an.finished.then(() => { if (sv && sv.an === an) svFin(); }, () => {}); setTimeout(() => { if (sv && sv.an === an) svFin(); }, op.duration + 150);
   };
+  const PLIEGA = [
+    { q: '#camino .cam-ver', z: '#camino', g: '#camino .cam-meses', flecha: '#camino .cam-ver i' },
+    { q: '#debts .dcero', z: '#debts', filas: '.dcero' },
+    { q: '#pagos .masad', z: '#pagos', filas: '.masad' },
+    { q: '#hist .banda', z: '#hist', filas: '.banda' },
+    { q: '#ahTile', z: '#ahTile', g: '#ahTile > .libre', sal: '#ahTile', fx: '#ahAdd' },
+    { q: '#ajAdd, #ajClose', g: '#ajForm' },
+    { q: '#ahAdd, #ahOut, #ahClose', g: '#ahForm' },
+  ];
+  const PL_EASE = 'cubic-bezier(.2, 0, 0, 1)';
+  let pl = null;
+  const plCierra = (s) => { if (!s || s.hecho) return; s.hecho = true; if (pl === s) pl = null; clearTimeout(s.tm); cancelAnimationFrame(s.raf);
+    s.todos.forEach((a) => a.cancel()); s.fant.forEach((x) => x.remove()); s.sal.forEach((x) => x.classList.remove('saliendo')); if (!pl) document.documentElement.classList.remove('plg'); };
+  const plFin = () => plCierra(pl);
+  const plVis = (x) => !!x && x.isConnected && x.getClientRects().length > 0;
+  const plTras = (b, alto) => { const out = []; for (let x = b && b.nextElementSibling; x && !x.matches(alto); x = x.nextElementSibling) if (plVis(x)) out.push(x); return out; };
+  const plAnc = (...xs) => { const s = new Set(); xs.forEach((x) => { for (let e = x && x.isConnected ? x.parentElement : null; e && e !== document.body; e = e.parentElement) s.add(e); }); return s; };
+  const plMapa = (sy, anc) => { const m = new Map(), ve = (raiz) => { for (const e of raiz.children) { if (e.classList.contains('top')) continue; const cs = getComputedStyle(e), d = cs.display; if (d === 'none' || cs.position === 'fixed' || cs.position === 'sticky') continue;
+    if (d === 'contents' || anc.has(e)) ve(e); else m.set(e, e.getBoundingClientRect().top + sy); } }; ve($('app')); return m; };
+  const plIns = (y, r) => 'inset(0 0 ' + Math.max(0, y).toFixed(1) + 'px 0 round ' + r + ')';
+  const pliega = (pre) => {
+    void document.documentElement.offsetHeight;
+    const c = pre.c, sy = scrollY, z = c.z ? document.querySelector(c.z) : null, alto = innerHeight;
+    let grupo = [], abre = false, cierra = false, b2 = null;
+    if (c.filas) {
+      b2 = document.querySelectorAll(c.q)[pre.i] || null; const nuevas = b2 ? plTras(b2, c.filas) : [];
+      abre = nuevas.length > 0 && !pre.viejas.length; cierra = !!b2 && !nuevas.length && pre.viejas.length > 0; grupo = abre ? nuevas : cierra ? pre.viejas : [];
+    } else { const g = document.querySelector(c.g), v = plVis(g); abre = v && !pre.gVis; cierra = !!g && !v && pre.gVis; if (abre || cierra) grupo = [g]; }
+    const s = { c, i: pre.i, todos: [], fant: [], sal: [], f0: 0, f1: 0 }, todos = s.todos;
+    const arranca = (dur) => { if (pl && pl !== s) plCierra(pl); pl = s; if (!todos.length) { plCierra(s); document.documentElement.classList.remove('plg'); return; } s.an = todos[0];
+      if (s.rueda) { scrollTo(0, s.rueda[0]); const r = () => { if (pl !== s) return; const p = s.an.effect.getComputedTiming().progress; scrollTo(0, s.rueda[0] + (s.rueda[1] - s.rueda[0]) * (p == null ? 1 : p)); s.raf = requestAnimationFrame(r); }; s.raf = requestAnimationFrame(r); }
+      s.an.finished.then(() => plCierra(s), () => {}); s.tm = setTimeout(() => plCierra(s), dur + 150); };
+    if (!abre && !cierra) {
+      const op = { duration: 300, easing: PL_EASE }; s.c = null;
+      plMapa(sy, pre.anc).forEach((y, x) => { if (!pre.cs.has(x)) return; const d = pre.cs.get(x) - y, v = y - sy; if (Math.abs(d) > .5 && v + x.offsetHeight + Math.min(d, 0) > 0 && v + Math.max(d, 0) < alto) todos.push(x.animate({ transform: ['translateY(' + d + 'px)', 'none'] }, op)); });
+      arranca(300); return;
+    }
+    const anc = plAnc(b2, ...grupo, c.g && document.querySelector(c.g)), zc = z ? z.offsetHeight : 0, cerrado = cierra ? plMapa(sy, anc) : pre.cs, dy = cierra && pre.sy - sy > .5 ? pre.sy - sy : 0;
+    if (dy) s.rueda = [pre.sy, sy];
+    if (cierra) {
+      if (c.filas) { b2.after(...grupo); grupo.forEach((x) => { x.inert = true; x.setAttribute('aria-hidden', 'true'); x.getAnimations({ subtree: true }).forEach((a) => a.cancel()); }); s.fant = grupo; }
+      else { const e = c.sal ? document.querySelector(c.sal) : grupo[0]; e.classList.add('saliendo'); s.sal = [e]; }
+    } else grupo.forEach((g) => g.getAnimations().forEach((a) => { if (a.animationName === 'an-drop') a.cancel(); }));
+    const exp = plMapa(sy, anc), r = grupo.map((g) => { const q = g.getBoundingClientRect(); return { g, t: q.top + sy, b: q.bottom + sy }; });
+    const G0 = Math.min(...r.map((x) => x.t)), G1 = Math.max(...r.map((x) => x.b)), ult = grupo[grupo.length - 1];
+    const baja = (x, y) => { if (grupo.some((g) => g === x || g.contains(x))) return 0; if (cerrado.has(x)) return y - cerrado.get(x);
+      const p = ult.compareDocumentPosition(x); return z && z.contains(x) && (p & 4) && !(p & 16) ? null : 0; };
+    let d = z ? Math.abs(z.offsetHeight - (cierra ? zc : pre.z0)) : 0;
+    if (!z) exp.forEach((y, x) => { d = Math.max(d, baja(x, y) || 0); });
+    if (!(d > .5)) d = G1 - G0;
+    const f0 = pre.f == null ? (abre ? 0 : d) : Math.min(d, Math.max(0, pre.f)), f1 = abre ? d : 0;
+    if (!(d > .5) || Math.abs(f1 - f0) < .5) { arranca(0); return; }
+    s.f0 = f0; s.f1 = f1;
+    const dur = Math.round((abre ? 380 : 300) * Math.max(.5, Math.abs(f1 - f0) / d)), op = { duration: dur, easing: PL_EASE, fill: 'both' };
+    if (z) { const rz = getComputedStyle(z).borderRadius; todos.push(z.animate({ clipPath: [plIns(d - f0, rz), plIns(d - f1, rz)] }, op)); }
+    const F0 = G1 - d + f0, F1 = G1 - d + f1;
+    r.forEach(({ g, t: y0, b: y1 }) => {
+      if (y1 - sy < 0 || y0 - sy - dy > alto) return;
+      const h = y1 - y0, rg = getComputedStyle(g).borderRadius, tapa = (p) => Math.min(h, Math.max(0, y1 - (F0 + (F1 - F0) * p))), ps = [0, 1];
+      [y0, y1].forEach((y) => { const p = (y - F0) / (F1 - F0); if (p > 0 && p < 1) ps.push(p); }); ps.sort((a, b) => a - b);
+      todos.push(g.animate(ps.map((p) => ({ offset: p, clipPath: plIns(tapa(p), rg) })), op));
+    });
+    exp.forEach((y, x) => {
+      const v0 = baja(x, y), m = v0 == null ? -d : -v0; if (m > -.5) return;
+      const a0 = m * (d - f0) / d, a1 = m * (d - f1) / d, v = y - sy;
+      if (v + x.offsetHeight + Math.max(a0, a1) < 0 || v - dy + Math.min(a0, a1) > alto) return;
+      todos.push(x.animate({ transform: ['translateY(' + a0 + 'px)', 'translateY(' + a1 + 'px)'] }, op));
+    });
+    if (c.fx) { const x = document.querySelector(c.fx); if (plVis(x)) todos.push(x.animate({ opacity: [f0 / d, f1 / d] }, op)); }
+    if (c.flecha) { const x = document.querySelector(c.flecha); if (plVis(x)) todos.push(x.animate({ transform: ['rotate(' + 180 * f0 / d + 'deg)', 'rotate(' + 180 * f1 / d + 'deg)'] }, op)); }
+    if (abre && f0 === 0) { let k = 0; (c.filas ? grupo : grupo.flatMap((g) => [...g.children])).forEach((x) => { const q = x.getBoundingClientRect(); if (q.bottom < 0 || q.top > alto || !q.height) return;
+      x.animate({ opacity: [0, 1] }, { duration: 220, delay: 40 + Math.min(k++, 7) * 20, easing: PL_EASE, fill: 'backwards' }); }); }
+    arranca(dur);
+  };
   document.addEventListener('click', (e) => {
-    const b = e.target.closest && e.target.closest(PLIEGA.join(', ')); if (!b || !MOV()) return;
+    const b = e.target.closest && e.target.closest(PLIEGA.map((c) => c.q).join(', ')); if (!b || !MOV()) return;
     if (b.id === 'ahTile' && e.target.closest('button:not(#ahVer)')) return;
-    const sel = PLIEGA.find((q) => b.matches(q)), i = [...document.querySelectorAll(sel)].indexOf(b); let o = 0;
-    if (sv) { const p = sv.an.effect.getComputedTiming().progress; if (sv.sel === sel && sv.i === i) o = sv.s * (1 - (p == null ? 1 : p)); svFin(); }
-    const cad = []; for (let x = b; x && x !== $('app'); x = x.parentElement) cad.push([x, x.offsetHeight]);
-    const pre = { sel, i, o, cad, y: b.getBoundingClientRect().bottom };
-    requestAnimationFrame(() => plegar(pre));
+    const c = PLIEGA.find((x) => b.matches(x.q)), i = c.filas ? [...document.querySelectorAll(c.q)].indexOf(b) : 0;
+    let f = null;
+    if (pl && pl.c === c && pl.i === i && pl.an) { const p = pl.an.effect.getComputedTiming().progress; f = pl.f0 + (pl.f1 - pl.f0) * (p == null ? 1 : p); }
+    plFin();
+    const z = c.z ? document.querySelector(c.z) : null;
+    document.documentElement.classList.add('plg');
+    const anc = plAnc(b, c.g && document.querySelector(c.g));
+    const pre = { c, i, f, sy: scrollY, anc, cs: plMapa(scrollY, anc), z0: z ? z.offsetHeight : 0, viejas: c.filas ? plTras(b, c.filas) : [], gVis: c.g ? plVis(document.querySelector(c.g)) : false };
+    requestAnimationFrame(() => pliega(pre));
   }, true);
   let devDe = null;
   const devPreview = () => {
@@ -3326,7 +3403,7 @@ html.discreto :is(.ptsl .v, .ptsl small) { filter: blur(7px); }
     ocultar($('toast')); toastQ = null; clearTimeout(toastT);
   });
 
-  const VERSION = '2026-11-03.133';
+  const VERSION = '2026-11-03.134';
   $('ver').textContent = 'Versión ' + VERSION;
   (() => { try {
     const d = Math.min(3, Math.max(1, Math.round(window.devicePixelRatio || 1))), n = 160 * d;
