@@ -938,6 +938,7 @@ html.discreto .debenl .v { filter: blur(7px); }
       <div class="pvbox" id="pvBox" hidden>
         <div class="pvrow"><span class="lbl">Previstos</span><b id="pvVal">—</b></div>
         <span class="libre" id="pvSub"></span>
+        <span class="libre" id="pvAparte" hidden></span>
       </div>
     </div>
   </section>
@@ -1990,9 +1991,15 @@ html.discreto .debenl .v { filter: blur(7px); }
     const cfg = state.cfg || {}, monto = num(cfg.previstos), desde = cfg.previstos_desde;
     if (!(monto > 0) || !desde) return null;
     const q = [...diasCobrados().keys()].filter((dia) => dia >= desde).length;
-    const usado = state.movs.filter((m) => m.tipo === 'gasto' && m.categoria === 'previsto' && m.fecha >= desde).reduce((a, m) => a + num(m.monto), 0)
-      - state.movs.filter((m) => esDev(m) && m.categoria === 'previsto' && fechaDev(m) >= desde).reduce((a, m) => a + num(m.monto), 0);
-    return { monto, desde, q, usado: round2(usado), saldo: round2(q * monto - usado), empezo: today() >= desde };
+    const fondos = (cfg.previstos_aparte || []).map((f) => ({ ...f, usado: 0 })), deFondo = new Map();
+    for (const m of state.movs) if (m.tipo === 'gasto' && m.categoria === 'previsto') {
+      const n = normNom(m.nota), f = fondos.find((x) => m.fecha >= x.desde && m.fecha <= x.hasta && n.includes(x.clave));
+      if (f) { deFondo.set(m.id, f); f.usado += num(m.monto); }
+    }
+    for (const d of state.movs) if (esDev(d) && d.categoria === 'previsto' && deFondo.has(d.a)) deFondo.get(d.a).usado -= num(d.monto);
+    const usado = state.movs.filter((m) => m.tipo === 'gasto' && m.categoria === 'previsto' && m.fecha >= desde && !deFondo.has(m.id)).reduce((a, m) => a + num(m.monto), 0)
+      - state.movs.filter((m) => esDev(m) && m.categoria === 'previsto' && fechaDev(m) >= desde && !deFondo.has(m.a)).reduce((a, m) => a + num(m.monto), 0);
+    return { monto, desde, q, usado: round2(usado), saldo: round2(q * monto - usado), empezo: today() >= desde, fondos: fondos.map((f) => ({ ...f, usado: round2(f.usado) })) };
   }
   function renderPrevistos() {
     const p = previstos(), box = $('pvBox'); box.hidden = !p; if (!p) return;
@@ -2002,6 +2009,11 @@ html.discreto .debenl .v { filter: blur(7px); }
     if (!p.empezo) sub.replaceChildren(document.createTextNode('+' + fmt0(p.monto) + ' cada quincena desde el ' + short(p.desde) + ' · hasta entonces sale de tu cuenta'));
     else sub.replaceChildren(document.createTextNode('Llevas '), el('b', null, fmt0(p.q * p.monto)), document.createTextNode(' apartados'),
       document.createTextNode(p.usado > 0 ? ' · usaste ' : ' · +' + fmt0(p.monto) + ' cada quincena'), ...(p.usado > 0 ? [el('b', null, fmt(p.usado))] : []));
+    const hoy = today(), vivos = p.fondos.filter((f) => hoy >= f.desde && hoy <= f.hasta), ap = $('pvAparte');
+    ap.hidden = !vivos.length;
+    ap.replaceChildren(...vivos.flatMap((f, i) => [...(i ? [document.createTextNode(' · ')] : []), document.createTextNode(f.nombre + ' va aparte: '), el('b', null, fmt(f.usado)),
+      ...(f.monto > 0 ? [document.createTextNode(' de '), el('b', null, fmt0(f.monto))] : []),
+      ...(f.monto > 0 && f.usado > f.monto ? [document.createTextNode(' · te pasaste '), el('b', null, fmt(f.usado - f.monto))] : [])]));
   }
   { const tAh = $('ahAdd')?.closest('.tile'); if (tAh) tAh.after($('ajForm'), $('ahForm')); }
   function renderCamino(c) {
@@ -3041,7 +3053,10 @@ html.discreto .debenl .v { filter: blur(7px); }
     const c = d.config || {};
     state.cfg = {
       base_fecha: c.base_fecha, cuenta_base: numTxt(c.cuenta_base), limite_semana: numTxt(c.limite_semana),
-      ingreso_quincena: numTxt(c.ingreso_quincena), varios: numTxt(c.varios_quincena), previstos: numTxt(c.previstos_quincena), previstos_desde: String(c.previstos_desde || '').slice(0, 10), gasolina: numTxt(c.gasolina_quincena), fijos_desde: String(c.fijos_desde || '').slice(0, 7),
+      ingreso_quincena: numTxt(c.ingreso_quincena), varios: numTxt(c.varios_quincena), previstos: numTxt(c.previstos_quincena), previstos_desde: String(c.previstos_desde || '').slice(0, 10),
+      previstos_aparte: (() => { try { const x = JSON.parse(c.previstos_aparte || '[]'); const d = /^\d{4}-\d{2}-\d{2}$/;
+        return (Array.isArray(x) ? x : [x]).filter((f) => f && f.nombre && d.test(f.desde || '') && d.test(f.hasta || '')).map((f) => ({ nombre: String(f.nombre), monto: num(f.monto), clave: normNom(f.clave || f.nombre), desde: f.desde, hasta: f.hasta })).filter((f) => f.clave); } catch (e) { return []; } })(),
+      gasolina: numTxt(c.gasolina_quincena), fijos_desde: String(c.fijos_desde || '').slice(0, 7),
       plan_deuda: c.plan_deuda || '',
       tarjetas: (() => { try { const x = JSON.parse(c.tarjetas || '{}'); return x && typeof x === 'object' ? x : {}; } catch (e) { return {}; } })(),
       pagos_sms: (() => { try { const x = JSON.parse(c.pagos_sms || '{}'); return x && typeof x === 'object' ? x : {}; } catch (e) { return {}; } })(),
@@ -3239,7 +3254,7 @@ html.discreto .debenl .v { filter: blur(7px); }
     ocultar($('toast')); toastQ = null; clearTimeout(toastT);
   });
 
-  const VERSION = '2026-11-03.128';
+  const VERSION = '2026-11-03.129';
   $('ver').textContent = 'Versión ' + VERSION;
   (() => { try {
     const d = Math.min(3, Math.max(1, Math.round(window.devicePixelRatio || 1))), n = 160 * d;
