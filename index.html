@@ -887,6 +887,19 @@ html.discreto :is(.ptsl .v, .ptsl small) { filter: blur(7px); }
 :root[data-paleta="tinta"] #ptsTile .ptsl :is(.dl, .ct) { color: color-mix(in srgb, var(--ink) 55%, transparent) !important; }
 :root[data-paleta="tinta"] #ptsTile .ptsl .pr { border-top: 1px solid rgba(255, 255, 255, .08); }
 :root[data-paleta="tinta"] #ptsTile .ptsl .pr:first-child { border-top: 0; }
+.ptsl .pdet { width: 100%; margin: 0; border-width: 1px 0 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.ptsl .pdet i { display: inline-block; width: 9px; height: 5px; margin: 0 2px 2px 7px; background: currentColor; clip-path: polygon(0 0, 100% 0, 50% 100%); }
+.ptsl .pdet[aria-expanded="true"] i { transform: rotate(180deg); }
+.ptsl .pdl { padding: 2px 0 8px; }
+.ptsl .pdl:not(.abierta):not(.saliendo) { display: none; }
+.ptsl .pdr { display: grid; grid-template-columns: 44px minmax(0, 1fr) 30px 48px; gap: 8px; align-items: baseline; padding: 6px 0; font-size: 13px; font-feature-settings: "tnum"; }
+.ptsl .pdr > span { color: var(--muted); white-space: nowrap; }
+.ptsl .pdr .pdn { color: var(--ink); overflow: hidden; text-overflow: ellipsis; }
+.ptsl .pdr .pdp, .ptsl .pdr .v { text-align: right; }
+.ptsl .pdr .v { font-size: 13px; }
+#ptsTile .ptsl .pdr .v :is(.dl, .ct) { font-size: 1em; }
+.ptsl .pdr.no .pdn { color: var(--muted); }
+.ptsl .pdh { padding: 12px 0 4px; font-size: 12.5px; color: var(--muted); }
 </style>
 </head>
 <body data-tab="inicio">
@@ -1574,6 +1587,7 @@ html.discreto :is(.ptsl .v, .ptsl small) { filter: blur(7px); }
   };
   const PLIEGA = [
     { q: '#wMore', z: '#hero', g: '#wList' },
+    { q: '#ptsList :is(.pdet, .pdl)', z: '#ptsTile', g: '#ptsList .pdl', gz: '#ptsList', flecha: '#ptsList .pdet i' },
     { q: '#ptsTile', z: '#ptsTile', g: '#ptsList', sal: '#ptsTile' },
     { q: '#camino .cam-ver', z: '#camino', g: '#camino .cam-meses', flecha: '#camino .cam-ver i' },
     { q: '#debts .dcero', z: '#debts', filas: '.dcero' },
@@ -1626,7 +1640,7 @@ html.discreto :is(.ptsl .v, .ptsl small) { filter: blur(7px); }
       if (c.filas) { b2.after(...grupo); grupo.forEach((x) => { x.inert = true; x.setAttribute('aria-hidden', 'true'); x.getAnimations({ subtree: true }).forEach((a) => a.cancel()); }); s.fant = grupo; }
       else { const e = c.sal ? document.querySelector(c.sal) : grupo[0]; e.classList.add('saliendo'); s.sal = [e]; }
     } else grupo.forEach((g) => g.getAnimations().forEach((a) => { if (a.animationName === 'an-drop') a.cancel(); }));
-    const exp = plMapa(sy, anc), G1 = Math.max(...grupo.map((g) => g.getBoundingClientRect().bottom + sy)), ult = grupo[grupo.length - 1], enGrupo = (x) => grupo.some((g) => g === x || g.contains(x));
+    const exp = plMapa(sy, anc), G1 = Math.max(...(c.gz ? [document.querySelector(c.gz)] : grupo).map((g) => g.getBoundingClientRect().bottom + sy)), ult = grupo[grupo.length - 1], enGrupo = (x) => grupo.some((g) => g === x || g.contains(x));
     const qs = c.filas ? [...document.querySelectorAll(c.q)] : [], qd = qs.length === pre.qs.length ? qs.map((q, k) => pre.qs[k] - q.getBoundingClientRect().top - sy) : [];
     const antes = (x) => { if (pre.cs.has(x)) return pre.cs.get(x) - exp.get(x); if (!z || !z.contains(x)) return 0;
       let k = -1; if (c.filas) for (let j = 0; j < qs.length && (qs[j] === x || qs[j].compareDocumentPosition(x) & 4); j++) k = j;
@@ -1640,7 +1654,7 @@ html.discreto :is(.ptsl .v, .ptsl small) { filter: blur(7px); }
     if (!(d > .5) || Math.abs(f1 - f0) < .5) { arranca(0); return; }
     s.f0 = f0; s.f1 = f1;
     const dur = Math.round((abre ? 340 : 230) * Math.max(.45, Math.abs(f1 - f0) / d)), paso = s.paso = abre ? bote(Math.abs(f1 - f0)) : null, op = { duration: dur, easing: abre ? 'linear' : RES, fill: 'both' }, pasos = (fn) => (paso || [0, 1]).map(fn), ty = (a, b, tope) => ({ transform: pasos((v) => 'translateY(' + Math.round((a + (b - a) * (tope ? Math.min(1, v) : v)) * 100) / 100 + 'px)') });
-    const zz = z || grupo[0], gz = z && !c.filas && !/, 0\)$|transparent/.test(getComputedStyle(grupo[0]).backgroundColor) ? grupo[0] : null, mueve = [];
+    const zz = z || grupo[0], gz = c.gz ? document.querySelector(c.gz) : z && !c.filas && !/, 0\)$|transparent/.test(getComputedStyle(grupo[0]).backgroundColor) ? grupo[0] : null, mueve = [];
     if (dy) todos.push($('app').animate(ty(-dy, 0), op));
     pos.forEach(([ac, ab], x) => {
       const m = ac == null ? -d : ac, a0 = m + (ab - m) * f0 / d, a1 = m + (ab - m) * f1 / d, v = exp.get(x) - sy; if (Math.abs(a0) < .5 && Math.abs(a1) < .5) return;
@@ -2491,30 +2505,40 @@ html.discreto :is(.ptsl .v, .ptsl small) { filter: blur(7px); }
       });
       r.append(q, el('span', 'v', fmt(p.queda)), b); return r; }));
   }
+  let ptsDet = false;
+  const ponDet = () => { const b = document.querySelector('#ptsList .pdet'), l = document.querySelector('#ptsList .pdl'); if (!b || !l) return; b.setAttribute('aria-expanded', String(ptsDet)); l.classList.toggle('abierta', ptsDet); };
   function renderPuntos() {
     const ganado = (p) => {
       if (!p.medio || !p.fecha || p.dolares == null) return null;
-      let s = 0, n = 0;
+      let s = 0, n = 0; const l = [];
       for (const m of state.movs) {
         if (m.tipo !== 'gasto' || m.medio !== p.medio || !(m.fecha > p.fecha)) continue;
         const tx = normNom(m.nota), g = p.reglas.find((x) => (x.categoria && m.categoria === x.categoria) || x.claves.some((k) => tx.includes(k)));
-        const pct = g ? g.pct : p.resto; if (pct > 0) { n++; s += num(m.monto) * pct / 100; }
+        const pct = g ? g.pct : p.resto, v = num(m.monto) * pct / 100; if (pct > 0) { n++; s += v; } l.push({ m, pct, v });
       }
-      return { s: round2(s), n };
+      return { s: round2(s), n, l: l.sort((a, b) => (b.m.fecha || '').localeCompare(a.m.fecha || '')) };
     };
     const ps = ((state.cfg && state.cfg.puntos) || []).map((p) => ({ ...p, est: ganado(p) })), t = $('ptsTile'); t.hidden = !ps.length;
     if (!ps.length) { $('ptsList').replaceChildren(); return; }
     const usd = (p) => p.dolares != null ? round2(p.dolares + (p.est ? p.est.s : 0)) : p.puntos != null && p.valor ? round2(p.puntos * p.valor) : null;
     const con = ps.map(usd).filter((v) => v != null);
     $('tPts').textContent = con.length ? fmt(round2(con.reduce((a, v) => a + v, 0))) : '—';
-    $('ptsList').replaceChildren(...ps.map((p) => {
-      const v = usd(p), r = el('div', 'pr'), n = el('span', 'pn', p.nombre);
+    const conDet = ps.find((p) => p.est && p.est.l.length);
+    const fila = (x) => { const r = el('div', 'pdr' + (x.pct > 0 ? '' : ' no'));
+      r.append(el('span', null, short(x.m.fecha)), el('span', 'pdn', x.m.nota || desc(x.m).what), el('span', 'pdp', x.pct + ' %'), el('span', 'v', x.pct > 0 ? fmt(round2(x.v)) : '—')); return r; };
+    $('ptsList').replaceChildren(...ps.flatMap((p) => {
+      const v = usd(p), dt = p === conDet, r = el(dt ? 'button' : 'div', dt ? 'pr pdet' : 'pr'), n = el('span', 'pn', p.nombre);
       const sub = [p.puntos != null ? p.puntos.toLocaleString('en-US', { maximumFractionDigits: 2 }) + ' ' + p.unidad : p.unidad];
       if (p.fecha) sub.push((p.est ? fmt(p.dolares) + ' ' : '') + 'al ' + short(p.fecha));
       if (v == null) sub.push('falta cuánto vale');
       n.append(el('small', null, sub.join(' · ')));
       if (p.est) n.append(el('small', null, p.est.n ? '+ ~' + fmt(p.est.s) + ' de ' + p.est.n + (p.est.n === 1 ? ' compra' : ' compras') + ' desde entonces' : 'Sin compras desde entonces'));
-      r.append(n, el('span', 'v', v == null ? '—' : fmt(v))); return r; }));
+      r.append(n, el('span', 'v', v == null ? '—' : fmt(v))); if (!dt) return [r];
+      r.type = 'button'; r.setAttribute('aria-controls', 'ptsDetL'); const fl = el('i'); fl.setAttribute('aria-hidden', 'true'); n.lastChild.append(fl);
+      const d = el('div', 'pdl'), si = p.est.l.filter((x) => x.pct > 0), no = p.est.l.filter((x) => !(x.pct > 0)); d.id = 'ptsDetL';
+      d.append(...si.map(fila)); if (no.length) d.append(el('div', 'pdh', 'No generan'), ...no.map(fila));
+      return [r, d]; }));
+    ponDet();
   }
   function renderGas() {
     const cfg = state.cfg, box = $('gasBox'); if (!cfg) return;
@@ -2820,7 +2844,7 @@ html.discreto :is(.ptsl .v, .ptsl small) { filter: blur(7px); }
     });
     w.replaceChildren(...out);
   }
-  $('ptsTile').addEventListener('click', () => { const v = !$('ptsTile').classList.contains('abierta'); $('ptsTile').classList.toggle('abierta', v); $('ptsVer').setAttribute('aria-expanded', String(v)); });
+  $('ptsTile').addEventListener('click', (e) => { if (e.target.closest('.pdet, .pdl')) { ptsDet = !ptsDet; ponDet(); return; } ptsDet = false; if (!$('ptsTile').classList.contains('abierta')) ponDet(); const v = !$('ptsTile').classList.contains('abierta'); $('ptsTile').classList.toggle('abierta', v); $('ptsVer').setAttribute('aria-expanded', String(v)); });
   $('ahTile').addEventListener('click', (e) => { if (e.target.closest('button:not(#ahVer)')) return;
     const v = !$('ahTile').classList.contains('abierta'); $('ahTile').classList.toggle('abierta', v); $('ahVer').setAttribute('aria-expanded', String(v)); });
   $('wMore').addEventListener('click', () => { semanaAbierta = !semanaAbierta; if (state.last) { renderSemana(state.last); if (semanaAbierta) dolares($('wList')); } });
@@ -3423,7 +3447,7 @@ html.discreto :is(.ptsl .v, .ptsl small) { filter: blur(7px); }
     ocultar($('toast')); toastQ = null; clearTimeout(toastT);
   });
 
-  const VERSION = '2026-11-03.137';
+  const VERSION = '2026-11-03.138';
   $('ver').textContent = 'Versión ' + VERSION;
   (() => { try {
     const d = Math.min(3, Math.max(1, Math.round(window.devicePixelRatio || 1))), n = 160 * d;
