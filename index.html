@@ -21,7 +21,11 @@
 html { -webkit-text-size-adjust: 100%; }
 body { margin: 0; }
 [hidden]:not(.saliendo) { display: none !important; }
-.saliendo, .saliendo * { pointer-events: none !important; }
+.saliendo:not(.tile), .saliendo:not(.tile) *, .tile.saliendo :is(.libre, .ptsl, .mini) { pointer-events: none !important; }
+.plz { position: relative !important; overflow: visible !important; }
+.plm { position: relative !important; z-index: 6 !important; }
+pl-tapa, pl-tapa i, pl-tapa u { display: block !important; position: absolute !important; grid-area: auto !important; width: auto !important; min-width: 0 !important; left: 0; right: 0; margin: 0 !important; padding: 0 !important; border: 0; pointer-events: none; z-index: 0 !important; }
+pl-tapa { z-index: 5 !important; }
 :where(.saliendo[hidden]) { display: block; }
 html.plg, html.plg * { overflow-anchor: none !important; }
 
@@ -158,13 +162,13 @@ html.discreto :is(#weekLeft, #wSub, .tile b, .fx .r b, .fbig b, .pay .r b, .mov 
 .pill { white-space: nowrap; margin-top: 2px; }
 
 .fab { position: fixed; z-index: 20; bottom: calc(20px + env(safe-area-inset-bottom, 0px)); border: 0; font: inherit; font-weight: 700; font-size: 16px; align-items: center; gap: 8px; cursor: pointer; }
-.scrim { position: fixed; inset: 0; z-index: 30; backdrop-filter: blur(2px); }
+.scrim { position: fixed; inset: 0; z-index: 30; }
 .sheet { position: fixed; z-index: 31; left: 0; right: 0; bottom: 0; max-height: 92%; overflow-y: auto; border-radius: 28px 28px 0 0; padding-block: 10px calc(20px + env(safe-area-inset-bottom, 0px)); padding-left: max(18px, env(safe-area-inset-left, 0px)); padding-right: max(18px, env(safe-area-inset-right, 0px)); }
 .sheet-inner { max-width: 30rem; margin-inline: auto; display: flex; flex-direction: column; gap: 16px; }
 .grab-zone { margin: -10px -18px -6px; padding: 10px 0 14px; touch-action: none; cursor: grab; }
 .grab { width: 44px; height: 5px; border-radius: 99px; background: var(--line); margin: 0 auto; }
 #sheetHead { touch-action: none; }
-.sheet.drag-anim { transition: transform .22s var(--entra); }
+.sheet.drag-anim { transition: transform .2s var(--entra); }
 #gota, #fabx { display: none; }
 #sheet[data-desde="fab"] { left: max(12px, env(safe-area-inset-left, 0px)); right: max(12px, env(safe-area-inset-right, 0px)); bottom: var(--pb, 59px); max-height: none; overflow: visible; padding: 0; border-radius: 28px; box-shadow: none; translate: 0 var(--sube, 0px); scroll-margin-top: env(safe-area-inset-top, 0px); }
 #sheet[data-desde="fab"] .sheet-inner { position: relative; z-index: 1; box-sizing: border-box; max-height: min(var(--mh, 200vh), calc(100dvh - var(--pb, 59px) - env(safe-area-inset-top, 0px) - 16px)); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; border-radius: inherit; padding: 20px 18px 22px; }
@@ -516,7 +520,7 @@ html.discreto :is(.fx .t .fsub .sub, #devTit, #devHint, #qHint) { filter: blur(7
 :root[data-paleta="tinta"] { --font: "Inter App", -apple-system, sans-serif; --num: "Inter App", -apple-system, sans-serif; }
 :root[data-paleta="tinta"] .avatar-ini { font-family: var(--font); }
 .sr-vivo { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-:root { --entra: cubic-bezier(.2, 0, 0, 1); --sale: cubic-bezier(.4, 0, 1, 1); }
+:root { --entra: cubic-bezier(.26, .28, .17, 1); --sale: cubic-bezier(.4, 0, 1, 1); }
 @keyframes an-fade { from { opacity: 0; } to { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .sheet:not([hidden]), .scrim:not([hidden]) { animation: an-fade .15s ease-out; } }
 @media (prefers-reduced-motion: no-preference) {
@@ -527,18 +531,18 @@ html.discreto :is(.fx .t .fsub .sub, #devTit, #devHint, #qHint) { filter: blur(7
   
   @keyframes an-pop { 0% { scale: 1; } 40% { scale: 1.25; } 100% { scale: 1; } }
   @keyframes toastOut { to { opacity: 0; transform: translate(-50%, 8px); } }
-  .scrim:not([hidden]) { animation: an-fade .28s ease both; }
-  .scrim.an-sale { animation: an-fadeout .22s ease both; pointer-events: none; }
-  .sheet:not([hidden]) { animation: an-up .32s var(--entra) backwards; }
-  .sheet.an-sale { animation: an-down .22s var(--sale) both; pointer-events: none; }
-  #sheet[data-desde="fab"] { animation: none; transition: translate .28s var(--entra); }
+  .scrim:not([hidden]) { animation: an-fade .2s ease both; }
+  .scrim.an-sale { animation: an-fadeout .18s ease both; pointer-events: none; }
+  .sheet:not([hidden]) { animation: an-up .28s var(--entra) backwards; }
+  .sheet.an-sale { animation: an-down .18s var(--sale) both; pointer-events: none; }
+  #sheet[data-desde="fab"] { animation: none; transition: translate .24s var(--entra); }
   #fabx:active { scale: .92; }
   #ajustes { animation: none; }
   #jotax:active { scale: .92; }
-  .toast.an-sale { animation: toastOut .18s var(--sale) both; pointer-events: none; }
-  #ahForm:not([hidden]), #qForm:not([hidden]), #devForm:not([hidden]) { animation: an-drop .26s var(--entra) backwards; }
-  .prog span, .fprog span, .cam-bar span { transition: width .7s var(--entra); }
-  #wFill, #eFill { transition: width .7s var(--entra) !important; }
+  .toast.an-sale { animation: toastOut .16s var(--sale) both; pointer-events: none; }
+  #qForm:not([hidden]), #devForm:not([hidden]) { animation: an-drop .2s var(--entra) backwards; }
+  .prog span, .fprog span, .cam-bar span { transition: width .4s var(--entra); }
+  #wFill, #eFill { transition: width .4s var(--entra) !important; }
   .tabs button i { transition: color .15s ease; }
   :is(button, .info[role=button]) { transition: scale .14s ease; }
   :is(button, .info[role=button]):active { scale: .96; }
@@ -546,15 +550,15 @@ html.discreto :is(.fx .t .fsub .sub, #devTit, #devHint, #qHint) { filter: blur(7
   .tabs button:active { scale: .9; }
   :root[data-paleta="tinta"] .mini.chk.an-pop { animation: an-pop .3s ease both; background: #F2F2F0 !important; color: #0C0C0D !important; opacity: 1; }
   @keyframes an-cas { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
-  .an-in { animation: an-cas .28s var(--entra) backwards; animation-delay: calc(min(var(--i, 0), 8) * 20ms); }
+  .an-in { animation: an-cas .22s var(--entra) backwards; animation-delay: calc(min(var(--i, 0), 6) * 12ms); }
   @keyframes an-crece { from { clip-path: inset(100% 0 0 0 round 99px); } to { clip-path: inset(0 round 99px); } }
-  #rep .rb.an-crece { animation: an-crece .45s var(--entra) backwards; animation-delay: calc(var(--i, 0) * 25ms); }
+  #rep .rb.an-crece { animation: an-crece .3s var(--entra) backwards; animation-delay: calc(var(--i, 0) * 15ms); }
   @keyframes an-barra { from { clip-path: inset(0 100% 0 0 round 99px); } to { clip-path: inset(0 round 99px); } }
-  .an-barra { animation: an-barra .5s var(--entra) backwards; }
+  .an-barra { animation: an-barra .35s var(--entra) backwards; }
 }
 :root[data-paleta="tinta"] .hero.bad::after { content: "Te pasaste esta semana"; }
 ::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
-::view-transition-new(root) { animation: an-ojo .4s cubic-bezier(.2, 0, 0, 1); }
+::view-transition-new(root) { animation: an-ojo .3s cubic-bezier(.26, .28, .17, 1); }
 @keyframes an-ojo { from { clip-path: circle(0 at var(--ox) var(--oy)); } to { clip-path: circle(var(--or) at var(--ox) var(--oy)); } }
 :root[data-paleta="tinta"] :is(.tile, #fijos, #hist, #pagos, #debts, #camino, .toast)::after { content: ""; position: absolute; inset: 0; z-index: 2;
   border-radius: inherit; pointer-events: none; background: var(--grano, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .12 0'/%3E%3C/filter%3E%3Crect width='100%' height='100%' filter='url(%23n)'/%3E%3C/svg%3E")) 0 0 / 160px 160px; }
@@ -575,11 +579,11 @@ html.discreto :is(.fx .t .fsub .sub, #devTit, #devHint, #qHint) { filter: blur(7
 html.discreto #hist .dtot { filter: blur(7px); }
 :root[data-paleta="tinta"] .hero.ok.ritmo .wfill { background: var(--warn) !important; }
 .rd { display: inline-block; position: relative; }
-.rd .rn { display: inline-block; animation: rdEntra .6s cubic-bezier(.2, .75, .25, 1) both; animation-delay: calc(var(--k) * 35ms); }
-.rd .ro { position: absolute; left: 0; top: 0; animation: rdSale .6s cubic-bezier(.2, .75, .25, 1) both; animation-delay: calc(var(--k) * 35ms); }
+.rd .rn { display: inline-block; animation: rdEntra .35s cubic-bezier(.26, .28, .17, 1) both; animation-delay: calc(var(--k) * 20ms); }
+.rd .ro { position: absolute; left: 0; top: 0; animation: rdSale .35s cubic-bezier(.26, .28, .17, 1) both; animation-delay: calc(var(--k) * 20ms); }
 .rd.up { --d: .62em; } .rd.dn { --d: -.62em; }
-@keyframes rdEntra { from { transform: translateY(var(--d)); opacity: 0; filter: blur(3px); } to { transform: none; opacity: 1; filter: none; } }
-@keyframes rdSale { from { transform: none; opacity: 1; } to { transform: translateY(calc(var(--d) * -1)); opacity: 0; filter: blur(3px); } }
+@keyframes rdEntra { from { transform: translateY(var(--d)); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes rdSale { from { transform: none; opacity: 1; } to { transform: translateY(calc(var(--d) * -1)); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .rd .rn, .rd .ro { animation: none; } .rd .ro { display: none; } }
 #dup { padding: 18px 18px 16px; margin-top: 12px; }
 #dup h3 { margin: 0 0 6px; font-size: 17px; font-weight: 600; }
@@ -696,7 +700,7 @@ html.discreto #cierre .cs b { filter: blur(7px); }
 #pagos .pay .t[role="button"] { cursor: pointer; }
 #camino .cam-pie { margin-top: 0; }
 #camino .cam-ver { width: 100%; display: flex; align-items: center; justify-content: space-between; margin-top: 6px; padding: 12px 0 4px; border: 0; background: none; color: #F2F2F0; font: inherit; font-size: 14px; text-align: left; cursor: pointer; }
-#camino .cam-ver i { font-style: normal; font-size: 12px; color: #8E8E93; transition: transform .2s; }
+#camino .cam-ver i { font-style: normal; font-size: 12px; color: #8E8E93; }
 #camino .cam-ver[aria-expanded="true"] i { transform: rotate(180deg); }
 #camino .cam-meses { margin-top: 12px; }
 .tile.ahc { cursor: pointer; }
@@ -862,7 +866,7 @@ html.discreto .debenl .v { filter: blur(7px); }
 :root[data-paleta="tinta"] .duo > #ptsTile { --pt: #101010; background: var(--grano-n) 0 0 / 160px 160px, #A98BFF !important; color: var(--pt); cursor: pointer; }
 #ptsTile :is(.lbl, b, .ptsl .pn, .ptsl .v) { color: var(--pt) !important; }
 #ptsTile > b :is(.dl, .ct) { color: color-mix(in srgb, var(--pt) 62%, transparent) !important; }
-#ptsTile:not(.abierta) .ptsl { display: none; }
+#ptsTile:not(.abierta):not(.saliendo) .ptsl { display: none; }
 .ptsl { grid-column: 1 / -1; display: flex; flex-direction: column; margin-top: 8px; }
 .ptsl .pr { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 10px 0; border-top: 1px solid rgba(16, 16, 16, .18); }
 .ptsl .pn { font-size: 15px; font-weight: 600; min-width: 0; }
@@ -1238,6 +1242,25 @@ html.discreto :is(.ptsl .v, .ptsl small) { filter: blur(7px); }
   const MOV = () => !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
   const espera = (ms) => new Promise((r) => setTimeout(r, ms));
   const salidas = new Map();
+  const RES = 'cubic-bezier(.26, .28, .17, 1)';
+  const crece = (sh, g, dentro, alFin) => {
+    let ans = [], tm = 0;
+    const corta = () => { clearTimeout(tm); const v = ans; ans = []; v.forEach((a) => { a.onfinish = null; a.cancel(); }); };
+    const va = (abre, G, extra) => {
+      const vivo = ans.length > 0, m = vivo && /matrix\(([-\d.e]+)/.exec(getComputedStyle(g).transform);
+      const lejos = Math.hypot(Math.max(G.fx, G.W - G.fx), Math.max(Math.abs(G.fy), Math.abs(G.H - G.fy))), s0 = G.r * .9 / lejos;
+      const de = m ? +m[1] : abre ? s0 : 1, a = abre ? 1 : s0, o = vivo ? +getComputedStyle(dentro).opacity : abre ? 0 : 1;
+      const D = Math.round((abre ? 300 : 230) * Math.max(.45, Math.abs(a - de) / (1 - s0))), op = { duration: D, fill: 'both' }, esc = { transform: ['scale(' + de + ')', 'scale(' + a + ')'] };
+      const viejas = ans, mas = extra(op, vivo); clearTimeout(tm);
+      g.style.transformOrigin = G.fx + 'px ' + (G.fy + (G.E || 0)) + 'px'; dentro.style.transformOrigin = G.fx + 'px ' + G.fy + 'px';
+      ans = [g.animate(esc, { ...op, easing: RES }), dentro.animate(esc, { ...op, easing: RES }),
+        dentro.animate(abre ? [{ opacity: o }, { opacity: o, offset: .1 }, { opacity: 1, offset: .55 }, { opacity: 1 }] : [{ opacity: o }, { opacity: 0, offset: .4 }, { opacity: 0 }], op), ...mas];
+      viejas.forEach((x) => { x.onfinish = null; x.cancel(); });
+      const mias = ans, fin = () => { if (ans === mias) alFin(abre); };
+      ans[0].onfinish = fin; tm = setTimeout(fin, D + 150);
+    };
+    return { va, corta, viva: () => ans.length > 0 };
+  };
   const cajas = (raiz) => { const out = []; for (const e of raiz.children) { if (e.classList.contains('top') || e.hidden) continue; const d = getComputedStyle(e).display;
     if (d === 'none') continue; if (d === 'contents' || e.matches(ABRIR)) out.push(...cajas(e)); else out.push(e); } return out; };
   const ABRIR = '.duo, #rep, #hist, #pagos, #debts, #fijos';
@@ -1255,31 +1278,28 @@ html.discreto :is(.ptsl .v, .ptsl small) { filter: blur(7px); }
   const anunciarMes = () => { const b = document.querySelector('#rep .rmes b'), e = document.querySelector('#rep .rmes span'); vivo.textContent = b ? b.textContent + (e && e.textContent ? ', ' + e.textContent : '') : ''; };
   const marcandoFijo = new Set();
   const seguir = (e, sale) => { const cs = getComputedStyle(e), t = cs.transform, o = cs.opacity; return () => {
-    if (e.id === 'scrim') e.animate({ opacity: [o, sale ? 0 : 1] }, { duration: sale ? 220 : 280, easing: 'ease' });
-    else e.animate({ transform: [t === 'none' ? 'translateY(0)' : t, sale ? 'translateY(100%)' : 'translateY(0)'] }, { duration: sale ? 220 : 320, easing: sale ? 'cubic-bezier(.4, 0, 1, 1)' : 'cubic-bezier(.2, 0, 0, 1)' }); }; };
+    if (e.id === 'scrim') e.animate({ opacity: [o, sale ? 0 : 1] }, { duration: sale ? 180 : 200, easing: 'ease' });
+    else e.animate({ transform: [t === 'none' ? 'translateY(0)' : t, sale ? 'translateY(100%)' : 'translateY(0)'] }, { duration: sale ? 180 : 280, easing: sale ? 'cubic-bezier(.4, 0, 1, 1)' : RES }); }; };
   const mostrar = (e) => { const s = salidas.has(e) && MOV() && e.id !== 'toast' ? seguir(e, false) : null; clearTimeout(salidas.get(e)); salidas.delete(e); e.classList.remove('an-sale'); e.hidden = false; if (s) s(); };
   const ocultar = (e, ya) => {
     if (e.hidden || salidas.has(e)) return;
     if (ya || !MOV()) { e.hidden = true; return; }
     const s = e.id !== 'toast' && e.getAnimations().some((a) => a.playState === 'running') ? seguir(e, true) : null;
     e.classList.add('an-sale'); if (s) s();
-    salidas.set(e, setTimeout(() => { salidas.delete(e); e.classList.remove('an-sale'); e.hidden = true; }, 220));
+    salidas.set(e, setTimeout(() => { salidas.delete(e); e.classList.remove('an-sale'); e.hidden = true; }, 180));
   };
   const gota = (() => {
     const sh = $('sheet'), g = $('gota'), dentro = sh.querySelector('.sheet-inner'), ico = $('fabx').firstElementChild, vv = window.visualViewport;
-    let t = 0, dir = 0, raf = 0, ult = 0, G = null, cuad = false;
-    const c01 = (v) => Math.min(1, Math.max(0, v)), o3 = (v) => 1 - (1 - c01(v)) ** 3, sm = (v) => { v = c01(v); return v * v * (3 - 2 * v); };
-    const n = (v) => Math.round(v * 10) / 10, rgb = (c) => c.match(/[\d.]+/g).slice(0, 3).map(Number), VARS = ['--pb', '--fx', '--sube', '--mh'];
-    const forma = (t, oy, cuerpo) => {
-      const { W, H, fx, fy, r } = G, P = (x, y) => n(x) + ' ' + n(y - oy);
-      const hv = o3(t / .9), wv = hv, x1 = (fx - r) * (1 - wv), x2 = fx + r + (W - fx - r) * wv, yb = fy + r + (H - fy - r) * hv, yt = (fy - r) * (1 - hv);
-      const w = x2 - x1, rr = Math.min(28, w / 2, (yb - yt) / 2), cx = (x1 + x2) / 2, A = 'A' + n(rr) + ' ' + n(rr) + ' 0 0 1 ';
-      const R = r + 8 * o3(t / .25), sn = Math.sin(1.75), cs = Math.cos(1.75), bx = R * sn, by = fy - R * cs, C = 'A' + n(R) + ' ' + n(R) + ' 0 1 1 ';
-      let d = cuerpo ? 'M' + P(x1 + rr, yt) + 'H' + n(x2 - rr) + A + P(x2, yt + rr) + 'V' + n(yb - rr - oy) + A + P(x2 - rr, yb) + 'H' + n(x1 + rr) + A + P(x1, yb - rr) + 'V' + n(yt + rr - oy) + A + P(x1 + rr, yt) + 'Z' : '';
+    let G = null;
+    const n = (v) => Math.round(v * 10) / 10, VARS = ['--pb', '--fx', '--sube', '--mh'];
+    const forma = (oy, cuerpo) => {
+      const { W, H, fx, fy, r } = G, P = (x, y) => n(x) + ' ' + n(y - oy), rr = 28, cx = W / 2, A = 'A28 28 0 0 1 ';
+      const R = r + 8, sn = Math.sin(1.75), cs = Math.cos(1.75), bx = R * sn, by = fy - R * cs, C = 'A' + n(R) + ' ' + n(R) + ' 0 1 1 ';
+      let d = cuerpo ? 'M' + P(rr, 0) + 'H' + n(W - rr) + A + P(W, rr) + 'V' + n(H - rr - oy) + A + P(W - rr, H) + 'H' + n(rr) + A + P(0, H - rr) + 'V' + n(rr - oy) + A + P(rr, 0) + 'Z' : '';
       d += 'M' + P(fx - R, fy) + C + P(fx + R, fy) + C + P(fx - R, fy) + 'Z';
-      let a = 0, ya = yb, f = 0, tx = -1, ty = 0;
-      for (let i = 0; i < 2; i++) { f = Math.min(30, Math.max(0, by - ya) / (1 + cs)); a = Math.min(w / 2 - .5, bx + f * sn);
-        const q = Math.max(0, a - (w / 2 - rr)), dd = rr - Math.sqrt(Math.max(0, rr * rr - q * q)); ya = yb - dd; tx = -(rr - dd) / rr; ty = q / rr; }
+      let a = 0, ya = H, f = 0, tx = -1, ty = 0;
+      for (let i = 0; i < 2; i++) { f = Math.min(30, Math.max(0, by - ya) / (1 + cs)); a = Math.min(cx - .5, bx + f * sn);
+        const q = Math.max(0, a - (cx - rr)), dd = rr - Math.sqrt(Math.max(0, rr * rr - q * q)); ya = H - dd; tx = -(rr - dd) / rr; ty = q / rr; }
       if (by - ya > .5) { const m = .62 * Math.max(f, (by - ya) * .35), c1 = (s) => P(cx + s * (a + tx * m), ya + ty * m), c2 = (s) => P(fx + s * (bx - cs * m), by - sn * m), sube = cuerpo ? 0 : 1;
         d += 'M' + P(cx + a, ya - sube) + 'V' + n(ya - oy) + 'C' + c1(1) + ' ' + c2(1) + ' ' + P(fx + bx, by) + 'L' + P(fx - bx, by) + 'C' + c2(-1) + ' ' + c1(-1) + ' ' + P(cx - a, ya) + 'V' + n(ya - sube - oy) + 'Z'; }
       return 'path("' + d + '")';
@@ -1291,25 +1311,19 @@ html.discreto :is(.ptsl .v, .ptsl small) { filter: blur(7px); }
       if (Math.abs(s.bottom - abajo) > .5) { sh.style.setProperty('--pb', alto - abajo + s.bottom - abajo + 'px'); s = sh.getBoundingClientRect(); }
       const cs = getComputedStyle(sh);
       sh.style.setProperty('--fx', cx - s.left + 'px'); g.style.backgroundImage = cs.backgroundImage;
-      G = { W: s.width, H: s.height, fx: cx - s.left, fy: s.height - 4 + r, r, de: rgb(getComputedStyle(fab).backgroundColor), a: rgb(cs.backgroundColor) };
+      G = { W: s.width, H: s.height, fx: cx - s.left, fy: s.height - 4 + r, r, a: cs.backgroundColor };
     };
-    const suelta = () => { cancelAnimationFrame(raf); raf = 0; dir = 0; sh.classList.remove('gotea'); [dentro, ico].forEach((x) => x.removeAttribute('style')); };
-    const reposo = () => { suelta(); t = 1; cuad = false; g.style.backgroundColor = 'rgb(' + G.a + ')'; g.style.clipPath = forma(1, G.H - 1, false); };
-    const fin = () => { suelta(); t = 0; cuad = false; G = null; g.removeAttribute('style'); VARS.forEach((p) => sh.style.removeProperty(p)); if (!sh.style.length) sh.removeAttribute('style'); sh.dataset.desde = ''; };
-    const pinta = () => { const T = cuad ? t * t : t, k = sm((T - .38) / .47);
-      g.style.clipPath = forma(T, 0, true); g.style.backgroundColor = 'rgb(' + G.a + ')';
-      dentro.style.opacity = Math.round(k * 1000) / 1000; dentro.style.transform = 'translateY(' + n((1 - k) * 10) + 'px)'; ico.style.rotate = n(45 * o3(T / .6)) + 'deg'; };
-    const paso = (ts) => { raf = 0; if (ult) t = c01(t + dir * (ts - ult) / (dir > 0 ? 420 : 300)); ult = ts;
-      if (dir > 0 && t >= 1) return reposo();
-      if (dir < 0 && t <= 0) { salidas.delete(sh); sh.classList.remove('an-sale'); sh.hidden = true; return fin(); }
-      pinta(); raf = requestAnimationFrame(paso); };
+    const mv = crece(sh, g, dentro, (abre) => { if (abre) return reposo(); salidas.delete(sh); sh.classList.remove('an-sale'); sh.hidden = true; fin(); });
+    const suelta = () => { mv.corta(); sh.classList.remove('gotea'); dentro.style.transformOrigin = ''; if (!dentro.style.length) dentro.removeAttribute('style'); };
+    const reposo = () => { suelta(); g.style.backgroundColor = G.a; g.style.clipPath = forma(G.H - 1, false); };
+    const fin = () => { suelta(); G = null; g.removeAttribute('style'); VARS.forEach((p) => sh.style.removeProperty(p)); if (!sh.style.length) sh.removeAttribute('style'); sh.dataset.desde = ''; };
     const va = (abre) => {
       if (sh.dataset.desde !== 'fab') return false;
       if (!MOV()) { if (abre) { coloca(); reposo(); } return false; }
-      if (abre) { if (!G) coloca(); if (cuad) { t *= t; cuad = false; } }
-      else { G.H = sh.getBoundingClientRect().height; G.fy = G.H - 4 + G.r; salidas.set(sh, 0); sh.classList.add('an-sale'); if (t >= 1) cuad = true; }
-      sh.classList.add('gotea'); dir = abre ? 1 : -1; pinta(); if (!raf) { ult = 0; raf = requestAnimationFrame(paso); }
-      clearTimeout(va.t); va.t = setTimeout(() => { if (dir > 0) reposo(); else if (dir < 0) { salidas.delete(sh); sh.classList.remove('an-sale'); sh.hidden = true; fin(); } }, (abre ? 420 : 300) + 250);
+      if (!G) coloca();
+      if (!abre) { if (!mv.viva()) { G.H = sh.getBoundingClientRect().height; G.fy = G.H - 4 + G.r; } salidas.set(sh, 0); sh.classList.add('an-sale'); }
+      sh.classList.add('gotea'); g.style.backgroundColor = G.a; g.style.clipPath = forma(0, true);
+      mv.va(abre, G, (op, vivo) => [ico.animate({ rotate: [vivo ? getComputedStyle(ico).rotate : abre ? '0deg' : '45deg', abre ? '45deg' : '0deg'] }, { ...op, easing: RES })]);
       return true;
     };
     const sube = () => { if (sh.hidden || sh.dataset.desde !== 'fab' || !G) return;
@@ -1324,21 +1338,17 @@ html.discreto :is(.ptsl .v, .ptsl small) { filter: blur(7px); }
   })();
   const jota = (() => {
     const sh = $('ajustes'), g = $('jgota'), dentro = sh.querySelector('.sheet-inner'), bx = $('jotax'), ini = bx.firstElementChild, ico = bx.lastElementChild;
-    const D = 420, N = 28, VARS = ['--jt', '--jx'];
-    let G = null, ans = [], abre = false, tm = 0;
-    const c01 = (v) => Math.min(1, Math.max(0, v)), o3 = (v) => 1 - (1 - c01(v)) ** 3, sm = (v) => { v = c01(v); return v * v * (3 - 2 * v); };
-    const n = (v) => Math.round(v * 10) / 10, rgb = (c) => c.match(/[\d.]+/g).slice(0, 3).map(Number);
-    const forma = (t, cuerpo) => {
-      const { W, H, fx, fy, r, E } = G, P = (x, y) => n(x) + ' ' + n(y + E);
-      const hv = o3(t / .9), wv = hv, yt = (fy - r) * (1 - hv), yb = fy + r + (H - fy - r) * hv;
-      const x1 = (fx - r) * (1 - wv), x2 = fx + r + (W - fx - r) * wv, w = x2 - x1, rr = Math.min(28, w / 2, (yb - yt) / 2), A = 'A' + n(rr) + ' ' + n(rr) + ' 0 0 1 ';
-      const R = r + 8 * o3(t / .25), C = 'A' + n(R) + ' ' + n(R) + ' 0 1 1 ';
-      let d = cuerpo ? 'M' + P(x1 + rr, yt) + 'L' + P(x2 - rr, yt) + A + P(x2, yt + rr) + 'L' + P(x2, yb - rr) + A + P(x2 - rr, yb) + 'L' + P(x1 + rr, yb) + A + P(x1, yb - rr) + 'L' + P(x1, yt + rr) + A + P(x1 + rr, yt) + 'Z' : '';
+    const VARS = ['--jt', '--jx'];
+    let G = null;
+    const c01 = (v) => Math.min(1, Math.max(0, v)), n = (v) => Math.round(v * 10) / 10;
+    const forma = (cuerpo) => {
+      const { W, H, fx, fy, r, E } = G, P = (x, y) => n(x) + ' ' + n(y + E), rr = 28, A = 'A28 28 0 0 1 ', R = r + 8, C = 'A' + n(R) + ' ' + n(R) + ' 0 1 1 ';
+      let d = cuerpo ? 'M' + P(rr, 0) + 'L' + P(W - rr, 0) + A + P(W, rr) + 'L' + P(W, H - rr) + A + P(W - rr, H) + 'L' + P(rr, H) + A + P(0, H - rr) + 'L' + P(0, rr) + A + P(rr, 0) + 'Z' : '';
       d += 'M' + P(fx - R, fy) + C + P(fx + R, fy) + C + P(fx - R, fy) + 'Z';
-      const pega = (s) => { const ang = Math.PI / 2 + (1.75 - Math.PI / 2) * c01(((s > 0 ? x2 - fx : fx - x1) - R) / 30), sn = Math.sin(ang), cs = Math.cos(ang), ax = R * sn, by = fy + R * cs, z = P(fx + s * ax, by);
-        let x = fx + s * ax, y = yt, f = 0, q = 0, dd = 0, lado = 0;
-        for (let i = 0; i < 2; i++) { f = Math.min(30, Math.max(0, y - by) / (1 + cs)); x = Math.min(x2, Math.max(x1, fx + s * (ax + f * sn)));
-          const qr = x - (x2 - rr), ql = x1 + rr - x; lado = qr > 0 ? 1 : ql > 0 ? -1 : 0; q = Math.min(rr, Math.max(0, qr, ql)); dd = rr - Math.sqrt(Math.max(0, rr * rr - q * q)); y = yt + dd; }
+      const pega = (s) => { const ang = Math.PI / 2 + (1.75 - Math.PI / 2) * c01(((s > 0 ? W - fx : fx) - R) / 30), sn = Math.sin(ang), cs = Math.cos(ang), ax = R * sn, by = fy + R * cs, z = P(fx + s * ax, by);
+        let x = fx + s * ax, y = 0, f = 0, q = 0, dd = 0, lado = 0;
+        for (let i = 0; i < 2; i++) { f = Math.min(30, Math.max(0, y - by) / (1 + cs)); x = Math.min(W, Math.max(0, fx + s * (ax + f * sn)));
+          const qr = x - (W - rr), ql = rr - x; lado = qr > 0 ? 1 : ql > 0 ? -1 : 0; q = Math.min(rr, Math.max(0, qr, ql)); dd = rr - Math.sqrt(Math.max(0, rr * rr - q * q)); y = dd; }
         if (y - by <= .5) return { z, a: z, c1: z, c2: z, x: fx + s * ax, y: by };
         const m = .62 * Math.max(f, (y - by) * .35), tx = lado ? -lado * (rr - dd) / rr : -s;
         return { z, a: P(x, y), c1: P(x + tx * m, y - q / rr * m), c2: P(fx + s * (ax - cs * m), by + sn * m), x, y }; };
@@ -1352,36 +1362,25 @@ html.discreto :is(.ptsl .v, .ptsl small) { filter: blur(7px); }
       const s = sh.getBoundingClientRect(), cs = getComputedStyle(sh);
       sh.style.setProperty('--jx', cx - s.left + 'px');
       g.style.top = -E + 'px'; g.style.backgroundImage = cs.backgroundImage; g.style.backgroundPosition = '0 ' + E + 'px';
-      G = { W: s.width, H: s.height, fx: cx - s.left, fy: 4 - r, r, E, de: rgb(getComputedStyle(bx).backgroundColor), a: rgb(cs.backgroundColor) };
+      G = { W: s.width, H: s.height, fx: cx - s.left, fy: 4 - r, r, E, a: cs.backgroundColor };
     };
-    const suelta = () => { clearTimeout(tm); const v = ans; ans = []; v.forEach((a) => { a.onfinish = null; a.cancel(); }); sh.classList.remove('gotea'); ini.textContent = ''; };
-    const reposo = () => { suelta(); g.style.backgroundColor = 'rgb(' + G.a + ')'; g.style.clipPath = forma(1, false); };
+    const mv = crece(sh, g, dentro, (abre) => { if (abre) return reposo(); salidas.delete(sh); sh.classList.remove('an-sale'); sh.hidden = true; fin(); });
+    const suelta = () => { mv.corta(); sh.classList.remove('gotea'); ini.textContent = ''; dentro.style.transformOrigin = ''; if (!dentro.style.length) dentro.removeAttribute('style'); };
+    const reposo = () => { suelta(); g.style.backgroundColor = G.a; g.style.clipPath = forma(false); };
     const fin = () => { suelta(); G = null; g.removeAttribute('style'); VARS.forEach((p) => sh.style.removeProperty(p)); if (!sh.style.length) sh.removeAttribute('style'); };
-    const llega = () => { if (!ans.length) return; if (abre) return reposo(); salidas.delete(sh); sh.classList.remove('an-sale'); sh.hidden = true; fin(); };
-    const arma = () => {
-      const de = 'rgb(' + G.de + ')', a = 'rgb(' + G.a + ')', S = 'ease-in-out', O = 'cubic-bezier(.33, 1, .68, 1)', op = { duration: D, fill: 'both' };
-      g.style.clipPath = ''; g.style.backgroundColor = ''; ini.textContent = $('avatarIni').hidden ? '' : $('avatarIni').textContent;
-      ans = [
-        g.animate({ clipPath: Array.from({ length: N + 1 }, (_, i) => forma(i / N, true)) }, op),
-        g.animate([{ backgroundColor: a }, { backgroundColor: a }], op),
-        dentro.animate([{ opacity: 0, transform: 'translateY(-10px)' }, { opacity: 0, transform: 'translateY(-10px)', offset: .38, easing: S }, { opacity: 1, transform: 'translateY(0)', offset: .85 }, { opacity: 1, transform: 'translateY(0)' }], op),
-        g.animate([{ opacity: 0 }, { opacity: 1, offset: .08 }, { opacity: 1 }], op),
-        bx.animate([{ opacity: 0 }, { opacity: 1, offset: .08 }, { opacity: 1 }], op),
-        ini.animate([{ opacity: 1 }, { opacity: 1, offset: .1 }, { opacity: 0, offset: .34 }, { opacity: 0 }], op),
-        ico.animate([{ opacity: 0, rotate: '0deg', easing: O }, { opacity: 1, offset: .3 }, { opacity: 1, rotate: '45deg', offset: .6 }, { opacity: 1, rotate: '45deg' }], op),
-      ];
-      ans.forEach((x) => { x.id = 'jota'; }); ans[0].onfinish = llega; sh.classList.add('gotea');
-    };
     const va = (v) => {
       if (!MOV()) { if (v) { coloca(); reposo(); } return false; }
       if (!v && (sh.hidden || salidas.has(sh))) return true;
-      abre = v;
-      if (v) { if (!G) coloca(); }
-      else { if (!G) coloca(); if (!ans.length) G.H = sh.getBoundingClientRect().height; salidas.set(sh, 0); sh.classList.add('an-sale'); }
-      if (!ans.length) { arma(); if (!v) ans.forEach((x) => { x.currentTime = D; x.effect.updateTiming({ easing: 'cubic-bezier(.11, 0, .5, 0)' }); }); }
-      const vel = v ? 1 : -D / 300, ya = +ans[0].currentTime || 0;
-      ans.forEach((x) => { x.playbackRate = vel; if (x.playState !== 'running') x.play(); });
-      clearTimeout(tm); tm = setTimeout(llega, (v ? D - ya : ya * 300 / D) + 150);
+      if (!G) coloca();
+      if (!v) { if (!mv.viva()) G.H = sh.getBoundingClientRect().height; salidas.set(sh, 0); sh.classList.add('an-sale'); }
+      ini.textContent = $('avatarIni').hidden ? '' : $('avatarIni').textContent;
+      sh.classList.add('gotea'); g.style.backgroundColor = G.a; g.style.clipPath = forma(true);
+      mv.va(v, G, (op, vivo) => { const de = (e, p, x) => vivo ? getComputedStyle(e)[p] : x; return [
+        bx.animate(v ? [{ opacity: de(bx, 'opacity', 0) }, { opacity: 1, offset: .12 }, { opacity: 1 }] : [{ opacity: 1 }, { opacity: 1, offset: .85 }, { opacity: 0 }], op),
+        ini.animate(v ? [{ opacity: de(ini, 'opacity', 1) }, { opacity: 0, offset: .4 }, { opacity: 0 }] : [{ opacity: de(ini, 'opacity', 0) }, { opacity: 0, offset: .3 }, { opacity: 1, offset: .8 }, { opacity: 1 }], op),
+        ico.animate(v ? [{ opacity: de(ico, 'opacity', 0) }, { opacity: 1, offset: .5 }, { opacity: 1 }] : [{ opacity: de(ico, 'opacity', 1) }, { opacity: 0, offset: .5 }, { opacity: 0 }], op),
+        ico.animate({ rotate: [de(ico, 'rotate', v ? '0deg' : '45deg'), v ? '45deg' : '0deg'] }, { ...op, easing: RES }),
+      ]; });
       return true;
     };
     return { va, fin };
@@ -1467,10 +1466,10 @@ html.discreto :is(.ptsl .v, .ptsl small) { filter: blur(7px); }
       if (Math.abs(a.top - top1) < 1 && ps.every((e) => a.pos.has(e) && Math.abs(a.pos.get(e) - e.getBoundingClientRect().top) < 1)) return;
       if (top1 > a.top + 1) sh.style.paddingTop = parseFloat(getComputedStyle(sh).paddingTop) + top1 - a.top + 'px';
       const caja = sh.getBoundingClientRect().top, r = getComputedStyle(sh).borderTopLeftRadius;
-      const op = { duration: 260, easing: 'cubic-bezier(.2, 0, 0, 1)', fill: 'both' }, clip = (y) => 'inset(' + y + 'px 0 -200px 0 round ' + r + ' ' + r + ' 0 0)';
+      const op = { duration: 220, easing: RES, fill: 'both' }, clip = (y) => 'inset(' + y + 'px 0 -200px 0 round ' + r + ' ' + r + ' 0 0)';
       const an = sh.animate({ clipPath: [clip(a.top - caja), clip(top1 - caja)] }, op), todos = [an];
       ps.forEach((e) => { const y = e.getBoundingClientRect().top;
-        if (!a.pos.has(e)) todos.push(e.animate({ opacity: [0, 1], transform: ['translateY(8px)', 'none'] }, { duration: 220, delay: 60, easing: 'cubic-bezier(.2, 0, 0, 1)', fill: 'backwards' }));
+        if (!a.pos.has(e)) todos.push(e.animate({ opacity: [0, 1], transform: ['translateY(8px)', 'none'] }, { duration: 160, delay: 40, easing: RES, fill: 'backwards' }));
         else if (Math.abs(a.pos.get(e) - y) > .5) todos.push(e.animate({ transform: ['translateY(' + (a.pos.get(e) - y) + 'px)', 'none'] }, op)); });
       f = { an, todos }; an.finished.then(() => { if (f && f.an === an) finHoja(); }, () => {}); setTimeout(() => { if (f && f.an === an) finHoja(); }, 420);
     };
@@ -1519,17 +1518,19 @@ html.discreto :is(.ptsl .v, .ptsl small) { filter: blur(7px); }
     const fuera = cajas($('app')).filter((x) => { const p = k.compareDocumentPosition(x); return (p & 4) && !(p & 16); });
     const alto = innerHeight, m = Math.abs(s), rd = dentro.map((x) => x.getBoundingClientRect()), rf = fuera.map((x) => x.getBoundingClientRect());
     const cs = getComputedStyle(k), rad = cs.borderRadius, crece = s < 0;
-    const op = { duration: Math.round(Math.min(380, Math.max(240, 200 + m * .5))), easing: 'cubic-bezier(.2, 0, 0, 1)', fill: 'both' }, clip = (y) => 'inset(0 0 ' + y + 'px 0 round ' + rad + ')';
+    const op = { duration: Math.round(Math.min(280, Math.max(200, 180 + m * .4))), easing: RES, fill: 'both' }, clip = (y) => 'inset(0 0 ' + y + 'px 0 round ' + rad + ')';
     const todos = [], nuevos = [], mover = (x, de, hasta) => todos.push(x.animate({ transform: ['translateY(' + de + 'px)', 'translateY(' + hasta + 'px)'] }, op));
     if (!crece) k.style.minHeight = k.offsetHeight + s + 'px';
     todos.push(k.animate(cs.overflowY === 'visible' ? { opacity: [1, 1] } : { clipPath: crece ? [clip(m), clip(0)] : [clip(0), clip(m)] }, op));
     dentro.forEach((x, i) => { if (d > 0 && rd[i].top < seam + d - 1) nuevos.push(x); else if (rd[i].bottom + m > 0 && rd[i].top - m < alto) mover(x, s, 0); });
     fuera.forEach((x, i) => { if (rf[i].bottom + m > 0 && rf[i].top - m < alto) mover(x, crece ? s : 0, crece ? 0 : -s); });
-    nuevos.forEach((x, i) => x.animate({ opacity: [0, 1], transform: ['translateY(8px)', 'none'] }, { duration: 220, delay: 40 + Math.min(i, 7) * 20, easing: 'cubic-bezier(.2, 0, 0, 1)', fill: 'backwards' }));
+    nuevos.forEach((x, i) => x.animate({ opacity: [0, 1], transform: ['translateY(8px)', 'none'] }, { duration: 180, delay: 20 + Math.min(i, 7) * 12, easing: RES, fill: 'backwards' }));
     const an = todos[0]; sv = { an, todos, s, k, sel: pre.sel, i: pre.i };
     an.finished.then(() => { if (sv && sv.an === an) svFin(); }, () => {}); setTimeout(() => { if (sv && sv.an === an) svFin(); }, op.duration + 150);
   };
   const PLIEGA = [
+    { q: '#wMore', z: '#hero', g: '#wList' },
+    { q: '#ptsTile', z: '#ptsTile', g: '#ptsList', sal: '#ptsTile' },
     { q: '#camino .cam-ver', z: '#camino', g: '#camino .cam-meses', flecha: '#camino .cam-ver i' },
     { q: '#debts .dcero', z: '#debts', filas: '.dcero' },
     { q: '#pagos .masad', z: '#pagos', filas: '.masad' },
@@ -1538,17 +1539,28 @@ html.discreto :is(.ptsl .v, .ptsl small) { filter: blur(7px); }
     { q: '#ajAdd, #ajClose', g: '#ajForm' },
     { q: '#ahAdd, #ahOut, #ahClose', g: '#ahForm' },
   ];
-  const PL_EASE = 'cubic-bezier(.2, 0, 0, 1)';
   let pl = null;
-  const plCierra = (s) => { if (!s || s.hecho) return; s.hecho = true; if (pl === s) pl = null; clearTimeout(s.tm); cancelAnimationFrame(s.raf);
-    s.todos.forEach((a) => a.cancel()); s.fant.forEach((x) => x.remove()); s.sal.forEach((x) => x.classList.remove('saliendo')); if (!pl) document.documentElement.classList.remove('plg'); };
+  const plCierra = (s) => { if (!s || s.hecho) return; s.hecho = true; if (pl === s) pl = null; clearTimeout(s.tm);
+    s.todos.forEach((a) => a.cancel()); s.fant.forEach((x) => x.remove()); s.sal.forEach((x) => x.classList.remove('saliendo')); s.mov.forEach((x) => x.classList.remove('plm'));
+    s.zs.forEach((z) => { z.classList.remove('plz'); z.style.clipPath = ''; if (!z.style.length) z.removeAttribute('style'); }); if (!pl) document.documentElement.classList.remove('plg'); };
   const plFin = () => plCierra(pl);
   const plVis = (x) => !!x && x.isConnected && x.getClientRects().length > 0;
   const plTras = (b, alto) => { const out = []; for (let x = b && b.nextElementSibling; x && !x.matches(alto); x = x.nextElementSibling) if (plVis(x)) out.push(x); return out; };
   const plAnc = (...xs) => { const s = new Set(); xs.forEach((x) => { for (let e = x && x.isConnected ? x.parentElement : null; e && e !== document.body; e = e.parentElement) s.add(e); }); return s; };
   const plMapa = (sy, anc) => { const m = new Map(), ve = (raiz) => { for (const e of raiz.children) { if (e.classList.contains('top')) continue; const cs = getComputedStyle(e), d = cs.display; if (d === 'none' || cs.position === 'fixed' || cs.position === 'sticky') continue;
     if (d === 'contents' || anc.has(e)) ve(e); else m.set(e, e.getBoundingClientRect().top + sy); } }; ve($('app')); return m; };
-  const plIns = (y, r) => 'inset(0 0 ' + Math.max(0, y).toFixed(1) + 'px 0 round ' + r + ')';
+  const plFondo = (e) => { const c = getComputedStyle(e), a = getComputedStyle(e, '::after');
+    return [a.content !== 'none' ? a.backgroundImage : 'none', c.backgroundImage].filter((x) => x !== 'none').map((x) => x + ' 0 0 / 160px 160px, ').join('') + c.backgroundColor; };
+  const plTapa = (z, G1, d, alto, detras, hueca) => {
+    const cz = getComputedStyle(z), q = z.getBoundingClientRect(), R = parseFloat(cz.borderBottomLeftRadius) || 0, resto = Math.max(R, q.bottom + scrollY - G1), mas = Math.min(d, alto) + 40;
+    const caja = (tag, h, bg, r) => { const e = document.createElement(tag); e.style.cssText = 'top:0;height:' + h + 'px;border-radius:0 0 ' + r + 'px ' + r + 'px'; e.style.background = bg; return e; };
+    const t = document.createElement('pl-tapa'); t.style.cssText = 'top:' + (q.height - resto - z.clientTop) + 'px;height:' + resto + 'px;left:' + -z.clientLeft + 'px;right:' + -z.clientLeft + 'px';
+    if (hueca) { const e = caja('i', R, 'radial-gradient(circle ' + R + 'px at 100% 0, transparent ' + (R - .5) + 'px, ' + detras + ' ' + R + 'px) 0 0 / ' + R + 'px 100% no-repeat, radial-gradient(circle ' + R + 'px at 0 0, transparent ' + (R - .5) + 'px, ' + detras + ' ' + R + 'px) 100% 0 / ' + R + 'px 100% no-repeat', 0), u = caja('u', mas, detras, 0);
+      e.style.top = resto - R + 'px'; u.style.top = resto + 'px'; t.append(e, u); }
+    else t.append(caja('u', resto + mas, detras, 0), caja('i', resto, plFondo(z), R));
+    z.style.clipPath = 'inset(0 0 ' + -mas + 'px 0 round ' + R + 'px ' + R + 'px 0 0)'; z.classList.add('plz'); z.append(t);
+    return t;
+  };
   const pliega = (pre) => {
     void document.documentElement.offsetHeight;
     const c = pre.c, sy = scrollY, z = c.z ? document.querySelector(c.z) : null, alto = innerHeight;
@@ -1557,55 +1569,54 @@ html.discreto :is(.ptsl .v, .ptsl small) { filter: blur(7px); }
       b2 = document.querySelectorAll(c.q)[pre.i] || null; const nuevas = b2 ? plTras(b2, c.filas) : [];
       abre = nuevas.length > 0 && !pre.viejas.length; cierra = !!b2 && !nuevas.length && pre.viejas.length > 0; grupo = abre ? nuevas : cierra ? pre.viejas : [];
     } else { const g = document.querySelector(c.g), v = plVis(g); abre = v && !pre.gVis; cierra = !!g && !v && pre.gVis; if (abre || cierra) grupo = [g]; }
-    const s = { c, i: pre.i, todos: [], fant: [], sal: [], f0: 0, f1: 0 }, todos = s.todos;
+    const s = { c, i: pre.i, todos: [], fant: [], sal: [], mov: [], zs: [], f0: 0, f1: 0 }, todos = s.todos;
     const arranca = (dur) => { if (pl && pl !== s) plCierra(pl); pl = s; if (!todos.length) { plCierra(s); document.documentElement.classList.remove('plg'); return; } s.an = todos[0];
-      if (s.rueda) { scrollTo(0, s.rueda[0]); const r = () => { if (pl !== s) return; const p = s.an.effect.getComputedTiming().progress; scrollTo(0, s.rueda[0] + (s.rueda[1] - s.rueda[0]) * (p == null ? 1 : p)); s.raf = requestAnimationFrame(r); }; s.raf = requestAnimationFrame(r); }
       s.an.finished.then(() => plCierra(s), () => {}); s.tm = setTimeout(() => plCierra(s), dur + 150); };
     if (!abre && !cierra) {
-      const op = { duration: 300, easing: PL_EASE }; s.c = null;
+      const op = { duration: 230, easing: RES }; s.c = null;
       plMapa(sy, pre.anc).forEach((y, x) => { if (!pre.cs.has(x)) return; const d = pre.cs.get(x) - y, v = y - sy; if (Math.abs(d) > .5 && v + x.offsetHeight + Math.min(d, 0) > 0 && v + Math.max(d, 0) < alto) todos.push(x.animate({ transform: ['translateY(' + d + 'px)', 'none'] }, op)); });
-      arranca(300); return;
+      arranca(230); return;
     }
     const anc = plAnc(b2, ...grupo, c.g && document.querySelector(c.g)), zc = z ? z.offsetHeight : 0, cerrado = cierra ? plMapa(sy, anc) : pre.cs, dy = cierra && pre.sy - sy > .5 ? pre.sy - sy : 0;
-    if (dy) s.rueda = [pre.sy, sy];
     if (cierra) {
       if (c.filas) { b2.after(...grupo); grupo.forEach((x) => { x.inert = true; x.setAttribute('aria-hidden', 'true'); x.getAnimations({ subtree: true }).forEach((a) => a.cancel()); }); s.fant = grupo; }
       else { const e = c.sal ? document.querySelector(c.sal) : grupo[0]; e.classList.add('saliendo'); s.sal = [e]; }
     } else grupo.forEach((g) => g.getAnimations().forEach((a) => { if (a.animationName === 'an-drop') a.cancel(); }));
-    const exp = plMapa(sy, anc), r = grupo.map((g) => { const q = g.getBoundingClientRect(); return { g, t: q.top + sy, b: q.bottom + sy }; });
-    const G0 = Math.min(...r.map((x) => x.t)), G1 = Math.max(...r.map((x) => x.b)), ult = grupo[grupo.length - 1];
-    const baja = (x, y) => { if (grupo.some((g) => g === x || g.contains(x))) return 0; if (cerrado.has(x)) return y - cerrado.get(x);
-      const p = ult.compareDocumentPosition(x); return z && z.contains(x) && (p & 4) && !(p & 16) ? null : 0; };
-    let d = z ? Math.abs(z.offsetHeight - (cierra ? zc : pre.z0)) : 0;
-    if (!z) exp.forEach((y, x) => { d = Math.max(d, baja(x, y) || 0); });
-    if (!(d > .5)) d = G1 - G0;
+    const exp = plMapa(sy, anc), G1 = Math.max(...grupo.map((g) => g.getBoundingClientRect().bottom + sy)), ult = grupo[grupo.length - 1], enGrupo = (x) => grupo.some((g) => g === x || g.contains(x));
+    const qs = c.filas ? [...document.querySelectorAll(c.q)] : [], qd = qs.length === pre.qs.length ? qs.map((q, k) => pre.qs[k] - q.getBoundingClientRect().top - sy) : [];
+    const antes = (x) => { if (pre.cs.has(x)) return pre.cs.get(x) - exp.get(x); if (!z || !z.contains(x)) return 0;
+      let k = -1; if (c.filas) for (let j = 0; j < qs.length && (qs[j] === x || qs[j].compareDocumentPosition(x) & 4); j++) k = j;
+      const p = ult.compareDocumentPosition(x); if ((p & 4) && !(p & 16) && (k < 0 || qs[k] === b2)) return null; return k < 0 ? 0 : qd[k] || 0; };
+    const he = z ? z.offsetHeight : 0, tc = z ? (cierra ? zc : pre.z0) - he : 0, ta = z && cierra ? pre.z0 - he : 0, pos = new Map();
+    let d = Math.abs(tc - ta);
+    exp.forEach((y, x) => { if (!c.filas && enGrupo(x)) return; pos.set(x, cierra ? [cerrado.has(x) ? cerrado.get(x) - y : 0, antes(x) || 0] : [antes(x), 0]); });
+    if (!z) pos.forEach(([m]) => { d = Math.max(d, -m || 0); });
+    if (!(d > .5)) d = G1 - Math.min(...grupo.map((g) => g.getBoundingClientRect().top + sy));
     const f0 = pre.f == null ? (abre ? 0 : d) : Math.min(d, Math.max(0, pre.f)), f1 = abre ? d : 0;
     if (!(d > .5) || Math.abs(f1 - f0) < .5) { arranca(0); return; }
     s.f0 = f0; s.f1 = f1;
-    const dur = Math.round((abre ? 380 : 300) * Math.max(.5, Math.abs(f1 - f0) / d)), op = { duration: dur, easing: PL_EASE, fill: 'both' };
-    if (z) { const rz = getComputedStyle(z).borderRadius; todos.push(z.animate({ clipPath: [plIns(d - f0, rz), plIns(d - f1, rz)] }, op)); }
-    const F0 = G1 - d + f0, F1 = G1 - d + f1;
-    r.forEach(({ g, t: y0, b: y1 }) => {
-      if (y1 - sy < 0 || y0 - sy - dy > alto) return;
-      const h = y1 - y0, rg = getComputedStyle(g).borderRadius, tapa = (p) => Math.min(h, Math.max(0, y1 - (F0 + (F1 - F0) * p))), ps = [0, 1];
-      [y0, y1].forEach((y) => { const p = (y - F0) / (F1 - F0); if (p > 0 && p < 1) ps.push(p); }); ps.sort((a, b) => a - b);
-      todos.push(g.animate(ps.map((p) => ({ offset: p, clipPath: plIns(tapa(p), rg) })), op));
-    });
-    exp.forEach((y, x) => {
-      const v0 = baja(x, y), m = v0 == null ? -d : -v0; if (m > -.5) return;
-      const a0 = m * (d - f0) / d, a1 = m * (d - f1) / d, v = y - sy;
+    const dur = Math.round((abre ? 280 : 230) * Math.max(.45, Math.abs(f1 - f0) / d)), op = { duration: dur, easing: RES, fill: 'both' }, ty = (a, b) => ({ transform: ['translateY(' + a + 'px)', 'translateY(' + b + 'px)'] });
+    const zz = z || grupo[0], gz = z && !c.filas && !/, 0\)$|transparent/.test(getComputedStyle(grupo[0]).backgroundColor) ? grupo[0] : null, mueve = [];
+    if (dy) todos.push($('app').animate(ty(-dy, 0), op));
+    pos.forEach(([ac, ab], x) => {
+      const m = ac == null ? -d : ac, a0 = m + (ab - m) * f0 / d, a1 = m + (ab - m) * f1 / d, v = exp.get(x) - sy; if (Math.abs(a0) < .5 && Math.abs(a1) < .5) return;
       if (v + x.offsetHeight + Math.max(a0, a1) < 0 || v - dy + Math.min(a0, a1) > alto) return;
-      todos.push(x.animate({ transform: ['translateY(' + a0 + 'px)', 'translateY(' + a1 + 'px)'] }, op));
+      mueve.push([x, a0, a1]);
     });
+    const pag = getComputedStyle(document.documentElement).backgroundColor, tapas = [plTapa(zz, G1, d, alto, pag, !!gz)], t0 = z ? tc + (ta - tc) * f0 / d : f0 - d, t1 = z ? tc + (ta - tc) * f1 / d : f1 - d; s.zs = [zz];
+    if (gz) { tapas.push(plTapa(gz, G1, d, alto, plFondo(zz))); s.zs.push(gz); }
+    s.fant = [...s.fant, ...tapas]; tapas.forEach((x) => todos.push(x.animate(ty(t0, t1), op)));
+    mueve.forEach(([x, a0, a1]) => { if (!enGrupo(x)) { x.classList.add('plm'); s.mov.push(x); } todos.push(x.animate(ty(a0, a1), op)); });
+    if (cierra && z && c.filas) z.querySelectorAll('.mvw').forEach((x) => { if (enGrupo(x) || pre.txt.has(x.textContent) || !plVis(x)) return; todos.push(x.animate({ opacity: [0, 0, 1] }, { duration: dur, easing: 'linear', fill: 'both' })); });
     if (c.fx) { const x = document.querySelector(c.fx); if (plVis(x)) todos.push(x.animate({ opacity: [f0 / d, f1 / d] }, op)); }
     if (c.flecha) { const x = document.querySelector(c.flecha); if (plVis(x)) todos.push(x.animate({ transform: ['rotate(' + 180 * f0 / d + 'deg)', 'rotate(' + 180 * f1 / d + 'deg)'] }, op)); }
-    if (abre && f0 === 0) { let k = 0; (c.filas ? grupo : grupo.flatMap((g) => [...g.children])).forEach((x) => { const q = x.getBoundingClientRect(); if (q.bottom < 0 || q.top > alto || !q.height) return;
-      x.animate({ opacity: [0, 1] }, { duration: 220, delay: 40 + Math.min(k++, 7) * 20, easing: PL_EASE, fill: 'backwards' }); }); }
+    if (abre && f0 === 0) { let k = 0; (c.filas ? grupo : grupo.flatMap((g) => [...g.children])).forEach((x) => { if (tapas.includes(x) || k > 11) return; const q = x.getBoundingClientRect(); if (q.bottom < 0 || q.top > alto || !q.height) return;
+      todos.push(x.animate({ opacity: [0, 1] }, { duration: 160, delay: 20 + Math.min(k++, 7) * 12, easing: 'ease-out', fill: 'backwards' })); }); }
     arranca(dur);
   };
   document.addEventListener('click', (e) => {
     const b = e.target.closest && e.target.closest(PLIEGA.map((c) => c.q).join(', ')); if (!b || !MOV()) return;
-    if (b.id === 'ahTile' && e.target.closest('button:not(#ahVer)')) return;
+    if (b.id === 'ahTile' && e.target.closest('button:not(#ahVer)')) return; if (b.id === 'wMore' && !state.last) return;
     const c = PLIEGA.find((x) => b.matches(x.q)), i = c.filas ? [...document.querySelectorAll(c.q)].indexOf(b) : 0;
     let f = null;
     if (pl && pl.c === c && pl.i === i && pl.an) { const p = pl.an.effect.getComputedTiming().progress; f = pl.f0 + (pl.f1 - pl.f0) * (p == null ? 1 : p); }
@@ -1613,7 +1624,7 @@ html.discreto :is(.ptsl .v, .ptsl small) { filter: blur(7px); }
     const z = c.z ? document.querySelector(c.z) : null;
     document.documentElement.classList.add('plg');
     const anc = plAnc(b, c.g && document.querySelector(c.g));
-    const pre = { c, i, f, sy: scrollY, anc, cs: plMapa(scrollY, anc), z0: z ? z.offsetHeight : 0, viejas: c.filas ? plTras(b, c.filas) : [], gVis: c.g ? plVis(document.querySelector(c.g)) : false };
+    const pre = { c, i, f, sy: scrollY, anc, cs: plMapa(scrollY, anc), z0: z ? z.offsetHeight : 0, viejas: c.filas ? plTras(b, c.filas) : [], qs: c.filas ? [...document.querySelectorAll(c.q)].map((q) => q.getBoundingClientRect().top + scrollY) : [], txt: new Set(z && c.filas ? [...z.querySelectorAll('.mvw')].map((x) => x.textContent) : []), gVis: c.g ? plVis(document.querySelector(c.g)) : false };
     requestAnimationFrame(() => pliega(pre));
   }, true);
   let devDe = null;
@@ -2601,7 +2612,7 @@ html.discreto :is(.ptsl .v, .ptsl small) { filter: blur(7px); }
       const todas = [...document.querySelectorAll('.mvw')], i = todas.indexOf(w) - 1, cad = [];
       for (let x = w.parentElement; x && x !== $('app'); x = x.parentElement) cad.push([x, x.offsetHeight]);
       pre = { sel: '.mvw', i, o: 0, cad, y: i >= 0 ? todas[i].getBoundingClientRect().bottom : 0 };
-      await Promise.race([w.animate({ opacity: [1, 0], transform: ['none', 'translateX(-24px)'] }, { duration: 160, easing: 'cubic-bezier(.4, 0, 1, 1)', fill: 'forwards' }).finished.catch(() => {}), espera(220)]);
+      await Promise.race([w.animate({ opacity: [1, 0], transform: ['none', 'translateX(-24px)'] }, { duration: 130, easing: 'cubic-bezier(.4, 0, 1, 1)', fill: 'forwards' }).finished.catch(() => {}), espera(180)]);
     }
     const devs = m.tipo === 'gasto' ? state.movs.filter((d) => esDev(d) && d.a === m.id) : [];
     const ab0 = m.tipo === 'gasto' ? ligas().abonoDe.get(m.id) : null, ab = ab0 && ligas().cuantas.get(ab0.id) === 1 ? ab0 : null;
@@ -2738,10 +2749,8 @@ html.discreto :is(.ptsl .v, .ptsl small) { filter: blur(7px); }
     box.append(el('div', 'tuparte', 'Tu parte: ' + fmt(round2(num(m.monto) - devs.reduce((s, d) => s + num(d.monto), 0)))));
     return box;
   }
-  let semanaAbierta = false, sem = null;
-  const finSem = () => { if (!sem) return; const s = sem; sem = null; s.todos.forEach((a) => a.cancel()); $('wList').hidden = !semanaAbierta; };
+  let semanaAbierta = false;
   function renderSemana(c) {
-    if (sem) finSem();
     const b = $('wMore'), w = $('wList');
     b.setAttribute('aria-expanded', String(semanaAbierta));
     b.textContent = semanaAbierta ? 'Ocultar gastos de la semana' : 'Ver gastos de la semana';
@@ -2761,49 +2770,10 @@ html.discreto :is(.ptsl .v, .ptsl small) { filter: blur(7px); }
     });
     w.replaceChildren(...out);
   }
-  let ptsAb = false, pts = null;
-  const finPts = () => { if (!pts) return; const s = pts; pts = null; s.todos.forEach((a) => a.cancel()); $('ptsTile').classList.toggle('abierta', ptsAb); };
-  $('ptsTile').addEventListener('click', () => {
-    const k = $('ptsTile'), w = $('ptsList'), abre = !ptsAb;
-    $('ptsVer').setAttribute('aria-expanded', String(abre));
-    if (!MOV()) { finPts(); ptsAb = abre; k.classList.toggle('abierta', abre); if (abre) w.animate({ opacity: [0, 1] }, { duration: 150, easing: 'ease-out' }); return; }
-    let y0, d;
-    if (pts) { const p = pts.an.effect.getComputedTiming().progress; y0 = pts.de + (pts.a - pts.de) * (p == null ? 1 : p); d = pts.d; pts.todos.forEach((a) => a.cancel()); pts = null; }
-    else { const h0 = k.offsetHeight; k.classList.toggle('abierta'); d = Math.abs(k.offsetHeight - h0); y0 = abre ? d : 0; }
-    ptsAb = abre; k.classList.add('abierta');
-    if (!(d > 0)) { k.classList.toggle('abierta', abre); return; }
-    const a = abre ? 0 : d, dur = Math.round((abre ? 380 : 300) * Math.max(.5, Math.abs(a - y0) / d));
-    const sigs = cajas($('app')).filter((x) => { const p = k.compareDocumentPosition(x), r = x.getBoundingClientRect(); return (p & 4) && !(p & 16) && r.bottom > 0 && r.top - d < innerHeight; });
-    const rk = getComputedStyle(k).borderRadius, rw = getComputedStyle(w).borderRadius;
-    const op = { duration: dur, easing: 'cubic-bezier(.2, 0, 0, 1)', fill: 'both' }, clip = (y, r) => 'inset(0 0 ' + y + 'px 0 round ' + r + ')';
-    const an = k.animate({ clipPath: [clip(y0, rk), clip(a, rk)] }, op);
-    const todos = [an, w.animate({ clipPath: [clip(y0, rw), clip(a, rw)] }, op)].concat(sigs.map((x) => x.animate({ transform: ['translateY(' + -y0 + 'px)', 'translateY(' + -a + 'px)'] }, op)));
-    if (abre && y0 === d) [...w.children].forEach((x, i) => x.animate({ opacity: [0, 1], transform: ['translateY(8px)', 'none'] }, { duration: 220, delay: 40 + Math.min(i, 7) * 20, easing: 'cubic-bezier(.2, 0, 0, 1)', fill: 'backwards' }));
-    pts = { an, todos, d, de: y0, a };
-    an.finished.then(() => { if (pts && pts.an === an) finPts(); }, () => {}); setTimeout(() => { if (pts && pts.an === an) finPts(); }, dur + 150);
-  });
+  $('ptsTile').addEventListener('click', () => { const v = !$('ptsTile').classList.contains('abierta'); $('ptsTile').classList.toggle('abierta', v); $('ptsVer').setAttribute('aria-expanded', String(v)); });
   $('ahTile').addEventListener('click', (e) => { if (e.target.closest('button:not(#ahVer)')) return;
     const v = !$('ahTile').classList.contains('abierta'); $('ahTile').classList.toggle('abierta', v); $('ahVer').setAttribute('aria-expanded', String(v)); });
-  $('wMore').addEventListener('click', () => {
-    const h = $('hero'), w = $('wList'), b = $('wMore'), abre = !semanaAbierta;
-    if (!state.last) { semanaAbierta = abre; return; }
-    if (!MOV()) { semanaAbierta = abre; renderSemana(state.last); dolares(w); if (abre) w.animate({ opacity: [0, 1] }, { duration: 150, easing: 'ease-out' }); return; }
-    let y0 = null, d = 0;
-    if (sem) { const p = sem.an.effect.getComputedTiming().progress; y0 = sem.de + (sem.a - sem.de) * (p == null ? 1 : p); d = sem.d; sem.todos.forEach((a) => a.cancel()); sem = null; semanaAbierta = abre; }
-    else if (abre) { const hc = h.offsetHeight; semanaAbierta = true; renderSemana(state.last); dolares(w); d = h.offsetHeight - hc; y0 = d; }
-    else { const ha = h.offsetHeight; w.hidden = true; d = ha - h.offsetHeight; w.hidden = false; semanaAbierta = false; y0 = 0; }
-    b.setAttribute('aria-expanded', String(abre)); b.textContent = abre ? 'Ocultar gastos de la semana' : 'Ver gastos de la semana';
-    if (!(d > 0)) { w.hidden = !abre; return; }
-    const a = abre ? 0 : d, dur = Math.round((abre ? 380 : 300) * Math.max(.5, Math.abs(a - y0) / d));
-    const c = cajas($('app')), alto = innerHeight, sigs = c.slice(c.indexOf(h) + 1).filter((e) => { const r = e.getBoundingClientRect(); return r.bottom > 0 && r.top - d < alto; });
-    const rh = getComputedStyle(h).borderRadius, rw = getComputedStyle(w).borderRadius;
-    const op = { duration: dur, easing: 'cubic-bezier(.2, 0, 0, 1)', fill: 'both' }, clip = (y, r) => 'inset(0 0 ' + y + 'px 0 round ' + r + ')';
-    const an = h.animate({ clipPath: [clip(y0, rh), clip(a, rh)] }, op);
-    const todos = [an, w.animate({ clipPath: [clip(y0, rw), clip(a, rw)] }, op)].concat(sigs.map((e) => e.animate({ transform: ['translateY(' + -y0 + 'px)', 'translateY(' + -a + 'px)'] }, op)));
-    if (abre && y0 === d) [...w.children].forEach((e, i) => e.animate({ opacity: [0, 1], transform: ['translateY(8px)', 'none'] }, { duration: 220, delay: 40 + Math.min(i, 7) * 20, easing: 'cubic-bezier(.2, 0, 0, 1)', fill: 'backwards' }));
-    sem = { an, todos, d, de: y0, a };
-    an.finished.then(() => { if (sem && sem.an === an) finSem(); }, () => {}); setTimeout(() => { if (sem && sem.an === an) finSem(); }, dur + 150);
-  });
+  $('wMore').addEventListener('click', () => { semanaAbierta = !semanaAbierta; if (state.last) { renderSemana(state.last); if (semanaAbierta) dolares($('wList')); } });
   $('hero').addEventListener('click', (e) => { if (!e.target.closest('#wList, #visaBanner, button, a, input')) $('wMore').click(); });
   const sortedMovs = () => state.movs.slice().sort((a, b) => (b.fecha || '').localeCompare(a.fecha || '') || (b.creado || '').localeCompare(a.creado || ''));
 
@@ -3032,7 +3002,7 @@ html.discreto :is(.ptsl .v, .ptsl small) { filter: blur(7px); }
   function verRecien() {
     if (!recien) return; const id = recien; recien = null; if (!MOV()) return;
     const w = [...$('hist').querySelectorAll('.mvw')].find((x) => (filaMov.get(x) || {}).id === id && x.getClientRects().length);
-    if (w) w.animate({ opacity: [0, 1], transform: ['translateY(8px)', 'none'] }, { duration: 220, delay: 120, easing: 'cubic-bezier(.2, 0, 0, 1)', fill: 'backwards' }); }
+    if (w) w.animate({ opacity: [0, 1], transform: ['translateY(8px)', 'none'] }, { duration: 200, delay: 60, easing: RES, fill: 'backwards' }); }
   function renderHist0(t) {
     const todosM = sortedMovs();
     const ligadosM = ligas().ligados, list = todosM.filter((m) => !ligadosM.has(m.id));
@@ -3403,7 +3373,7 @@ html.discreto :is(.ptsl .v, .ptsl small) { filter: blur(7px); }
     ocultar($('toast')); toastQ = null; clearTimeout(toastT);
   });
 
-  const VERSION = '2026-11-03.134';
+  const VERSION = '2026-11-03.135';
   $('ver').textContent = 'Versión ' + VERSION;
   (() => { try {
     const d = Math.min(3, Math.max(1, Math.round(window.devicePixelRatio || 1))), n = 160 * d;
