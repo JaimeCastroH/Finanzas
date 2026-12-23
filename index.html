@@ -557,7 +557,7 @@ html.discreto :is(.fx .t .fsub .sub, #devTit, #devHint, #qHint) { filter: blur(7
   :is(button, .info[role=button]):active { scale: .95; transition: scale .08s ease-out; }
   #fab:active { scale: .86; }
   .tabs button:active { scale: .9; }
-  :root[data-paleta="tinta"] .mini.chk.an-pop { animation: an-pop .3s ease both; background: #F2F2F0 !important; color: #0C0C0D !important; opacity: 1; }
+  .mini.sello { animation: an-pop .3s ease both; }
   @keyframes an-cas { from { opacity: 0; transform: translateY(20px) scale(.97); } 45% { opacity: 1; } to { opacity: 1; transform: none; } }
   .an-in { animation: an-cas .28s var(--baila) backwards; animation-delay: calc(var(--i, 0) * 6ms); }
   @keyframes an-crece { from { clip-path: inset(100% 0 0 0 round 3px); } to { clip-path: inset(0 round 3px); } }
@@ -971,6 +971,15 @@ html.discreto :is(#hero #weekLeft, #rep .rgr):not(.hunde), html.discreto :is(#he
 :root[data-paleta="tinta"] .mvdel { transition: opacity 0s .22s; }
 :root[data-paleta="tinta"] .mvw:is(.abierto, .moviendo) .mvdel { transition: none; }
 .lpa.sale .lpcopia { transform: none; }
+.cortina { position: absolute !important; inset: 0; z-index: 0 !important; overflow: hidden; border-radius: inherit; pointer-events: none; }
+.cortina i { position: absolute; inset: 0; background-size: 160px 160px; }
+:root[data-paleta="tinta"] :is(#pagos, #fijos) .mini.sello { background: #F2F2F0 !important; color: #0C0C0D !important; opacity: 1; }
+:root[data-paleta="tinta"] #fijos .mini.chk:not(.sello) { color: transparent !important; background: none !important; box-shadow: inset 0 0 0 1.5px #8E8E93; }
+.rd .ro.todo { left: auto; right: 0; white-space: nowrap; }
+:is(#weekLeft, .rgr) .rd .ro.todo { left: 0; right: auto; }
+@media (min-width: 1px) {
+  :root[data-paleta="tinta"] #hero #weekLeft:is(*), #rep .rgr:is(*) { overflow: visible; clip-path: inset(0 -100vw 0 0); }
+}
 </style>
 </head>
 <body data-tab="inicio">
@@ -1413,8 +1422,8 @@ html.discreto :is(#hero #weekLeft, #rep .rgr):not(.hunde), html.discreto :is(#he
     };
     return { va, corta, viva: () => !!m };
   };
-  const cajas = (raiz) => { const out = []; for (const e of raiz.children) { if (e.classList.contains('top') || e.hidden) continue; const d = getComputedStyle(e).display;
-    if (d === 'none') continue; if (d === 'contents' || e.matches(ABRIR)) out.push(...cajas(e)); else out.push(e); } return out; };
+  const cajas = (raiz, abre = ABRIR) => { const out = []; for (const e of raiz.children) { if (e.classList.contains('top') || e.hidden) continue; const d = getComputedStyle(e).display;
+    if (d === 'none') continue; if (d === 'contents' || e.matches(abre)) out.push(...cajas(e, abre)); else out.push(e); } return out; };
   const ABRIR = '.duo, #rep, #hist, #pagos, #debts, #fijos';
   let tabAnim = [];
   const animarTab = (queda) => { tabAnim.forEach((e) => e.classList.remove('an-in'));
@@ -1602,9 +1611,9 @@ html.discreto :is(#hero #weekLeft, #rep .rgr):not(.hunde), html.discreto :is(#he
     $('app').inert = true; $('tabs').inert = true;
     setTimeout(() => $('monto').focus(), 50);
   };
-  let volverA = null;
+  let volverA = null, rHasta = 0, alPintar = null;
   let cerrandoArrastre = false;
-  const closeSheet = (como) => { if ($('sheet').hidden) return; if (salidas.has($('sheet')) || (cerrandoArrastre && como !== 'arrastre')) return; cerrandoArrastre = false; $('app').inert = false; $('tabs').inert = false; finHoja(); ocultar($('scrim'), como === 'arrastre'); if (como === 'arrastre' || !gota.va(false)) { ocultar($('sheet'), como === 'arrastre'); if ($('sheet').hidden) gota.fin(); } $('sheet').style.transform = ''; $('scrim').style.opacity = ''; $('scrim').style.transition = ''; editing = null;
+  const closeSheet = (como) => { if ($('sheet').hidden) return; if (salidas.has($('sheet')) || (cerrandoArrastre && como !== 'arrastre')) return; cerrandoArrastre = false; if (MOV()) rHasta = Math.max(rHasta, performance.now() + 170); $('app').inert = false; $('tabs').inert = false; finHoja(); ocultar($('scrim'), como === 'arrastre'); if (como === 'arrastre' || !gota.va(false)) { ocultar($('sheet'), como === 'arrastre'); if ($('sheet').hidden) gota.fin(); } $('sheet').style.transform = ''; $('scrim').style.opacity = ''; $('scrim').style.transition = ''; editing = null;
     const v = volverA; volverA = null; (v && v.isConnected && !v.closest('[inert]') ? v : $('fab')).focus({ preventScroll: true }); };
   let finHoja = () => {};
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('sheet').hidden) closeSheet(); });
@@ -1612,16 +1621,18 @@ html.discreto :is(#hero #weekLeft, #rep .rgr):not(.hunde), html.discreto :is(#he
     const sh = $('sheet'); let antes = null, f = null;
     const piezas = () => [...sh.querySelectorAll('.sheet-inner > :not(form), .sheet-inner > form:not([hidden]) > *')].filter((e) => e.getClientRects().length);
     const quieta = () => !sh.hidden && MOV() && !salidas.has(sh) && !sh.style.transform && !sh.classList.contains('drag-anim') && !sh.classList.contains('gotea') && (sh.dataset.desde === 'fab' ? (sh.querySelector('.sheet-inner').scrollHeight <= sh.querySelector('.sheet-inner').clientHeight + 1) : sh.scrollHeight <= sh.clientHeight + 1) && !sh.getAnimations().some((a) => (!f || a !== f.an) && a.playState === 'running');
-    finHoja = () => { if (!f) return; const x = f; f = null; x.todos.forEach((a) => a.cancel()); sh.style.paddingTop = ''; };
+    const dentro = sh.querySelector('.sheet-inner');
+    finHoja = () => { if (!f) return; const x = f; f = null; x.todos.forEach((a) => a.cancel()); sh.style.paddingTop = ''; dentro.style.overflow = ''; if (!dentro.style.length) dentro.removeAttribute('style'); };
     const mover = (a) => {
       const top1 = sh.getBoundingClientRect().top, ps = piezas();
       if (Math.abs(a.top - top1) < 1 && ps.every((e) => a.pos.has(e) && Math.abs(a.pos.get(e) - e.getBoundingClientRect().top) < 1)) return;
       if (top1 > a.top + 1) sh.style.paddingTop = parseFloat(getComputedStyle(sh).paddingTop) + top1 - a.top + 'px';
+      dentro.style.overflow = 'visible';
       const caja = sh.getBoundingClientRect().top, r = getComputedStyle(sh).borderTopLeftRadius;
       const op = { duration: 220, easing: RES, fill: 'both' }, clip = (y) => 'inset(' + y + 'px 0 -200px 0 round ' + r + ' ' + r + ' 0 0)';
       const an = sh.animate({ clipPath: [clip(a.top - caja), clip(top1 - caja)] }, op), todos = [an];
       ps.forEach((e) => { const y = e.getBoundingClientRect().top;
-        if (!a.pos.has(e)) todos.push(e.animate({ opacity: [0, 1, 1], translate: ['0 14px', '0 0'] }, { duration: 240, delay: 40, easing: BAILA, fill: 'backwards' }));
+        if (!a.pos.has(e)) todos.push(e.animate({ opacity: [0, 1, 1], translate: ['0 14px', '0 0'] }, { duration: 240, delay: 20, easing: BAILA, fill: 'backwards' }));
         else if (Math.abs(a.pos.get(e) - y) > .5) todos.push(e.animate({ transform: ['translateY(' + (a.pos.get(e) - y) + 'px)', 'none'] }, op)); });
       f = { an, todos }; an.finished.then(() => { if (f && f.an === an) finHoja(); }, () => {}); setTimeout(() => { if (f && f.an === an) finHoja(); }, 420);
     };
@@ -1661,6 +1672,19 @@ html.discreto :is(#hero #weekLeft, #rep .rgr):not(.hunde), html.discreto :is(#he
   const svFin = () => { if (!sv) return; const s = sv; sv = null; s.todos.forEach((a) => a.cancel()); s.k.style.minHeight = ''; };
   const cadena = (x) => { const c = []; for (; x && x !== $('app'); x = x.parentElement) c.push([x, x.offsetHeight]); return c; };
   const plegaCon = (fila, fn) => { if (!MOV() || !fila.isConnected) { fn(); return; } const pre = { lista: fila.parentElement, o: 0, cad: cadena(fila.parentElement), y: fila.getBoundingClientRect().bottom }; fn(); plegar(pre); };
+  const saleFila = (fila, btn) => {
+    if (!MOV() || !fila || !plVis(fila)) return;
+    const q = fila.getBoundingClientRect(), ya = performance.now(), antes = Math.max(0, rHasta - ya) + (btn ? 270 : 0); if (q.bottom < 0 || q.top > innerHeight) return;
+    rHasta = ya + antes + 130; fila.style.pointerEvents = 'none';
+    if (btn) { btn.style.minWidth = btn.offsetWidth + 'px'; btn.textContent = '✓'; btn.classList.add('sello'); }
+    setTimeout(() => { if (fila.isConnected) fila.animate({ opacity: [1, 0], translate: ['0 0', '-24px 0'] }, { duration: 130, easing: SALE, fill: 'forwards' }); }, antes);
+    alPintar = () => { if (!fila.isConnected) return null; const pre = { lista: fila.parentElement, o: 0, cad: cadena(fila.parentElement), y: fila.getBoundingClientRect().top }; return () => plegar(pre); };
+  };
+  const claveF = (x) => (filaMov.get(x) || {}).id || x.dataset.k || '';
+  const entraFila = () => { if (!MOV() || alPintar) return; alPintar = () => {
+    const ls = ['hist', 'wList', 'pagos', 'fijos'].map($).filter(plVis).map((l) => ({ l, cad: cadena(l), ks: new Set([...l.children].map(claveF)) }));
+    return () => { for (const { l, cad, ks } of ls) { const n = plVis(l) && [...l.children].find((x) => { const k = claveF(x); return k && !ks.has(k) && plVis(x); }); if (!n) continue;
+      const y = n.getBoundingClientRect().top; if (y < innerHeight) plegar({ lista: l, o: 0, cad, y, izq: true }); return; } }; }; };
   const plegar = (pre) => {
     svFin();
     const a = pre.lista ? null : document.querySelectorAll(pre.sel)[pre.i];
@@ -1670,7 +1694,7 @@ html.discreto :is(#hero #weekLeft, #rep .rgr):not(.hunde), html.discreto :is(#he
     if (ancla && ancla !== k && Math.abs(seam - pre.y) > 1) return;
     const dentro = []; if (ancla) for (let x = ancla; x !== k; x = x.parentElement) for (let y = x.nextElementSibling; y; y = y.nextElementSibling) if (y.getClientRects().length) dentro.push(y);
     if (pre.lista && k.contains(pre.lista)) for (const y of pre.lista.children) if (y.getClientRects().length && y.getBoundingClientRect().top >= seam - 1) dentro.push(y);
-    const fuera = cajas($('app')).filter((x) => { const p = k.compareDocumentPosition(x); return (p & 4) && !(p & 16); });
+    const kb = k.getBoundingClientRect().bottom, fuera = cajas($('app'), '.duo, #rep').filter((x) => !k.contains(x) && !x.contains(k) && x.getClientRects().length && x.getBoundingClientRect().top >= kb - 1);
     const alto = innerHeight, m = Math.abs(s), rd = dentro.map((x) => x.getBoundingClientRect()), rf = fuera.map((x) => x.getBoundingClientRect());
     const cs = getComputedStyle(k), rad = cs.borderRadius, crece = s < 0;
     const op = { duration: Math.round(Math.min(280, Math.max(200, 180 + m * .4))), easing: RES, fill: 'both' }, clip = (y) => 'inset(0 0 ' + y + 'px 0 round ' + rad + ')';
@@ -1679,7 +1703,7 @@ html.discreto :is(#hero #weekLeft, #rep .rgr):not(.hunde), html.discreto :is(#he
     todos.push(k.animate(cs.overflowY === 'visible' ? { opacity: [1, 1] } : { clipPath: crece ? [clip(m), clip(0)] : [clip(0), clip(m)] }, op));
     dentro.forEach((x, i) => { if (d > 0 && rd[i].top < seam + d - 1) nuevos.push(x); else if (rd[i].bottom + m > 0 && rd[i].top - m < alto) mover(x, s, 0); });
     fuera.forEach((x, i) => { if (rf[i].bottom + m > 0 && rf[i].top - m < alto) mover(x, crece ? s : 0, crece ? 0 : -s); });
-    nuevos.forEach((x, i) => x.animate({ opacity: [0, 1, 1], translate: ['0 14px', '0 0'] }, { duration: 240, delay: 20 + compas(Math.min(i, 7)) * 6, easing: BAILA, fill: 'backwards' }));
+    nuevos.forEach((x, i) => x.animate({ opacity: [0, 1, 1], translate: [pre.izq ? '-24px 0' : '0 14px', '0 0'] }, { duration: 240, delay: 20 + compas(Math.min(i, 7)) * 6, easing: BAILA, fill: 'backwards' }));
     const an = todos[0]; sv = { an, todos, s, k, sel: pre.sel, i: pre.i };
     an.finished.then(() => { if (sv && sv.an === an) svFin(); }, () => {}); setTimeout(() => { if (sv && sv.an === an) svFin(); }, op.duration + 150);
   };
@@ -2237,7 +2261,7 @@ html.discreto :is(#hero #weekLeft, #rep .rgr):not(.hunde), html.discreto :is(#he
     const mFijo = marcaFijo(f, ms), viejo = ms < today().slice(0, 7); if (!db || btn.disabled || marcandoFijo.has(mFijo) || !tocar()) return;
     btn.disabled = true; marcandoFijo.add(mFijo);
     try {
-      if (MOV() && btn.classList.contains('chk')) { btn.classList.add('an-pop'); await espera(260); }
+      saleFila(btn.closest('.pay, .fx'), btn);
       const idF = nuevoId(), qs = [await db.collection('movs').add({ tipo: 'gasto', categoria: 'fijo', medio: f.medio || 'cuenta', monto: num(f.monto), fecha: viejo ? diaFijo(f, ms) : today(), pago_id: mFijo, nota: f.nombre, creado: new Date().toISOString() }, idF)];
       if (f.medio === 'visa') qs.push(await db.collection('movs').add({ tipo: 'pago', a: 'visa', monto: num(f.monto), fecha: today(), nota: 'Abono de compras con Visa', concepto: 'abono:' + idF, creado: new Date().toISOString() }));
       avisoDeshacer((f.medio === 'visa' ? 'Pagado y abonado: ' : 'Pagado: ') + f.nombre + ' ' + fmt(num(f.monto)), qs);
@@ -2256,6 +2280,7 @@ html.discreto :is(#hero #weekLeft, #rep .rgr):not(.hunde), html.discreto :is(#he
       const row = el('div', 'pay' + (n < 0 ? ' late' : n <= 3 ? ' soon' : ''));
       const d = el('div', 'd'); d.append(el('b', null, String(parse(p.fecha).getDate())), el('span', null, MES3[parse(p.fecha).getMonth()]));
       const tx = el('div', 't'); tx.append(el('div', null, p.nombre), notaPago(p, n));
+      row.dataset.k = p.id;
       if (p.nota && corta(p.nota) !== p.nota) {
         const vis = (v) => { row.classList.toggle('nota', v); tx.setAttribute('aria-expanded', String(v)); };
         tx.tabIndex = 0; tx.setAttribute('role', 'button'); vis(notasAbiertas.has(p.id));
@@ -2269,6 +2294,7 @@ html.discreto :is(#hero #weekLeft, #rep .rgr):not(.hunde), html.discreto :is(#he
         if (p.fijo) { pagarFijo(p.fijo, p.ms, btn); return; }
         if (!db || !tocar()) return;
         const now = new Date().toISOString(); const qs = [];
+        saleFila(row, btn);
         const pend = partesPend(p), tot = pend.reduce((s, x) => s + num(x.monto), 0);
         for (const part of pend) qs.push(await db.collection('movs').add({ tipo: 'pago', a: part.a, monto: num(part.monto), fecha: today(), pago_id: p.id, nota: p.nombre, creado: now }));
         avisoDeshacer('Pagado: ' + p.nombre + ' ' + fmt(tot), qs);
@@ -2743,7 +2769,7 @@ html.discreto :is(#hero #weekLeft, #rep .rgr):not(.hunde), html.discreto :is(#he
       t.append(el('div', null, f.nombre), fsub); r.append(el('b', null, fmt(num(f.monto))));
       if (daysTo(cae) <= -3) { const btn = el('button', 'mini chk', '✓'); btn.type = 'button'; btn.setAttribute('aria-label', 'Marcar ' + f.nombre + (viejo ? ' de ' + MESES[+ms.slice(5, 7) - 1] : '') + ' como pagado');
         btn.disabled = marcandoFijo.has(marcaFijo(f, ms)); btn.addEventListener('click', () => pagarFijo(f, ms, btn)); r.append(btn); }
-      row.append(icon('fijo'), t, r); return row;
+      row.append(icon('fijo'), t, r); row.dataset.k = marcaFijo(f, ms); return row;
     });
     if (listos.length) {
       const b = el('button', 'masad'); b.type = 'button'; b.setAttribute('aria-expanded', String(pagadosAbiertos));
@@ -2754,7 +2780,7 @@ html.discreto :is(#hero #weekLeft, #rep .rgr):not(.hunde), html.discreto :is(#he
         const m = cobro(f, mes), va = num(m.monto), ant = cobro(f, mesAnt), vb = ant ? num(ant.monto) : 0, dif = round2(va - vb), cambio = vb > 0 && Math.abs(dif) / vb > 0.05;
         const row = el('div', 'fx fhecho'), t = el('div', 't'), fsub = el('div', 'fsub'), r = el('div', 'r'), q = el('button', 'mini', 'Quitar');
         fsub.append(el('span', 'sub' + (cambio ? (dif > 0 ? ' sube' : ' baja') : ''), cambio ? (dif > 0 ? 'Subió ' : 'Bajó ') + fmt(Math.abs(dif)) + ' desde ' + MESES[+mesAnt.slice(5, 7) - 1].slice(0, 3) : 'El ' + short(m.fecha)));
-        t.append(el('div', null, f.nombre), fsub); q.type = 'button'; q.setAttribute('aria-label', 'Quitar el pago de ' + f.nombre); q.addEventListener('click', () => { if (tocar()) borrarMov(m); });
+        t.append(el('div', null, f.nombre), fsub); q.type = 'button'; q.setAttribute('aria-label', 'Quitar el pago de ' + f.nombre); q.addEventListener('click', () => { if (tocar()) { saleFila(row); borrarMov(m); } });
         r.append(el('b', null, fmt(va)), q); row.append(icon('fijo'), t, r); out.push(row);
       });
     }
@@ -2817,14 +2843,7 @@ html.discreto :is(#hero #weekLeft, #rep .rgr):not(.hunde), html.discreto :is(#he
   };
   const borrarMov = async (m) => {
     if (!db) return;
-    let pre = null;
-    const w = MOV() ? [...document.querySelectorAll('.mvw')].find((x) => filaMov.get(x) === m && x.getClientRects().length) : null, rw = w && w.getBoundingClientRect();
-    if (rw && rw.bottom > 0 && rw.top < innerHeight) {
-      const todas = [...document.querySelectorAll('.mvw')], i = todas.indexOf(w) - 1, cad = [];
-      for (let x = w.parentElement; x && x !== $('app'); x = x.parentElement) cad.push([x, x.offsetHeight]);
-      pre = { sel: '.mvw', i, o: 0, cad, y: i >= 0 ? todas[i].getBoundingClientRect().bottom : 0 };
-      await Promise.race([w.animate({ opacity: [1, 0], transform: ['none', 'translateX(-24px)'] }, { duration: 130, easing: SALE, fill: 'forwards' }).finished.catch(() => {}), espera(180)]);
-    }
+    if (MOV()) saleFila([...document.querySelectorAll('.mvw')].find((x) => (filaMov.get(x) || {}).id === m.id && plVis(x)));
     const devs = m.tipo === 'gasto' ? state.movs.filter((d) => esDev(d) && d.a === m.id) : [];
     const ab0 = m.tipo === 'gasto' ? ligas().abonoDe.get(m.id) : null, ab = ab0 && ligas().cuantas.get(ab0.id) === 1 ? ab0 : null;
     const qs = [await db.doc('movs/' + m.id).delete()];
@@ -2832,7 +2851,6 @@ html.discreto :is(#hero #weekLeft, #rep .rgr):not(.hunde), html.discreto :is(#he
     if (ab) qs.push(await db.doc('movs/' + ab.id).delete());
     const apa = deQuincena(m);
     for (const x of apa) qs.push(await db.doc('movs/' + x.id).delete());
-    if (pre) { if (rPend) { clearTimeout(rPend); rPend = 0; render(); } plegar(pre); }
     avisoDeshacer('Borrado: ' + desc(m).what + ' ' + fmt(Math.abs(num(m.monto))) + (devs.length ? (devs.length === 1 ? ' y su devolución' : ' y sus devoluciones') : '') + (ab ? ' y su abono' : '') + (apa.some((x) => x.tipo === 'pago') ? ' y su pago del préstamo' : '') + (apa.some((x) => x.tipo === 'ahorro') ? ' y su apartado al ahorro' : ''), qs);
   };
 
@@ -2865,7 +2883,7 @@ html.discreto :is(#hero #weekLeft, #rep .rgr):not(.hunde), html.discreto :is(#he
     const d = el('div', 'mov'); d.append(icon(key), info, r);
     if (editable) d.addEventListener('click', (e) => { if (!e.target.closest('.info, .sr') && !w.classList.contains('abierto')) editMov(m); });
     const slot = el('button', 'mvdel', 'Borrar'); slot.type = 'button'; slot.tabIndex = -1; slot.setAttribute('aria-hidden', 'true');
-    slot.addEventListener('click', () => { if (!tocar()) return; borradoEn = Date.now(); cerrarMov(); borrarMov(m); });
+    slot.addEventListener('click', () => { if (!tocar()) return; borradoEn = Date.now(); if (MOV()) movAbierto = null; else cerrarMov(); borrarMov(m); });
     w.append(slot, d); deslizable(w, d); filaMov.set(w, m); return w;
   }
   let movAbierto = null;
@@ -2994,7 +3012,7 @@ html.discreto :is(#hero #weekLeft, #rep .rgr):not(.hunde), html.discreto :is(#he
     const v = !$('ahTile').classList.contains('abierta'); $('ahTile').classList.toggle('abierta', v); $('ahVer').setAttribute('aria-expanded', String(v)); if (!v && !$('ahForm').hidden) ahToggle(false); });
   $('wMore').addEventListener('click', () => { semanaAbierta = !semanaAbierta; if (state.last) { renderSemana(state.last); if (semanaAbierta) dolares($('wList')); } });
   $('hero').addEventListener('click', (e) => { if (!e.target.closest('#wList, #visaBanner, button, a, input')) $('wMore').click(); });
-  const sortedMovs = () => state.movs.slice().sort((a, b) => (b.fecha || '').localeCompare(a.fecha || '') || (b.creado || '').localeCompare(a.creado || ''));
+  const sortedMovs = () => state.movs.slice().sort((a, b) => (b.fecha || '').localeCompare(a.fecha || '') || (b.creado || '').localeCompare(a.creado || '') || (a.creado ? String(b.id || '').localeCompare(String(a.id || '')) : 0));
 
   const repMes = (f) => String(f || '').slice(0, 7);
   const repSuma = (mes, n) => { let [y, m] = mes.split('-').map(Number); m += n; while (m < 1) { m += 12; y--; } while (m > 12) { m -= 12; y++; } return y + '-' + pad(m); };
@@ -3242,7 +3260,7 @@ html.discreto :is(#hero #weekLeft, #rep .rgr):not(.hunde), html.discreto :is(#he
     list.forEach((m) => { const g = m.tipo === 'gasto' ? m : esDev(m) ? porId.get(m.a) : null; if (!g || g.tipo !== 'gasto') return;
       gastoDia.set(g.fecha, (gastoDia.get(g.fecha) || 0) + (g === m ? 1 : -1) * num(m.monto)); });
     const pagoDia = new Map(); list.forEach((m) => { if (m.tipo === 'pago' && !(m.a === 'visa' && !m.pago_id)) pagoDia.set(m.fecha, (pagoDia.get(m.fecha) || 0) + num(m.monto)); });
-    const nFila = new Map(); list.forEach((m) => { const g = esDev(m) ? porId.get(m.a) : null; if (g && (g.fecha === m.fecha || conPadre.has(m.id))) return; nFila.set(m.fecha, (nFila.get(m.fecha) || 0) + 1); });
+    const nFila = new Map(); list.forEach((m) => { const g = esDev(m) ? porId.get(m.a) : null; if (g && (B(g.fecha) === B(m.fecha) || conPadre.has(m.id))) return; nFila.set(m.fecha, (nFila.get(m.fecha) || 0) + 1); });
     const rango = (w) => { const f = addDays(w, 6), a = parse(w), b = parse(f), y = b.getFullYear() !== parse(t).getFullYear() ? ' ' + b.getFullYear() : '';
       return (a.getMonth() === b.getMonth() ? a.getDate() : short(w)) + ' – ' + short(f) + y; };
     const fechasB = new Map(); [...cuantos.keys()].forEach((f) => { const k = B(f); if (!fechasB.has(k)) fechasB.set(k, []); fechasB.get(k).push(f); });
@@ -3308,7 +3326,12 @@ html.discreto :is(#hero #weekLeft, #rep .rgr):not(.hunde), html.discreto :is(#he
   function ajustaCifra(e) { if (!e || !e.isConnected) return; e.style.fontSize = ''; pegaCifras(e); const w = e.clientWidth; if (w && e.scrollWidth > w + 1) { e.style.fontSize = Math.floor(parseFloat(getComputedStyle(e).fontSize) * w / e.scrollWidth * .97) + 'px'; pegaCifras(e); } }
   const ajustaGrande = () => { ajustaCifra($('weekLeft')); ajustaCifra(document.querySelector('#rep .rgr')); };
   if (document.fonts) document.fonts.ready.then(() => ajustaGrande());
-  render = function () { renderBase(); dolares(); ajustaGrande(); cifrasVivas(); };
+  const semanaV = () => { const v = valorDe($('weekLeft')); return v === null ? null : $('hero').classList.contains('bad') ? -v : v; };
+  const cortina = (h, bg, img, sube) => { const a = h.querySelector('.cortina'); if (a) a.remove(); const c = el('i', 'cortina'), b = el('i'); c.setAttribute('aria-hidden', 'true'); b.style.backgroundColor = bg; b.style.backgroundImage = img; c.append(b); h.prepend(c);
+    const an = b.animate({ transform: ['none', 'translateY(' + (sube ? -101 : 101) + '%)'] }, { duration: 350, easing: RES, fill: 'forwards' }), fin = () => c.remove(); an.finished.then(fin, fin); setTimeout(fin, 700); };
+  render = function () { const h = $('hero'), vale = barrasListas && MOV() && plVis(h), cs = vale ? getComputedStyle(h) : null, bg = cs && cs.backgroundColor, img = cs && cs.backgroundImage, v0 = vale ? (vivas.get('weekLeft') || {}).v : null;
+    renderBase(); dolares(); ajustaGrande(); const v1 = semanaV(); cifrasVivas();
+    if (vale && getComputedStyle(h).backgroundColor !== bg) cortina(h, bg, img, v1 !== null && v0 !== null && v1 > v0); };
   if (window.ResizeObserver) new ResizeObserver((es) => { if (es[0] && es[0].contentRect.width) ajustaGrande(); }).observe($('hero'));
 
   const VIVAS = ['weekLeft', 'tCuenta', 'tAhorro', 'tDeben', 'pvVal'];
@@ -3317,13 +3340,13 @@ html.discreto :is(#hero #weekLeft, #rep .rgr):not(.hunde), html.discreto :is(#he
     && ch[2].nodeType === 3 && /^\d{1,3}(,\d{3})*$/.test(ch[2].nodeValue) && ch[3].nodeType === 1 && ch[3].classList.contains('ct') && /^\.\d\d$/.test(ch[3].textContent); };
   const valorDe = (e) => { if (!formaCifra(e)) return null; const ch = e.childNodes; const n = parseFloat(ch[2].nodeValue.replace(/,/g, '') + ch[3].textContent); return ch[0].nodeValue ? -n : n; };
   const partesV = (v) => { const c = Math.round(Math.abs(v) * 100); return { s: c && v < 0 ? '−' : '', i: Math.floor(c / 100).toLocaleString('en-US'), d: String(c % 100).padStart(2, '0') }; };
-  const digitos = (nuevo, viejo, dir, k0) => { let out = '', k = k0; const L = Math.max(nuevo.length, viejo.length), n = nuevo.padStart(L, ' '), o = viejo.padStart(L, ' ');
+  const digitos = (nuevo, viejo, dir, k0) => { let out = '', k = k0; if (nuevo.length < viejo.length) return { html: '<span class="rd ' + dir + '" style="--k:' + k + '"><span class="rn">' + nuevo + '</span><span class="ro todo" aria-hidden="true">' + viejo + '</span></span>', k: k + 1 }; const L = Math.max(nuevo.length, viejo.length), n = nuevo.padStart(L, ' '), o = viejo.padStart(L, ' ');
     for (let j = 0; j < L; j++) { const ch = n[j], och = o[j]; if (ch === ' ') continue;
       if (och === ch || ch === ',') { out += ch; continue; }
       out += '<span class="rd ' + dir + '" style="--k:' + (k++) + '"><span class="rn">' + ch + '</span>' + (och !== ' ' && och !== ',' ? '<span class="ro" aria-hidden="true">' + och + '</span>' : '') + '</span>'; }
     return { html: out, k }; };
   const rodar = (e, de, a, reg, ya = 0) => {
-    const fin = e.innerHTML, P = partesV(de), Q = partesV(a), dir = a >= de ? 'up' : 'dn';
+    const fin = e.innerHTML, P = partesV(de), Q = partesV(a), dir = a >= de ? 'up' : 'dn'; if (e.id === 'weekLeft') Q.s = '';
     const ip = digitos(Q.i, P.i, dir, 0), cp = digitos(Q.d, P.d, dir, ip.k);
     e.innerHTML = Q.s + '<span class="dl">$</span>' + ip.html + '<span class="ct">.' + cp.html + '</span>';
     if (e.id === 'weekLeft') pegaCifras(e, Q.i);
@@ -3332,7 +3355,7 @@ html.discreto :is(#hero #weekLeft, #rep .rgr):not(.hunde), html.discreto :is(#he
   function cifrasVivas() {
     const mov = MOV();
     VIVAS.forEach((id) => {
-      const e = $(id); if (!e) return; const v = valorDe(e); const a = vivas.get(id);
+      const e = $(id); if (!e) return; const v = id === 'weekLeft' ? semanaV() : valorDe(e); const a = vivas.get(id);
       if (a && a.raf) clearTimeout(a.raf);
       const de = a ? (a.raf ? a.ahora : a.v) : null;
       vivas.set(id, { v, ahora: v, raf: 0 });
@@ -3491,9 +3514,9 @@ html.discreto :is(#hero #weekLeft, #rep .rgr):not(.hunde), html.discreto :is(#he
     e.hidden = !(hay && claveMala); if (!e.hidden) e.textContent = 'La clave no coincide · ' + n + (n === 1 ? ' cambio guardado en el teléfono' : ' cambios guardados en el teléfono') + '. Revísala en Ajustes.';
     senal = hay && !claveMala ? (errorHoja && navigator.onLine ? 'Sin respuesta' : 'Sin señal') + ' · ' + n + ' por subir' : ''; ponLinea();
   }
-  let rPend = 0, rHasta = 0;
+  let rPend = 0;
   const ocupado = () => MOV() && (plPre || !!pl || !!sv || tabAnim.length > 0 || performance.now() < rHasta);
-  const pedirRender = () => { if (rPend) return; let n = 0; const g = () => { if (ocupado() && n++ < 40) { rPend = setTimeout(g, 30); return; } rPend = 0; render(); }; rPend = setTimeout(g, 0); };
+  const pedirRender = () => { if (rPend) return; let n = 0; const g = () => { if (ocupado() && n++ < 60) { rPend = setTimeout(g, Math.max(4, Math.min(24, rHasta > performance.now() ? rHasta - performance.now() : 24))); return; } rPend = 0; const f = alPintar; alPintar = null; const tras = f ? f() : null; render(); if (tras) tras(); }; rPend = setTimeout(g, 0); };
   function encolar(accion, mov) {
     const qid = nuevoId();
     const crudo = accion === 'agregar' ? null : crudos.get(mov.id);
@@ -3505,7 +3528,8 @@ html.discreto :is(#hero #weekLeft, #rep .rgr):not(.hunde), html.discreto :is(#he
     return qid;
   }
   function deshacer(qids) {
-    let c = cola.get(); const inversas = [];
+    let c = cola.get(); const inversas = [], ids = new Set(qids.map((q) => hechos.get(q)).filter((o) => o && o.accion === 'agregar').map((o) => o.mov.id));
+    const fila = ids.size && [...document.querySelectorAll('.mvw')].find((x) => ids.has((filaMov.get(x) || {}).id) && plVis(x)); if (fila) saleFila(fila); else entraFila();
     for (const qid of qids.slice().reverse()) {
       const i = c.findIndex((op) => op.qid === qid);
       if (i >= 0 && qid !== enviando) { const env = c[i].env; c.splice(i, 1); if (!intentados.has(qid) && !env) continue; }
@@ -3575,13 +3599,13 @@ html.discreto :is(#hero #weekLeft, #rep .rgr):not(.hunde), html.discreto :is(#he
     }; }
   } : null;
 
-  let toastT = null, toastQ = null, toastFin = null, toastVa = null;
+  let toastT = null, toastQ = null, toastFin = null, toastVa = null, toastE = 0;
   function avisoDeshacer(txt, qids, alDeshacer, va) {
     $('toastTxt').textContent = txt; toastQ = qids; toastFin = alDeshacer || null; toastVa = va || null; $('toastTxt').classList.toggle('va', !!va);
-    const t = $('toast'); mostrar(t); t.classList.remove('in'); void t.offsetWidth; t.classList.add('in');
+    const t = $('toast'), sale = () => { mostrar(t); t.classList.remove('in'); void t.offsetWidth; t.classList.add('in'); }; clearTimeout(toastE); if (MOV() && !$('sheet').hidden) { ocultar(t); toastE = setTimeout(sale, 200); } else sale();
     clearTimeout(toastT); toastT = setTimeout(cerrarToast, 9000);
   }
-  const quitarToast = () => { clearTimeout(toastT); toastQ = null; toastFin = null; ocultar($('toast')); };
+  const quitarToast = () => { clearTimeout(toastT); clearTimeout(toastE); toastQ = null; toastFin = null; ocultar($('toast')); };
   function cerrarToast() { if ($('toast').contains(document.activeElement)) { toastT = setTimeout(cerrarToast, 3000); return; } ocultar($('toast')); toastQ = null; }
   $('toastTxt').addEventListener('click', () => { const m = toastVa && state.movs.find((x) => x.id === toastVa); if (m && tocar()) editMov(m); });
   $('toastBtn').addEventListener('click', () => {
@@ -3589,7 +3613,7 @@ html.discreto :is(#hero #weekLeft, #rep .rgr):not(.hunde), html.discreto :is(#he
     ocultar($('toast')); toastQ = null; clearTimeout(toastT);
   });
 
-  const VERSION = '2026-11-03.142';
+  const VERSION = '2026-11-03.143';
   $('ver').textContent = 'Versión ' + VERSION;
   (() => { try {
     const d = Math.min(3, Math.max(1, Math.round(window.devicePixelRatio || 1))), n = 160 * d;
