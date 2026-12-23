@@ -590,8 +590,8 @@ html.discreto :is(.fx .t .fsub .sub, #devTit, #devHint, #qHint) { filter: blur(7
 html.discreto #hist .dtot { filter: blur(7px); }
 :root[data-paleta="tinta"] .hero.ok.ritmo .wfill { background: var(--warn) !important; }
 .rd { display: inline-block; position: relative; }
-.rd .rn { display: inline-block; animation: rdEntra .35s cubic-bezier(.28, .45, .08, 1) both; animation-delay: calc(var(--k) * 20ms); }
-.rd .ro { position: absolute; left: 0; top: 0; animation: rdSale .35s cubic-bezier(.28, .45, .08, 1) both; animation-delay: calc(var(--k) * 20ms); }
+.rd .rn { display: inline-block; animation: rdEntra .35s cubic-bezier(.28, .45, .08, 1) both; animation-delay: calc(var(--k) * 20ms - var(--ya, 0ms)); }
+.rd .ro { position: absolute; left: 0; top: 0; animation: rdSale .35s cubic-bezier(.28, .45, .08, 1) both; animation-delay: calc(var(--k) * 20ms - var(--ya, 0ms)); }
 .rd.up { --d: .62em; } .rd.dn { --d: -.62em; }
 :root[data-paleta="tinta"] :is(#hist, #pagos, #fijos, #debts) :is(.plm.banda, .plm.masad, .plm.mvw, .plm.pay, .plm.fx, .plm.debt, .plida .mvw):is(*) { border-top-color: #303033 !important; }
 :root[data-paleta="tinta"] #hist :is(.plm, .plida) .mov { background: none; }
@@ -905,6 +905,40 @@ html.discreto :is(.ptsl .v, .ptsl small) { filter: blur(7px); }
 #ptsTile .ptsl .pdr .v :is(.dl, .ct) { font-size: 1em; }
 .ptsl .pdr.no .pdn { color: var(--muted); }
 .ptsl .pdh { padding: 12px 0 4px; font-size: 12.5px; color: var(--muted); }
+:root[data-paleta="tinta"] #hero #weekLeft { font-variant-numeric: normal; }
+:root[data-paleta="tinta"] #hero.bad :is(.wsub, .note, .dl, .ct):is(*) { color: var(--ht); }
+:root[data-paleta="tinta"] #hero.bad .big :is(.dl, .ct):is(*) { color: var(--ht); }
+#ptsTile > b :is(.dl, .ct) { color: color-mix(in srgb, var(--pt) 88%, transparent) !important; }
+#rep .rgr :is(.dl, .ct) { color: color-mix(in srgb, var(--ht) 70%, transparent); }
+.ver { opacity: 1; }
+:root[data-paleta="tinta"] { --warn: #FFE53B; }
+:root[data-paleta="tinta"] #pagos .pay { border-radius: 0; padding-left: 0; padding-right: 0; }
+#pagos .masad { padding-left: 0; padding-right: 0; }
+:root[data-paleta="tinta"] #hist :is(.devs, .tuparte) + .mvw { border-top: 1px solid #232326; }
+:root[data-paleta="tinta"] #pagos > .pay.late:first-child .d { background: #F2464A; }
+:root[data-paleta="tinta"] :is(.ptsl .v, .debenl .v, .cerr .intv, .hres b) .ct { font-size: .8em; }
+:is(.wbar, .ebar) { margin-left: 0; margin-right: 0; }
+.amount input { min-width: 0; }
+select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%238E8E93' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+#hQ:focus { background: none; border-radius: 0; }
+#rep .rhist { position: relative; }
+#rep .rhist::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; background: var(--grano) 0 0 / 160px 160px; }
+.toast:is(#toast) { background-color: #2A2A2D !important; }
+.btn.qgo { box-shadow: none; }
+.chips .chip { border-width: 0; padding: 12px 6px; }
+:is(#visaBtn, .debechips button, .aj-act .mini)::before { content: ''; position: absolute; inset: -8px -3px; }
+:is(#debeMas, #debeRow .dx, .bx .del)::before { content: ''; position: absolute; inset: -13px -8px; }
+.devln { padding: 12px 0; }
+#visaBtn, #debeMas, #debeRow .dx, .debechips button, .bx .del, .aj-act .mini { position: relative; }
+:root[data-paleta="tinta"] #pagos > .pay.late:not(:first-child) .d :is(b, span) { color: #FF6467; }
+.pay.soon { background: none; }
+#rep .rhist, #cierre:is(*), .toast:is(#toast) { border-radius: 20px; }
+:root[data-paleta="tinta"] #cierre { border-radius: 20px; }
+#rep .rtit, .rmes span, .pay .d span, .daygrp { text-transform: none; letter-spacing: 0; }
+#rep .rtit { font-size: 15px; font-weight: 600; color: #F2F2F0; margin: 0; }
+.pay .d span { font-size: 11px; }
+.rm.curso .lb { font-style: normal; font-size: 11px; }
+.tabs button { font-size: 11px; }
 </style>
 </head>
 <body data-tab="inicio">
@@ -1021,10 +1055,10 @@ html.discreto :is(.ptsl .v, .ptsl small) { filter: blur(7px); }
     <button type="button" data-sub="pagos" aria-pressed="true">Pagos</button>
     <button type="button" data-sub="deudas" aria-pressed="false">Deudas</button>
   </div>
-  <div data-kanji="新" class="section-head" id="bandHead" data-t="inicio" hidden><h2>Por clasificar</h2><span class="small muted" id="bandSub"></span></div>
+  <div data-kanji="未" class="section-head" id="bandHead" data-t="inicio" hidden><h2>Por clasificar</h2><span class="small muted" id="bandSub"></span></div>
   <section class="card" id="banda" aria-label="Cobros por clasificar" data-t="inicio" hidden></section>
 
-  <div data-kanji="固" class="section-head" id="fijosHead" data-t="pagos" hidden><h2>Gastos fijos</h2><span class="small muted" id="fijosSub"></span></div>
+  <div data-kanji="定" class="section-head" id="fijosHead" data-t="pagos" hidden><h2>Gastos fijos</h2><span class="small muted" id="fijosSub"></span></div>
   <section class="card" id="fijos" aria-label="Gastos fijos del mes" data-t="pagos" hidden></section>
 
   <div data-kanji="記" class="section-head" data-t="movs"><h2>Movimientos</h2></div>
@@ -1034,10 +1068,10 @@ html.discreto :is(.ptsl .v, .ptsl small) { filter: blur(7px); }
   <div data-kanji="払" class="section-head" id="pagosHead" data-t="pagos"><h2>Próximos pagos</h2></div>
   <section class="card" id="pagos" aria-label="Próximos pagos" data-t="pagos"><p class="empty">Cargando…</p></section>
 
-  <div data-kanji="借" class="section-head" data-t="deudas"><h2>Tus deudas</h2><span class="small muted">En orden de pago</span></div>
+  <div data-kanji="利" class="section-head" data-t="deudas"><h2>Tus deudas</h2><span class="small muted">En orden de pago</span></div>
   <section class="card" id="debts" aria-label="Tus deudas" data-t="deudas"><p class="empty">Cargando…</p></section>
 
-  <div data-kanji="道" class="section-head" id="caminoHead" data-t="deudas" hidden><h2>Camino a cero</h2><span class="small muted" id="caminoSub"></span></div>
+  <div data-kanji="残" class="section-head" id="caminoHead" data-t="deudas" hidden><h2>Camino a cero</h2><span class="small muted" id="caminoSub"></span></div>
   <section class="card" id="camino" aria-label="Proyección para quedar sin deudas" data-t="deudas" hidden></section>
   <div data-kanji="表" class="section-head" data-t="reportes"><h2>Reportes</h2></div>
   <section id="rep" class="rep" data-t="reportes" aria-label="Reportes"></section>
@@ -2977,7 +3011,7 @@ html.discreto :is(.ptsl .v, .ptsl small) { filter: blur(7px); }
       const pi = llenos.reduce((a, d) => a + d.ing, 0) / llenos.length, ps = llenos.reduce((a, d) => a + d.sale, 0) / llenos.length;
       const pr = mk('small'); pr.textContent = llenos.length > 1 ? 'promedio al mes' : 'en ' + repNombre(llenos[0].m).largo; hcab.append(pr);
       const prom = mk('div', 'rprom');
-      prom.innerHTML = '<span><em><i class="li"></i>Entra</em><b>' + repDl(pi, 0) + '</b></span><span><em><i class="lg"></i>Sale</em><b>' + repDl(ps, 0) + '</b></span>';
+      prom.innerHTML = '<span><em><i class="li"></i>Entra</em><b>' + repDl(pi, 0).replace(/,/g, '') + '</b></span><span><em><i class="lg"></i>Sale</em><b>' + repDl(ps, 0).replace(/,/g, '') + '</b></span>';
       hist.append(prom);
     } else { const ley = mk('div', 'rley'); ley.innerHTML = '<span><i class="li"></i>Entró</span><span><i class="lg"></i>Salió</span>'; hist.append(ley); }
     const bars = mk('div', 'rbars');
@@ -3222,7 +3256,7 @@ html.discreto :is(.ptsl .v, .ptsl small) { filter: blur(7px); }
   }
 
   const renderBase = render;
-  function pegaCifras(e) { const t = [...e.childNodes].filter((n) => n.nodeType === 3).map((n) => n.nodeValue).join('').replace(/[^\d]/g, ''); if (!t) return; const cs = getComputedStyle(e), fs = parseFloat(cs.fontSize), ls = parseFloat(cs.letterSpacing) || 0, g = fs * .045, L = [50, 46, 62, 52, 52, 68, 50, 41, 50, 50], R = [50, 73, 60, 50, 49, 50, 50, 41, 50, 50], dl = e.querySelector('.dl'), ct = e.querySelector('.ct'); if (dl) dl.style.marginRight = (g - L[+t[0]] * fs / 1000) + 'px'; if (ct) ct.style.marginLeft = (g - R[+t[t.length - 1]] * fs / 1000 - ls) + 'px'; }
+  function pegaCifras(e, txt) { const t = (txt || [...e.childNodes].filter((n) => n.nodeType === 3).map((n) => n.nodeValue).join('')).replace(/[^\d]/g, ''); if (!t) return; const cs = getComputedStyle(e), fs = parseFloat(cs.fontSize), ls = parseFloat(cs.letterSpacing) || 0, g = fs * .045, L = [50, 46, 62, 52, 52, 68, 50, 41, 50, 50], R = [50, 73, 60, 50, 49, 50, 50, 41, 50, 50], dl = e.querySelector('.dl'), ct = e.querySelector('.ct'); if (dl) dl.style.marginRight = (g - L[+t[0]] * fs / 1000) + 'px'; if (ct) ct.style.marginLeft = (g - R[+t[t.length - 1]] * fs / 1000 - ls) + 'px'; }
   function ajustaCifra(e) { if (!e || !e.isConnected) return; e.style.fontSize = ''; pegaCifras(e); const w = e.clientWidth; if (w && e.scrollWidth > w + 1) { e.style.fontSize = Math.floor(parseFloat(getComputedStyle(e).fontSize) * w / e.scrollWidth * .97) + 'px'; pegaCifras(e); } }
   const ajustaGrande = () => { ajustaCifra($('weekLeft')); ajustaCifra(document.querySelector('#rep .rgr')); };
   if (document.fonts) document.fonts.ready.then(() => ajustaGrande());
@@ -3240,11 +3274,12 @@ html.discreto :is(.ptsl .v, .ptsl small) { filter: blur(7px); }
       if (och === ch || ch === ',') { out += ch; continue; }
       out += '<span class="rd ' + dir + '" style="--k:' + (k++) + '"><span class="rn">' + ch + '</span>' + (och !== ' ' && och !== ',' ? '<span class="ro" aria-hidden="true">' + och + '</span>' : '') + '</span>'; }
     return { html: out, k }; };
-  const rodar = (e, de, a, reg) => {
+  const rodar = (e, de, a, reg, ya = 0) => {
     const fin = e.innerHTML, P = partesV(de), Q = partesV(a), dir = a >= de ? 'up' : 'dn';
     const ip = digitos(Q.i, P.i, dir, 0), cp = digitos(Q.d, P.d, dir, ip.k);
     e.innerHTML = Q.s + '<span class="dl">$</span>' + ip.html + '<span class="ct">.' + cp.html + '</span>';
-    reg.ahora = a; reg.raf = setTimeout(() => { reg.raf = 0; if (vivas.get(e.id) === reg && e.querySelector('.rd')) { e.innerHTML = fin; if (e.id === 'weekLeft') ajustaCifra(e); } }, 1000); };
+    if (e.id === 'weekLeft') pegaCifras(e, Q.i);
+    e.style.setProperty('--ya', Math.round(ya) + 'ms'); reg.de = de; reg.t0 = performance.now() - ya; reg.ahora = a; reg.raf = setTimeout(() => { reg.raf = 0; if (vivas.get(e.id) === reg && e.querySelector('.rd')) { e.innerHTML = fin; if (e.id === 'weekLeft') ajustaCifra(e); } }, Math.max(60, 700 - ya)); };
   let barrasListas = false;
   function cifrasVivas() {
     const mov = MOV();
@@ -3253,6 +3288,7 @@ html.discreto :is(.ptsl .v, .ptsl small) { filter: blur(7px); }
       if (a && a.raf) clearTimeout(a.raf);
       const de = a ? (a.raf ? a.ahora : a.v) : null;
       vivas.set(id, { v, ahora: v, raf: 0 });
+      if (a && a.raf && mov && v !== null && Math.abs(v - a.v) < 0.005 && performance.now() - a.t0 < 640 && e.offsetParent) { rodar(e, a.de, v, vivas.get(id), performance.now() - a.t0); return; }
       if (!mov || v === null || de === null || de === undefined || Math.abs(v - de) < 0.005 || !e.offsetParent) return;
       rodar(e, de, v, vivas.get(id));
     });
@@ -3505,7 +3541,7 @@ html.discreto :is(.ptsl .v, .ptsl small) { filter: blur(7px); }
     ocultar($('toast')); toastQ = null; clearTimeout(toastT);
   });
 
-  const VERSION = '2026-11-03.139';
+  const VERSION = '2026-11-03.140';
   $('ver').textContent = 'Versión ' + VERSION;
   (() => { try {
     const d = Math.min(3, Math.max(1, Math.round(window.devicePixelRatio || 1))), n = 160 * d;
