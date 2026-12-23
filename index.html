@@ -1442,6 +1442,7 @@ pl-cola i { position: absolute; left: 0; right: 0; bottom: 0; border-radius: inh
         const [oa, ya] = antes ? [+antes[i][0], antes[i][1]] : abre ? [0, lado * 20] : [o, 0], delay = abre && oa < .05 ? (44 + 7 * compas(Math.min(turno[i], 7))) * (1 - c01(x0)) : 0, dur = abre ? 230 : 120; if (abre) T = Math.max(T, Math.round(delay + dur));
         ans.push(e.animate({ opacity: [oa, abre ? o : 0] }, { duration: abre ? 110 : 45, delay, easing: 'ease-out', fill: 'both' }),
           e.animate({ transform: ['translateY(' + ya + 'px)', 'translateY(' + (abre ? 0 : ya) + 'px)'] }, { duration: dur, delay, easing: abre ? BAILA : SALE, fill: 'both' })); });
+      if (abre) T = Math.max(T, 270);
       const toca = viva ? getComputedStyle(bot).transform : 'scale(' + (parseFloat(getComputedStyle(orig).scale) || 1) + ')', ult = bot.animate(abre ? [{ transform: toca, easing: 'ease-out' }, { transform: 'scale(1.13)', offset: 90 / T, easing: 'ease-in-out' }, { transform: 'scale(.96)', offset: 190 / T, easing: 'ease-in-out' }, { transform: 'scale(1)', offset: 270 / T }, { transform: 'scale(1)' }]
         : [{ transform: viva ? toca : 'scale(1)' }, { transform: 'scale(1)', offset: (D - 40) / (D + 120), easing: 'ease-out' }, { transform: 'scale(1.17)', offset: (D + 18) / (D + 120), easing: 'ease-in-out' }, { transform: 'scale(1)' }], { duration: abre ? T : D + 120, fill: 'both' });
       const velo = sc.animate(P.map((b) => ({ opacity: n(b.p) })), op); sc.classList.add('guia'); sc.getAnimations().forEach((a) => { if (a !== velo) a.cancel(); });
@@ -1620,7 +1621,7 @@ pl-cola i { position: absolute; left: 0; right: 0; bottom: 0; border-radius: inh
       if (m.tipo === 'gasto') { setTipo('gasto'); const c = [...document.querySelectorAll('input[name=cat]')].find((r) => r.value === m.categoria) || document.querySelector('input[name=cat][value="otros"]'); c.checked = true; { const sm = $('medio'), mv = m.medio || 'visa'; if (![...sm.options].some((o) => o.value === mv)) sm.add(new Option(MEDIO[mv] || mv, mv)); sm.value = mv; } }
       else if (m.tipo === 'pago') { setTipo('pago'); opcionDestino(m.a); $('destinoPago').value = m.a; }
       else setTipo(m.tipo === 'ingreso' ? 'entrada' : 'salida');
-      $('sheetTitle').textContent = 'Editar';
+      const dq = descDe(m); $('sheetTitle').textContent = dq ? 'Editar lo que cayó' : 'Editar'; if (dq) $('monto').value = round2(num(m.monto) - dq).toFixed(2);
     } else {
       $('monto').value = ''; $('nota').value = '';
       $('cat-' + CATS[0].id).checked = true; medioTocado = false; ponerMedio(medioDe(CATS[0].id) || 'visa');
@@ -1642,8 +1643,13 @@ pl-cola i { position: absolute; left: 0; right: 0; bottom: 0; border-radius: inh
     setTimeout(() => $('monto').focus(), 50);
   };
   let volverA = null, rHasta = 0;
+  let ultClic = null, cerro = null;
+  const sueltaApp = () => { cerro = ultClic && { ...ultClic, t: performance.now() }; };
+  document.addEventListener('click', (e) => { if (!e.detail) return;
+    if (cerro && performance.now() - cerro.t < 400 && Math.hypot(e.clientX - cerro.x, e.clientY - cerro.y) < 40 && e.target.closest('#app')) { e.stopPropagation(); e.preventDefault(); return; }
+    ultClic = { x: e.clientX, y: e.clientY }; }, true);
   let cerrandoArrastre = false;
-  const closeSheet = (como) => { if ($('sheet').hidden) return; if (salidas.has($('sheet')) || (cerrandoArrastre && como !== 'arrastre')) return; cerrandoArrastre = false; if (MOV()) rHasta = Math.max(rHasta, performance.now() + 170); $('app').inert = false; $('tabs').inert = false; finHoja(); ocultar($('scrim'), como === 'arrastre'); if (como === 'arrastre' || !gota.va(false)) { ocultar($('sheet'), como === 'arrastre'); if ($('sheet').hidden) gota.fin(); } $('sheet').style.transform = ''; $('scrim').style.opacity = ''; $('scrim').style.transition = ''; editing = null;
+  const closeSheet = (como) => { if ($('sheet').hidden) return; if (salidas.has($('sheet')) || (cerrandoArrastre && como !== 'arrastre')) return; cerrandoArrastre = false; sueltaApp(); if (MOV()) rHasta = Math.max(rHasta, performance.now() + 170); $('app').inert = false; $('tabs').inert = false; finHoja(); ocultar($('scrim'), como === 'arrastre'); if (como === 'arrastre' || !gota.va(false)) { ocultar($('sheet'), como === 'arrastre'); if ($('sheet').hidden) gota.fin(); } $('sheet').style.transform = ''; $('scrim').style.opacity = ''; $('scrim').style.transition = ''; editing = null;
     const v = volverA; volverA = null; (v && v.isConnected && !v.closest('[inert]') ? v : $('fab')).focus({ preventScroll: true }); };
   let finHoja = () => {};
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('sheet').hidden) closeSheet(); });
@@ -1966,6 +1972,10 @@ pl-cola i { position: absolute; left: 0; right: 0; bottom: 0; border-radius: inh
     if (t === 'entrada') { doc.tipo = 'ingreso'; doc.concepto = 'Entrada'; }
     if (t === 'salida') { doc.tipo = 'ahorro'; doc.destino = 'salida'; }
     if (editing) {
+      if (deQuincena(editing).length) {
+        if (doc.tipo !== 'ingreso') { msg.className = 'msg err'; msg.textContent = 'Esta quincena trae ' + (descDe(editing) ? 'el pago del préstamo' : 'su apartado al ahorro') + ': bórrala y anótala de nuevo.'; return; }
+        const dq = descDe(editing); if (dq) { doc.monto = round2(monto + dq); if (/^Llegaron \$/.test(doc.nota || '')) doc.nota = notaQ(monto, dq); }
+      }
       const devsDe = (id) => state.movs.filter((d) => esDev(d) && d.a === id);
       if (editing.tipo === 'gasto' && devsDe(editing.id).length) {
         const ya = round2(devsDe(editing.id).reduce((s, d) => s + num(d.monto), 0));
@@ -2162,14 +2172,16 @@ pl-cola i { position: absolute; left: 0; right: 0; bottom: 0; border-radius: inh
   const llenarQ = () => { const f = $('qFecha').value || today(), d = pintarDesc('qDesc', f);
     if (!$('qMonto').value || $('qMonto').value === qAuto) $('qMonto').value = qAuto = netaQ(f, d && $('qDesc').checked).toFixed(2); };
   ['qFecha', 'qDesc'].forEach((id) => $(id).addEventListener('change', llenarQ));
-  $('qBtn').addEventListener('click', () => qToggle($('qForm').hidden));
+  $('qBtn').addEventListener('click', () => { if (!qQuieta) qToggle($('qForm').hidden); });
   $('qCancel').addEventListener('click', () => { qToggle(false); $('qBtn').focus({ preventScroll: true }); });
+  const descDe = (m) => round2(deQuincena(m).filter((x) => x.tipo === 'pago').reduce((s, x) => s + num(x.monto), 0));
+  const notaQ = (cayo, desc) => 'Llegaron ' + fmt(cayo) + ' · ' + fmt(desc) + ' del préstamo ya descontados';
   const deQuincena = (m) => (m.tipo !== 'ingreso' || m.concepto !== 'Quincena' || !m.creado ? [] : state.movs.filter((x) => x.creado === m.creado && x.id !== m.id
     && ((x.tipo === 'ahorro' && x.destino === 'vacaciones' && x.nota === 'Apartado de la quincena') || (x.tipo === 'pago' && DESC_Q.test(x.nota || '')))));
   async function guardarQuincena(monto, f, conDesc) {
     const now = new Date().toISOString(), vac = vacEn(f), d = conDesc ? descuentoQ(f) : null, total = round2(monto + (d ? d.monto : 0)), pend = d ? partesPend(d.p) : [];
-    const qs = [await db.collection('movs').add({ tipo: 'ingreso', concepto: 'Quincena', monto: total, fecha: f, nota: d ? 'Llegaron ' + fmt(monto) + ' · ' + fmt(d.monto) + ' del préstamo ya descontados' : '', creado: now })];
-    for (const x of pend) qs.push(await db.collection('movs').add({ tipo: 'pago', a: x.a, monto: x.monto, fecha: f, pago_id: d.p.id, nota: d.p.nombre + ' · descontado de la quincena', creado: now }));
+    const qs = [await db.collection('movs').add({ tipo: 'ingreso', concepto: 'Quincena', monto: total, fecha: f, nota: d ? notaQ(monto, d.monto) : '', creado: now })];
+    for (const x of pend) qs.push(await db.collection('movs').add({ tipo: 'pago', a: x.a, monto: x.monto, fecha: f, pago_id: idPago(d.p, x.a), nota: d.p.nombre + ' · descontado de la quincena', creado: now }));
     if (vac > 0) qs.push(await db.collection('movs').add({ tipo: 'ahorro', destino: 'vacaciones', monto: vac, fecha: f, nota: 'Apartado de la quincena', creado: now }));
     avisoDeshacer('Quincena: ' + fmt(total) + (pend.length ? ' · préstamo pagado' : '') + (vac > 0 ? ' · ' + fmt0(vac) + ' al ahorro' : ''), qs);
     const cierra = () => { $('qForm').hidden = true; $('qBtn').setAttribute('aria-expanded', 'false'); };
@@ -2339,7 +2351,7 @@ pl-cola i { position: absolute; left: 0; right: 0; bottom: 0; border-radius: inh
         const now = new Date().toISOString(); const qs = [];
         saleFila(row, btn);
         const pend = partesPend(p), tot = pend.reduce((s, x) => s + num(x.monto), 0);
-        for (const part of pend) qs.push(await db.collection('movs').add({ tipo: 'pago', a: part.a, monto: num(part.monto), fecha: today(), pago_id: p.id, nota: p.nombre, creado: now }));
+        for (const part of pend) qs.push(await db.collection('movs').add({ tipo: 'pago', a: part.a, monto: num(part.monto), fecha: today(), pago_id: idPago(p, part.a), nota: p.nombre, creado: now }));
         avisoDeshacer('Pagado: ' + p.nombre + ' ' + fmt(tot), qs);
       });
       r.append(btn);
@@ -2476,7 +2488,7 @@ pl-cola i { position: absolute; left: 0; right: 0; bottom: 0; border-radius: inh
     $('ajustesClose').addEventListener('click', () => abrir(false));
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('ajustes').hidden) abrir(false); });
     $('jotax').addEventListener('click', () => abrir(false));
-    $('scrim').addEventListener('click', () => { if (!$('ajustes').hidden) abrir(false); });
+    $('scrim').addEventListener('click', () => { if (!$('ajustes').hidden) { sueltaApp(); abrir(false); } });
     $('fotoIn').addEventListener('change', () => {
       const file = $('fotoIn').files[0]; if (!file) return;
       const img = new Image(); img.onload = () => { const S = 160, cv = document.createElement('canvas'); cv.width = cv.height = S; const ctx = cv.getContext('2d'); const m = Math.min(img.width, img.height); ctx.drawImage(img, (img.width - m) / 2, (img.height - m) / 2, m, m, 0, 0, S, S); store.set('fj_foto', cv.toDataURL('image/jpeg', .85)); URL.revokeObjectURL(img.src); foto(); };
@@ -2546,13 +2558,14 @@ pl-cola i { position: absolute; left: 0; right: 0; bottom: 0; border-radius: inh
     return null;
   }
   const deudaDeComercio = (com) => { const c = String(com || '').toUpperCase(), m = (state.cfg && state.cfg.pagos_sms) || {}; const k = Object.keys(m).find((x) => c.includes(x.toUpperCase())); return k ? m[k] : null; };
+  const idPago = (p, a) => (abonado(p, a) > 0.004 ? idParcial(p, a) : p.id);
   const idParcial = (p, a) => p.id + '~' + (1 + Math.max(0, ...(pagosHechos.get(p.id) || []).filter((x) => x.a === a).map((x) => x.n)));
   const pagoDelCalendario = (deuda, monto) => {
     const falta = (p) => (partesPend(p).find((x) => x.a === deuda) || {}).monto || 0;
     const ps = ((state.cfg && state.cfg.pagos) || []).filter((p) => falta(p) > 0.004).sort((a, b) => a.fecha.localeCompare(b.fecha)), igual = ps.find((p) => Math.abs(falta(p) - monto) < 0.01);
-    if (igual) return igual.id;
+    if (igual) return idPago(igual, deuda);
     const p = ps.find((x) => !esPlan(x)); if (!p || (deuda === 'visa' && state.last && state.last.visaPend > 0.004)) return undefined;
-    return monto < falta(p) ? idParcial(p, deuda) : (state.cfg.deudas || []).some((d) => d.id === deuda) ? undefined : p.id; };
+    return monto < falta(p) ? idParcial(p, deuda) : (state.cfg.deudas || []).some((d) => d.id === deuda) ? undefined : idPago(p, deuda); };
   const pagoIdEditado = (m, doc) => { if (!m.pago_id) return doc.tipo === 'pago' && m.tipo !== 'pago' ? pagoDelCalendario(doc.a, doc.monto) : undefined;
     if (doc.tipo !== m.tipo) return doc.tipo === 'pago' ? pagoDelCalendario(doc.a, doc.monto) || '' : '';
     if (m.tipo !== 'pago') return m.pago_id; if (doc.a !== m.a) return pagoDelCalendario(doc.a, doc.monto) || '';
@@ -3614,7 +3627,7 @@ pl-cola i { position: absolute; left: 0; right: 0; bottom: 0; border-radius: inh
       catch (e) { enviando = null; fallo = true; errorHoja = false; estadoCola(); return; }
       try { j = await r.json(); } catch (e) { j = { ok: false, error: 'servidor' }; }
       enviando = null;
-      if (!j.ok && errorClave(j.error)) { fallo = true; claveMala = true; if (j.error === 'clave') claveRechazada(); avisar(errorClave(j.error)); return; }
+      if (!j.ok && errorClave(j.error)) { fallo = true; claveMala = true; if (j.error === 'clave') claveRechazada(); avisar(errorClave(j.error)); estadoCola(); return; }
       if (!j.ok && j.error === 'servidor') { fallo = true; errorHoja = true; estadoCola(); return; }
       if (!j.ok && j.error === 'columnas') { fallo = true; errorHoja = true; avisar('Las columnas de Movimientos en tu hoja cambiaron de orden: tus cambios esperan en el teléfono hasta que vuelvan a su lugar.'); return; }
       fallo = false; errorHoja = false; version++;
@@ -3660,7 +3673,7 @@ pl-cola i { position: absolute; left: 0; right: 0; bottom: 0; border-radius: inh
     ocultar($('toast')); toastQ = null; clearTimeout(toastT);
   });
 
-  const VERSION = '2026-11-03.145';
+  const VERSION = '2026-11-03.146';
   $('ver').textContent = 'Versión ' + VERSION;
   (() => { try {
     const d = Math.min(3, Math.max(1, Math.round(window.devicePixelRatio || 1))), n = 160 * d;
