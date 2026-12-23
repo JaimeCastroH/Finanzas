@@ -850,9 +850,9 @@ html.discreto :is(#catHint b, .debt .rate.det, #hist .hres b, :is(#pagos, #fijos
   #rep .rprom b { font-size: 30px; line-height: 1.05; font-weight: 600; letter-spacing: -.03em; font-variant-numeric: tabular-nums; color: #F2F2F0; }
   #rep .rprom b .dl { font-size: .55em; vertical-align: .5em; color: #8E8E93; letter-spacing: 0; }
   #rep .rhist .rbars { margin-top: 14px; justify-content: space-between; gap: 6px; }
-  #rep .rhist .rbars .rm { flex: 1 1 0; max-width: 96px; padding: 12px 0 10px; border-radius: 16px; transition: background .2s; }
-  #rep .rhist .rbars .rm .col { height: 120px; }
-  #rep .rhist .rb2 { width: 16px; }
+  #rep .rhist .rbars .rm { flex: 1 1 0; min-width: 0; max-width: none; padding: 12px 0 10px; border-radius: 16px; transition: background .2s; }
+  #rep .rhist .rbars .rm .col { height: 120px; width: 100%; }
+  #rep .rhist .rb2 { width: clamp(16px, 23%, 44px); }
   #rep .rhist .rbars .rm[aria-pressed="true"] { background: #222225; }
   #rep .rsub { margin: 2px 0 0; font-size: 15px; color: color-mix(in srgb, var(--ht) 74%, transparent); }
   :root[data-paleta="tinta"] #cierre { background: var(--grano-n) 0 0 / 160px 160px, var(--acento2); }
@@ -1009,6 +1009,7 @@ pl-cola i { position: absolute; left: 0; right: 0; bottom: 0; border-radius: inh
 .cfn, .cfv { display: inline-block; white-space: nowrap; }
 .cfv { position: absolute; left: 0; top: 0; }
 #rep .rcard { overflow-x: clip; }
+#rep .rmes b:has(+ span:empty) { transform: translateY(8px); }
 :root[data-paleta="tinta"] :is(#hero #weekLeft, #rep .rgr):is(*) { position: relative; }
 </style>
 </head>
@@ -3673,7 +3674,7 @@ pl-cola i { position: absolute; left: 0; right: 0; bottom: 0; border-radius: inh
     ocultar($('toast')); toastQ = null; clearTimeout(toastT);
   });
 
-  const VERSION = '2026-11-03.146';
+  const VERSION = '2026-11-03.147';
   $('ver').textContent = 'Versión ' + VERSION;
   (() => { try {
     const d = Math.min(3, Math.max(1, Math.round(window.devicePixelRatio || 1))), n = 160 * d;
