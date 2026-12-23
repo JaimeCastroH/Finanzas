@@ -68,7 +68,7 @@ h2 { font-size: 17px; }
 .eye { width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--line); color: var(--muted); display: grid; place-items: center; cursor: pointer; }
 .eye svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
 .eye .x { display: none; } html.discreto .eye .x { display: inline; } html.discreto .eye { color: var(--brand); }
-html.discreto :is(#weekLeft, #wSub, .tile b, .fx .r b, .fbig b, .pay .r b, .mov .v, .debt .amt, .bx .top b, .libre b, .cam-r, .cam-pie b, .fx .t div + div) { filter: blur(7px); }
+html.discreto :is(#weekLeft, #wSub, .tile b, .fx .r b, .fbig b, .pay .r b, .mov .v, .debt .amt, .bx .top b, .libre b, .cam-r) { filter: blur(7px); }
 .aj-row { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 12px 0; border-top: 1px solid var(--line); cursor: pointer; }
 .aj-row > div:first-child { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .aj-row span { font-size: 12px; color: var(--muted); }
@@ -223,7 +223,9 @@ form.stack { display: flex; flex-direction: column; gap: 16px; }
 .bx .top .t div:first-child { font-weight: 600; overflow-wrap: anywhere; }
 .bx .top .t div + div { font-size: 12px; color: var(--muted); }
 .bx .top b { font-family: var(--num); font-size: 18px; font-variant-numeric: tabular-nums; }
-.bchips { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.bchips { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; }
+.bchips > button { grid-column: span 2; }
+.bchips > button:nth-child(n+4):nth-child(-n+5) { grid-column: span 3; }
 .bchips button { font: inherit; font-size: 12px; font-weight: 700; line-height: 1.2; padding: 9px 4px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface-2); color: var(--ink); cursor: pointer; }
 
 .bx .pie { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
@@ -496,8 +498,7 @@ html.discreto :is(#qSub, #visaTxt, .mov .sub.conmonto, .tuparte, .devln .v, .fbi
 :root[data-paleta="tinta"] #fijos .mini.chk { margin-bottom: 0; }
 .toast span { white-space: normal; overflow: visible; text-overflow: clip; overflow-wrap: anywhere; }
 .sr:focus-visible { position: static; width: auto; height: auto; clip: auto; white-space: normal; outline: 2px solid var(--ink); outline-offset: 2px; border-radius: 6px; padding: 4px 8px; }
-html.discreto .fx .t .fsub { filter: none !important; }
-html.discreto :is(.fx .t .fsub .sub, #devTit, #devHint, #qHint) { filter: blur(7px); }
+html.discreto :is(.fx .t .fsub :is(.sube, .baja), #devTit, #devHint, #devPartes button, #qHint, #qDescRow span, #qDesc2Row span, #qMonto:not(:focus)) { filter: blur(7px); }
  body[data-tab="deudas"] .app .duo { display: none; } 
 :root[data-paleta="tinta"] .glabel { font-size: 13px; font-weight: 400; color: #8E8E93; letter-spacing: .02em; margin: 8px 0 -10px; padding: 0 4px; }
 .glabel:has(+ [hidden]) { display: none; }
@@ -703,13 +704,13 @@ html.discreto #hist :is(.hoyh, .banda) .sm b { filter: blur(7px); }
 #cierre .cs b { color: #C8C8CC; font-weight: 600; font-variant-numeric: tabular-nums; }
 #cierre .x { flex: none; margin: 0; }
 html.discreto #cierre .cs b { filter: blur(7px); }
-#pagos .pay .t .pn { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 1; overflow: hidden; }
+#pagos .pay .t .pn { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
 #pagos .pay.nota .t .pn { display: block; -webkit-line-clamp: unset; }
 #pagos .pay .t[role="button"] { cursor: pointer; }
 #camino .cam-pie { margin-top: 0; }
 #camino .cam-ver { width: 100%; display: flex; align-items: center; justify-content: space-between; margin-top: 6px; padding: 12px 0 4px; border: 0; background: none; color: #F2F2F0; font: inherit; font-size: 14px; text-align: left; cursor: pointer; }
-#camino .cam-ver i { font-style: normal; font-size: 12px; color: #8E8E93; }
-#camino .cam-ver[aria-expanded="true"] i { transform: rotate(180deg); }
+#camino .cam-ver i { font-style: normal; font-size: 13px; color: #8E8E93; }
+#camino .cam-ver[aria-expanded="true"] i { transform: rotate(90deg); }
 #camino .cam-meses { margin-top: 12px; }
 .tile.ahc { cursor: pointer; }
 .tile.ahc:not(.abierta):not(.saliendo) #ahAdd, .tile.ahc:not(.abierta):not(.saliendo) > .libre { display: none; }
@@ -725,7 +726,8 @@ html.discreto #cierre .cs b { filter: blur(7px); }
 :is(#pagos .pay .r .mini, #ajAdd, #ahVer, #ahAdd, #ahOut, #pdSeg button, #camino .cam-ver, #cierre .x, #eyeBtn, #close, #ajustesClose, #ajClose)::before { content: ''; position: absolute; inset: -8px -4px; }
 :is(#pagos .pay .r .mini, #ajAdd, #ahVer, #ahAdd, #ahOut, #eyeBtn, #close, #ajustesClose, #ajClose) { position: relative; }
 #hist .banda:focus-visible { outline: 3px solid var(--brand-2); outline-offset: 2px; }
-#debts .dcero .v i { font-style: normal; }
+#debts .dcero .v i { font-style: normal; display: inline-block; margin-left: 5px; }
+#debts .dcero[aria-expanded="true"] .v i { transform: rotate(90deg); }
 @media (prefers-reduced-motion: reduce) { .ck.dibuja path { animation: none; } }
 :root[data-paleta="tinta"] #emerg .ebar { margin-top: 14px; }
 :root[data-paleta="tinta"] #emerg.over #eVal { color: var(--bad); }
@@ -951,8 +953,9 @@ html.discreto .debt .cuando { filter: blur(7px); }
 #medioBtn::after { content: '⇄'; margin-left: 7px; color: var(--muted); font-weight: 400; }
 .debechips[hidden] { display: none; }
 .debechips button[aria-pressed="true"] { background: var(--ink); color: #101010; }
-#medioMas, #devPartes { margin-top: 0; justify-content: center; }
-#medioMas button, #devPartes button, #devNombres button { padding: 9px 14px; font-size: 13.5px; }
+#medioMas, #devPartes { margin-top: 0; }
+#devPartes { justify-content: center; }
+#medioMas button, #debeChips button, #devPartes button, #devNombres button { padding: 9px 14px; font-size: 13.5px; }
 .cathint.pasa, .cathint.pasa b { color: #FF6467; }
 #toastTxt.va { cursor: pointer; padding: 6px 0; }
 #rep .rhcab .rley { margin: 0; padding: 0; }
@@ -980,6 +983,27 @@ html.discreto :is(#hero #weekLeft, #rep .rgr):not(.hunde), html.discreto :is(#he
 @media (min-width: 1px) {
   :root[data-paleta="tinta"] #hero #weekLeft:is(*), #rep .rgr:is(*) { overflow: visible; clip-path: inset(0 -100vw 0 0); }
 }
+.tile { z-index: 1; }
+:root[data-paleta="tinta"] #hero.bad #wList .dl:is(*):is(*) { color: var(--acento-txt); }
+:root[data-paleta="tinta"] #hero.bad #wList .ct:is(*):is(*) { color: inherit; }
+:root[data-paleta="tinta"] #pagos .pay:is(*) { padding-top: 20px !important; padding-bottom: 0 !important; }
+:root[data-paleta="tinta"] #pagos .pay:first-child:is(*) { padding-top: 8px !important; }
+#pagos .pay + .masad:is(*) { margin-top: 8px; }
+:root[data-paleta="tinta"] #debts .debt:is(*) { padding-bottom: 5px !important; }
+:root[data-paleta="tinta"] #debts .debt + .debt:is(*) { padding-top: 17px !important; }
+:root[data-paleta="tinta"] #hist .mvw .mov:is(*) { padding-top: 13px; padding-bottom: 3px; }
+:root[data-paleta="tinta"].discreto #hist .mvw:not(.abierto):not(.moviendo) { overflow: visible; }
+:root[data-paleta="tinta"] input::placeholder { color: #9A9A9F; opacity: 1; }
+:root[data-paleta="tinta"] #app :is(.r, .v, .amt, .top b) .dl { color: #9A9A9F; }
+:root[data-paleta="tinta"] #hist .v.in .dl:is(*) { color: inherit; }
+#rep .rbars .rm .rq.neg { color: #FF7377; }
+:root[data-paleta="tinta"] .opts-row .pill { height: 40px; }
+:is(.bx .bfijo .mini, .bx .bchips button, #claveVer, #toastBtn, #qBtn, #medioBtn, #ahForm .opc button, #debenList .mini, .seg label) { position: relative; }
+:is(.bx .bfijo .mini, #claveVer, #ahForm .opc button, #debenList .mini)::before { content: ''; position: absolute; inset: -8px -3px; }
+:is(#toastBtn, #qBtn, #medioBtn, .bx .bchips button, .seg label)::before { content: ''; position: absolute; inset: -4px 0; }
+#debts .debt { position: relative; }
+#debts .dleft::before { content: ''; position: absolute; inset: 0; }
+#debts .dleft .rate.falta { position: relative; z-index: 1; }
 </style>
 </head>
 <body data-tab="inicio">
@@ -1083,9 +1107,9 @@ html.discreto :is(#hero #weekLeft, #rep .rgr):not(.hunde), html.discreto :is(#he
     <div class="row"><h2 id="ahTitle">Agregar al ahorro</h2><button class="close" type="button" id="ahClose" aria-label="Cerrar">×</button></div>
     <div class="fields">
       <div class="field"><label for="ahMonto">Monto</label><input type="text" id="ahMonto" inputmode="decimal" autocomplete="off" placeholder="0.00"></div>
-      <div class="field full"><label id="ahDesdeLbl">De dónde sale</label><div class="opc" role="radiogroup" aria-labelledby="ahDesdeLbl"><button type="button" role="radio" data-v="cuenta" aria-checked="true">Mi cuenta</button><button type="button" role="radio" data-v="externo" aria-checked="false">Dinero extra</button></div><input type="hidden" id="ahDesde" value="cuenta"></div>
       <div class="field"><label for="ahFecha">Fecha</label><input type="date" id="ahFecha"></div>
-      <div class="field"><label for="ahNota">Nota (opcional)</label><input type="text" id="ahNota" maxlength="60" placeholder="Ej. bono"></div>
+      <div class="field full"><label id="ahDesdeLbl">De dónde sale</label><div class="opc" role="radiogroup" aria-labelledby="ahDesdeLbl"><button type="button" role="radio" data-v="cuenta" aria-checked="true">Mi cuenta</button><button type="button" role="radio" data-v="externo" aria-checked="false">Dinero extra</button></div><input type="hidden" id="ahDesde" value="cuenta"></div>
+      <div class="field full"><label for="ahNota">Nota (opcional)</label><input type="text" id="ahNota" maxlength="60" placeholder="Ej. bono"></div>
     </div>
     <button class="btn block" type="submit" id="ahSave">Agregar al ahorro</button>
     <div class="msg" id="ahMsg" role="status"></div>
@@ -2417,7 +2441,7 @@ html.discreto :is(#hero #weekLeft, #rep .rgr):not(.hunde), html.discreto :is(#he
       pie.append(document.createTextNode('Siguiendo el plan quedas libre en '), el('b', null, MESES[fin.getMonth()] + ' ' + fin.getFullYear()),
         ...(aTiempo ? [document.createTextNode(!meta ? '.' : mAntes >= 1 ? ' · ' + mAntes + (mAntes === 1 ? ' mes' : ' meses') + ' antes de la meta.' : ' · justo a tiempo.')] : [document.createTextNode(' · después de la meta.')]));
     } else pie.textContent = 'Con el plan actual no se llega a cero en 5 años.';
-    const ver = el('button', 'cam-ver'), fl = el('i', null, '▾'); ver.type = 'button'; ver.setAttribute('aria-expanded', String(caminoAbierto)); fl.setAttribute('aria-hidden', 'true');
+    const ver = el('button', 'cam-ver'), fl = el('i', null, '›'); ver.type = 'button'; ver.setAttribute('aria-expanded', String(caminoAbierto)); fl.setAttribute('aria-hidden', 'true');
     ver.append(el('span', null, caminoAbierto ? 'Ocultar mes a mes' : 'Ver mes a mes'), fl);
     ver.addEventListener('click', () => { caminoAbierto = !caminoAbierto; render(); const v = $('camino').querySelector('.cam-ver'); if (v) v.focus({ preventScroll: true }); });
     const meses = el('div', 'cam-meses'); meses.hidden = !caminoAbierto; meses.append(...out);
@@ -2596,7 +2620,7 @@ html.discreto :is(#hero #weekLeft, #rep .rgr):not(.hunde), html.discreto :is(#he
     $('banda').replaceChildren(...pend.map((m) => {
       const box = el('div', 'bx');
       const top = el('div', 'top'); const t = el('div', 't');
-      t.append(el('div', null, m._comercio || m.nota || 'Cobro'), el('div', null, (MEDIO[m.medio] || 'Tarjeta sin identificar') + (m._tarjeta ? ' (' + m._tarjeta + ')' : '') + ' · ' + (m.fecha === today() ? 'hoy' : short(m.fecha))));
+      t.append(el('div', null, m._comercio || m.nota || 'Cobro'), el('div', null, (m._tarjeta && MEDIO[m.medio] ? MEDIO[m.medio] + ' ' + String(m._tarjeta).replace(/^\D+/, '') : m._tarjeta ? m._tarjeta : MEDIO[m.medio] || 'Tarjeta sin identificar') + ' · ' + (m.fecha === today() ? 'hoy' : short(m.fecha))));
       top.append(icon('pago'), t, el('b', null, !(num(m.monto) > 0) && m._otra ? m._otra : fmt(num(m.monto))));
       const sug = m.categoria !== 'pendiente' ? m.categoria : sugerir(m._comercio);
       const chips = el('div', 'bchips');
@@ -2734,7 +2758,7 @@ html.discreto :is(#hero #weekLeft, #rep .rgr):not(.hunde), html.discreto :is(#he
       if (p.fecha) sub.push((p.est ? fmt(p.dolares) + ' ' : '') + 'al ' + short(p.fecha));
       if (v == null) sub.push('falta cuánto vale');
       n.append(el('small', null, sub.join(' · ')));
-      if (p.est) n.append(el('small', null, p.est.n ? '+ ~' + fmt(p.est.s) + ' de ' + p.est.n + (p.est.n === 1 ? ' compra' : ' compras') + ' desde entonces' : 'Sin compras desde entonces'));
+      if (p.est) n.append(el('small', null, p.est.n ? 'Unos ' + fmt(p.est.s) + ' más por ' + p.est.n + (p.est.n === 1 ? ' compra' : ' compras') : 'Sin compras desde entonces'));
       r.append(n, el('span', 'v', v == null ? '—' : fmt(v))); if (!dt) return [r];
       r.type = 'button'; r.setAttribute('aria-controls', 'ptsDetL'); const fl = el('i'); fl.setAttribute('aria-hidden', 'true'); n.lastChild.append(fl);
       const d = el('div', 'pdl'), si = p.est.l.filter((x) => x.pct > 0), no = p.est.l.filter((x) => !(x.pct > 0)); d.id = 'ptsDetL';
@@ -2764,7 +2788,7 @@ html.discreto :is(#hero #weekLeft, #rep .rgr):not(.hunde), html.discreto :is(#he
     $('fijosSub').textContent = 'Se cobran solos';
     const out = filas.map(([f, ms]) => {
       const viejo = ms !== mes, cae = diaFijo(f, ms), row = el('div', 'fx' + (viejo ? ' atras' : '')), t = el('div', 't'), fsub = el('div', 'fsub'), r = el('div', 'r');
-      if (viejo) fsub.append(el('span', 'smr', 'Sin marcar de ' + MESES[+ms.slice(5, 7) - 1] + ' · '));
+      if (viejo) fsub.append(el('span', 'smr', 'Falta marcar ' + MESES[+ms.slice(5, 7) - 1] + ' · '));
       fsub.append(el('span', 'sub', (MEDIO[f.medio] || 'Débito') + (f.dia ? ' · el ' + short(cae) : '')));
       t.append(el('div', null, f.nombre), fsub); r.append(el('b', null, fmt(num(f.monto))));
       if (daysTo(cae) <= -3) { const btn = el('button', 'mini chk', '✓'); btn.type = 'button'; btn.setAttribute('aria-label', 'Marcar ' + f.nombre + (viejo ? ' de ' + MESES[+ms.slice(5, 7) - 1] : '') + ' como pagado');
@@ -3066,7 +3090,7 @@ html.discreto :is(#hero #weekLeft, #rep .rgr):not(.hunde), html.discreto :is(#he
     const card = mk('div', 'rcard');
     const gr = mk('div', 'rgr'); gr.innerHTML = repDl(total, 2).replace(/,/g, '');
     const lab = mk('p', 'rlab'); lab.textContent = total ? 'Gastado en ' + n.largo : 'Sin gastos en ' + n.largo;
-    const sub = mk('p', 'rsub'); sub.textContent = gan > 0.004 ? 'ganaste ' + fmt0(gan) : '';
+    const sub = mk('p', 'rsub'); sub.textContent = gan > 0.004 ? 'Ganaste ' + fmt0(gan) : '';
     card.append(cab, gr, lab, sub);
 
     const hist = mk('div', 'rhist');
@@ -3120,7 +3144,7 @@ html.discreto :is(#hero #weekLeft, #rep .rgr):not(.hunde), html.discreto :is(#he
     $('wFill').style.width = (qf * 100) + '%';
     const dw = (parse(today()).getDay() + 6) % 7, ritmo = lim * (dw + 1) / 7;
     hero.classList.toggle('ritmo', left >= 0 && c.weekSpent > ritmo + 0.004);
-    $('weekLeft').textContent = left < 0 ? fmt(-left) : fmt(left);
+    $('weekLeft').textContent = fmt(Math.abs(left)).replace(/,/g, '');
     renderSemana(c);
     $('wSub').textContent = fmt(c.weekSpent) + ' de ' + fmt0(num(state.cfg.limite_semana) || 55) + ' en comida y otros' + (left < 0 ? '' : left < lim * 0.25 ? ' · queda poco' : hero.classList.contains('ritmo') ? ' · vas rápido' : '');
     const t = today();
@@ -3182,7 +3206,7 @@ html.discreto :is(#hero #weekLeft, #rep .rgr):not(.hunde), html.discreto :is(#he
     if (juntar) {
       const b = el('button', 'dcero'); b.type = 'button'; b.setAttribute('aria-expanded', String(cerosAbiertos));
       const tx = el('span', 't'); tx.append(el('span', 'n', ceros.length + ' en cero'), el('span', 's', ceros.map((d) => d.nombre.replace(/\s*\(.*?\)|\s*extrafinanciamiento/gi, '')).join(', ')));
-      const vv = el('span', 'v', cerosAbiertos ? 'Ocultar' : 'Ver'), fl = el('i', null, cerosAbiertos ? ' ▴' : ' ▾'); fl.setAttribute('aria-hidden', 'true'); vv.append(fl); b.append(tx, vv);
+      const vv = el('span', 'v', cerosAbiertos ? 'Ocultar' : 'Ver'), fl = el('i', null, '›'); fl.setAttribute('aria-hidden', 'true'); vv.append(fl); b.append(tx, vv);
       b.addEventListener('click', () => { cerosAbiertos = !cerosAbiertos; render(); const b2 = document.querySelector('#debts .dcero'); if (b2) b2.focus({ preventScroll: true }); });
       filas.push(b, ...(cerosAbiertos ? ceros.map(filaDeuda) : []));
     }
@@ -3337,7 +3361,7 @@ html.discreto :is(#hero #weekLeft, #rep .rgr):not(.hunde), html.discreto :is(#he
   const VIVAS = ['weekLeft', 'tCuenta', 'tAhorro', 'tDeben', 'pvVal'];
   const vivas = new Map();
   const formaCifra = (e) => { const ch = e.childNodes; return ch.length === 4 && ch[0].nodeType === 3 && /^−?$/.test(ch[0].nodeValue) && ch[1].nodeType === 1 && ch[1].classList.contains('dl')
-    && ch[2].nodeType === 3 && /^\d{1,3}(,\d{3})*$/.test(ch[2].nodeValue) && ch[3].nodeType === 1 && ch[3].classList.contains('ct') && /^\.\d\d$/.test(ch[3].textContent); };
+    && ch[2].nodeType === 3 && /^[\d,]+$/.test(ch[2].nodeValue) && ch[3].nodeType === 1 && ch[3].classList.contains('ct') && /^\.\d\d$/.test(ch[3].textContent); };
   const valorDe = (e) => { if (!formaCifra(e)) return null; const ch = e.childNodes; const n = parseFloat(ch[2].nodeValue.replace(/,/g, '') + ch[3].textContent); return ch[0].nodeValue ? -n : n; };
   const partesV = (v) => { const c = Math.round(Math.abs(v) * 100); return { s: c && v < 0 ? '−' : '', i: Math.floor(c / 100).toLocaleString('en-US'), d: String(c % 100).padStart(2, '0') }; };
   const digitos = (nuevo, viejo, dir, k0) => { let out = '', k = k0; if (nuevo.length < viejo.length) return { html: '<span class="rd ' + dir + '" style="--k:' + k + '"><span class="rn">' + nuevo + '</span><span class="ro todo" aria-hidden="true">' + viejo + '</span></span>', k: k + 1 }; const L = Math.max(nuevo.length, viejo.length), n = nuevo.padStart(L, ' '), o = viejo.padStart(L, ' ');
@@ -3346,7 +3370,7 @@ html.discreto :is(#hero #weekLeft, #rep .rgr):not(.hunde), html.discreto :is(#he
       out += '<span class="rd ' + dir + '" style="--k:' + (k++) + '"><span class="rn">' + ch + '</span>' + (och !== ' ' && och !== ',' ? '<span class="ro" aria-hidden="true">' + och + '</span>' : '') + '</span>'; }
     return { html: out, k }; };
   const rodar = (e, de, a, reg, ya = 0) => {
-    const fin = e.innerHTML, P = partesV(de), Q = partesV(a), dir = a >= de ? 'up' : 'dn'; if (e.id === 'weekLeft') Q.s = '';
+    const fin = e.innerHTML, P = partesV(de), Q = partesV(a), dir = a >= de ? 'up' : 'dn'; if (e.id === 'weekLeft') { Q.s = ''; P.i = P.i.replace(/,/g, ''); Q.i = Q.i.replace(/,/g, ''); }
     const ip = digitos(Q.i, P.i, dir, 0), cp = digitos(Q.d, P.d, dir, ip.k);
     e.innerHTML = Q.s + '<span class="dl">$</span>' + ip.html + '<span class="ct">.' + cp.html + '</span>';
     if (e.id === 'weekLeft') pegaCifras(e, Q.i);
@@ -3613,7 +3637,7 @@ html.discreto :is(#hero #weekLeft, #rep .rgr):not(.hunde), html.discreto :is(#he
     ocultar($('toast')); toastQ = null; clearTimeout(toastT);
   });
 
-  const VERSION = '2026-11-03.143';
+  const VERSION = '2026-11-03.144';
   $('ver').textContent = 'Versión ' + VERSION;
   (() => { try {
     const d = Math.min(3, Math.max(1, Math.round(window.devicePixelRatio || 1))), n = 160 * d;
