@@ -615,10 +615,10 @@ html.discreto #hist .dtot { filter: blur(7px); }
 #cierre .x { width: 32px; height: 32px; border: 0; border-radius: 99px; background: #232326; color: #A0A0A5; font-size: 20px; line-height: 1; cursor: pointer; }
 
 html.discreto :is(#dup .v) { filter: blur(7px); }
-#pagos .masad { width: 100%; display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 16px 8px; border: 0; border-top: 1px solid #232326; background: none; color: #F2F2F0; font: inherit; font-size: 15px; text-align: left; cursor: pointer; }
-#pagos .masad .mq { color: #8E8E93; font-size: 13px; font-variant-numeric: tabular-nums; }
-#pagos .masad .mq::after { content: " ›"; display: inline-block; margin-left: 4px; transition: transform .2s; }
-#pagos .masad[aria-expanded="true"] .mq::after { transform: rotate(90deg); }
+:is(#pagos, #fijos) .masad { width: 100%; display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 16px 8px; border: 0; border-top: 1px solid #232326; background: none; color: #F2F2F0; font: inherit; font-size: 15px; text-align: left; cursor: pointer; }
+:is(#pagos, #fijos) .masad .mq { color: #8E8E93; font-size: 13px; font-variant-numeric: tabular-nums; }
+:is(#pagos, #fijos) .masad .mq::after { content: " ›"; display: inline-block; margin-left: 4px; transition: transform .2s; }
+:is(#pagos, #fijos) .masad[aria-expanded="true"] .mq::after { transform: rotate(90deg); }
 #rep .rtit { margin: 26px 2px 10px; font-size: 11px; letter-spacing: .22em; text-transform: uppercase; color: #8E8E93; }
 #rep .rbars { margin-top: 18px; }
 #rep .rbars .rm .col { height: 110px; gap: 5px; }
@@ -734,7 +734,7 @@ html.discreto #cierre .cs b { filter: blur(7px); }
 @media (prefers-reduced-motion: reduce) { .ck.dibuja path { animation: none; } }
 :root[data-paleta="tinta"] #emerg .ebar { margin-top: 14px; }
 :root[data-paleta="tinta"] #emerg.over #eVal { color: var(--bad); }
-html.discreto :is(#catHint b, .debt .rate.det, #hist .hres b, #pagos .masad .mq) { filter: blur(7px); }
+html.discreto :is(#catHint b, .debt .rate.det, #hist .hres b, :is(#pagos, #fijos) .masad .mq) { filter: blur(7px); }
 #debts .debt .rate.det { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 1; overflow: hidden; }
 #debts .debt.detab .rate.det { display: block; -webkit-line-clamp: unset; }
 #debts .dleft { cursor: pointer; min-width: 0; }
@@ -913,7 +913,7 @@ html.discreto :is(.ptsl .v, .ptsl small) { filter: blur(7px); }
 .ver { opacity: 1; }
 :root[data-paleta="tinta"] { --warn: #FFE53B; }
 :root[data-paleta="tinta"] #pagos .pay { border-radius: 0; padding-left: 0; padding-right: 0; }
-#pagos .masad { padding-left: 0; padding-right: 0; }
+:is(#pagos, #fijos) .masad { padding-left: 0; padding-right: 0; }
 :root[data-paleta="tinta"] #hist :is(.devs, .tuparte) + .mvw { border-top: 1px solid #232326; }
 :root[data-paleta="tinta"] #pagos > .pay.late:first-child .d { background: #F2464A; }
 :root[data-paleta="tinta"] :is(.ptsl .v, .debenl .v, .cerr .intv, .hres b) .ct { font-size: .8em; }
@@ -939,6 +939,30 @@ select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.o
 .pay .d span { font-size: 11px; }
 .rm.curso .lb { font-style: normal; font-size: 11px; }
 .tabs button { font-size: 11px; }
+.psum { font-size: 17px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.psum .dl { color: var(--muted); }
+html.discreto .psum { filter: blur(7px); }
+.pay .plarga, .pay.nota .pcorta { display: none; }
+.pay.nota .plarga { display: inline; }
+.debt .cuando.tarde { color: #FF6467; }
+.debt .rate.det { display: none !important; }
+.debt.detab .rate.det { display: block !important; }
+.debt:not(.detab) .rate.prox { display: none; }
+html.discreto .debt .cuando { filter: blur(7px); }
+#fijos .masad:first-child { border-top: 0; }
+.clv { display: flex; flex-direction: row !important; align-items: center; justify-content: space-between; }
+.aj-row span:empty { display: none; }
+#medioBtn { font: inherit; font-weight: 600; color: inherit; background: none; border: 0; padding: 0 14px; margin: 0 -12px; height: 100%; cursor: pointer; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; touch-action: manipulation; }
+#medioBtn::after { content: '⇄'; margin-left: 7px; color: var(--muted); font-weight: 400; }
+.debechips[hidden] { display: none; }
+.debechips button[aria-pressed="true"] { background: var(--ink); color: #101010; }
+#medioMas, #devPartes { margin-top: 0; justify-content: center; }
+#medioMas button, #devPartes button, #devNombres button { padding: 9px 14px; font-size: 13.5px; }
+.cathint.pasa, .cathint.pasa b { color: #FF6467; }
+#toastTxt.va { cursor: pointer; padding: 6px 0; }
+#rep .rhcab .rley { margin: 0; padding: 0; }
+.rsub:empty { display: none; }
+#ajForm > .row h2 { font-size: 17px; }
 </style>
 </head>
 <body data-tab="inicio">
@@ -1013,7 +1037,7 @@ select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.o
       <b id="tDeben">—</b>
       <div class="debenl" id="debenList"></div>
     </div>
-    <h2 data-kanji="給" class="glabel" data-t="inicio">Esta quincena</h2>
+    <h2 data-kanji="給" class="glabel" data-t="inicio">Esta quincena<span id="qHasta"></span></h2>
     <div class="tile" id="emerg" data-t="inicio" role="group" aria-label="Gastos varios" hidden>
       <div class="row"><span class="lbl">Gastos varios</span></div>
       <b id="eVal">—</b>
@@ -1031,12 +1055,11 @@ select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.o
     </div>
   </section>
   <form class="card" id="ajForm" data-t="inicio" hidden novalidate>
-    <div class="row"><h2>Ajustar con el banco</h2><button class="close" type="button" id="ajClose" aria-label="Cerrar">×</button></div>
-    <p class="small muted" style="margin:0">El saldo que ves hoy en la app del banco.</p>
+    <div class="row"><h2>Saldo en el banco</h2><button class="close" type="button" id="ajClose" aria-label="Cerrar">×</button></div>
     <div class="fields">
-      <div class="field full"><label for="ajMonto">Saldo real en tu banco</label><input type="text" id="ajMonto" inputmode="decimal" autocomplete="off" placeholder="0.00"></div>
+      <div class="field full"><input type="text" id="ajMonto" aria-label="Saldo en el banco" inputmode="decimal" autocomplete="off" placeholder="0.00"></div>
     </div>
-    <button class="btn block" type="submit" id="ajSave">Guardar ajuste</button>
+    <button class="btn block" type="submit" id="ajSave">Guardar</button>
     <div class="msg" id="ajMsg" role="status"></div>
   </form>
   <form class="card" id="ahForm" data-t="inicio" hidden novalidate>
@@ -1065,10 +1088,10 @@ select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.o
   <label class="hbusca" data-t="movs"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><input type="text" id="hQ" placeholder="Buscar comercio, nota o monto" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search" aria-label="Buscar en movimientos"><button type="button" id="hQx" hidden>Borrar</button></label>
   <section class="card" id="hist" aria-label="Movimientos" data-t="movs"><p class="empty">Cargando…</p></section>
 
-  <div data-kanji="払" class="section-head" id="pagosHead" data-t="pagos"><h2>Próximos pagos</h2></div>
+  <div data-kanji="払" class="section-head" id="pagosHead" data-t="pagos"><h2 id="pagosTit">Próximos pagos</h2><b class="psum conmonto" id="pagosSum"></b></div>
   <section class="card" id="pagos" aria-label="Próximos pagos" data-t="pagos"><p class="empty">Cargando…</p></section>
 
-  <div data-kanji="利" class="section-head" data-t="deudas"><h2>Tus deudas</h2><span class="small muted">En orden de pago</span></div>
+  <div data-kanji="利" class="section-head" data-t="deudas"><h2>Tus deudas</h2></div>
   <section class="card" id="debts" aria-label="Tus deudas" data-t="deudas"><p class="empty">Cargando…</p></section>
 
   <div data-kanji="残" class="section-head" id="caminoHead" data-t="deudas" hidden><h2>Camino a cero</h2><span class="small muted" id="caminoSub"></span></div>
@@ -1093,12 +1116,11 @@ select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.o
   <button type="button" id="jotax" aria-label="Cerrar"><span aria-hidden="true"></span><svg aria-hidden="true"><use href="#i-plus"/></svg></button>
   <div class="sheet-inner stack">
     <div class="row"><h2 id="ajTit">Ajustes</h2><button class="close" type="button" id="ajustesClose" aria-label="Cerrar">×</button></div>
-    <div class="aj-row"><div><b>Foto de perfil</b><span>Se guarda solo en este teléfono, no en internet.</span></div>
+    <div class="aj-row"><div><b>Foto de perfil</b></div>
       <div class="aj-act"><label class="mini" for="fotoIn">Cambiar</label><button class="mini ghost" type="button" id="fotoQuitar">Quitar</button><input type="file" id="fotoIn" accept="image/*" hidden></div></div>
-    <label class="aj-row"><div><b>Modo discreto</b><span>Oculta los montos. También con el ojo de arriba.</span></div><input type="checkbox" class="sw" switch id="discretoIn"></label>
-    <label class="aj-row"><div><b>Bloquear con Face ID</b><span id="lockInfo">Pide Face ID (o tu código) al abrir la app.</span></div><input type="checkbox" class="sw" switch id="lockIn"></label>
-    <form class="aj-row aj-col" id="claveForm" novalidate><div><b>Clave del puente</b><span>Solo si la cambias en Apps Script. Se guarda en este teléfono.</span></div>
-      <div class="aj-act"><input type="password" id="claveIn" placeholder="Pega la clave nueva" autocomplete="off"><button class="mini" type="submit">Guardar</button></div><span class="msg" id="claveMsg" role="status"></span></form>
+    <label class="aj-row"><div><b>Bloquear con Face ID</b><span id="lockInfo"></span></div><input type="checkbox" class="sw" switch id="lockIn"></label>
+    <form class="aj-row aj-col" id="claveForm" novalidate><div class="clv"><b>Clave del puente</b><button class="mini" type="button" id="claveVer" aria-expanded="false" aria-controls="claveAct">Cambiar</button></div>
+      <div class="aj-act" id="claveAct" hidden><input type="password" id="claveIn" placeholder="Pega la clave nueva" autocomplete="off"><button class="mini" type="submit">Guardar</button></div><span class="msg" id="claveMsg" role="status"></span></form>
   <footer class="pie">
     <span class="sello" aria-hidden="true">共</span>
     <div><p class="firma">Made by Claudio y Jaime</p><p class="ver" id="ver"></p></div>
@@ -1132,11 +1154,12 @@ select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.o
       </div>
 
       <div class="opts-row">
-        <label class="pill" id="medioPill"><select id="medio" aria-label="Pagado con"><option value="visa">Visa</option><option value="cuenta">Débito</option><option value="atl">Atlántida</option><option value="siman">Simán</option><option value="amex_rev">AMEX</option></select></label>
+        <div class="pill" id="medioPill"><button type="button" id="medioBtn">Visa</button><select id="medio" hidden><option value="visa">Visa</option><option value="cuenta">Débito</option><option value="atl">Atlántida</option><option value="siman">Simán</option><option value="amex_rev">AMEX</option></select></div>
         <label class="pill" id="fechaPill"><span id="fechaTxt">Hoy</span><span aria-hidden="true" class="pv">▾</span><input type="date" id="fecha" aria-label="Fecha"></label>
         <button class="pill" type="button" id="notaBtn" aria-expanded="false" aria-controls="notaRow">+ Nota</button>
         <button class="pill" type="button" id="debeBtn" aria-expanded="false" aria-controls="debeRow">+ Me deben</button>
       </div>
+      <div class="debechips" id="medioMas" role="group" aria-label="Pagado con" hidden></div>
       <div class="field full" id="notaRow" hidden><label for="nota">Nota</label><input type="text" id="nota" maxlength="80" placeholder="Ej. almuerzo con el equipo"></div>
       <div class="field full" id="debeRow" hidden><label>¿Quién te debe una parte?</label><div id="debeFilas"></div><div class="debechips" id="debeChips"></div><button class="lnk" type="button" id="debeMas">+ Otra persona</button></div>
       <label class="abono absw" id="abonoRow"><input type="checkbox" class="sw" switch id="yaAbone" checked><span>Ya lo aboné a la Visa <small>Si no, Inicio te recuerda abonarla.</small></span></label>
@@ -1148,10 +1171,9 @@ select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.o
     <form id="devForm" class="stack" novalidate hidden>
       <p class="small muted" id="devTit" style="margin:0"></p>
       <div class="amount"><span>$</span><input id="devMonto" inputmode="decimal" autocomplete="off" placeholder="0.00" aria-label="Cuánto te devolvieron"></div>
-      <div class="field full"><label for="devQuien">¿Quién te lo devolvió?</label><input type="text" id="devQuien" maxlength="40" placeholder="Ej. Ana" autocomplete="off"></div>
-      <p class="qhint" id="devHint"></p>
+      <div class="debechips" id="devPartes" role="group" aria-label="Cuánto"></div>
+      <div class="field full"><label for="devQuien">¿Quién te lo devolvió?</label><input type="text" id="devQuien" maxlength="40" placeholder="Ej. Ana" autocomplete="off"><div class="debechips" id="devNombres"></div></div>
       <button class="btn block" type="submit">Guardar devolución</button>
-      <button class="btn block ghost" type="button" id="devCancel">Volver</button>
       <div class="msg" id="devMsg" role="status"></div>
     </form>
     <form id="intForm" class="stack" novalidate hidden>
@@ -1236,7 +1258,15 @@ select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.o
     l.append(inp, icon(c.id), el('span', null, c.label)); $('cats').append(l);
   });
   const tipo = () => document.querySelector('input[name=tipo]:checked').value;
-  const showAbono = () => { $('abonoRow').hidden = !!editing || tipo() !== 'gasto' || $('medio').value !== 'visa'; };
+  const pintarMedio = () => { const s = $('medio'), n = (s.selectedOptions[0] || {}).textContent || 'Visa', b = $('medioBtn'); b.textContent = n; b.setAttribute('aria-label', 'Pagado con ' + n + '. Tocar para ' + (s.value === 'visa' ? 'Débito' : 'Visa') + ', mantener para ver todas'); };
+  const ponMedio = (v) => { const s = $('medio'); s.value = v; $('medioMas').hidden = true; s.dispatchEvent(new Event('change', { bubbles: true })); };
+  (() => { const b = $('medioBtn'); let tm = 0, largo = false, x0 = 0, y0 = 0; const para = () => { clearTimeout(tm); tm = 0; };
+    b.addEventListener('pointerdown', (e) => { largo = false; x0 = e.clientX; y0 = e.clientY; para(); tm = setTimeout(() => { largo = true; const m = $('medioMas');
+      m.replaceChildren(...[...$('medio').options].map((o) => { const c = el('button', null, o.textContent); c.type = 'button'; c.setAttribute('aria-pressed', String(o.value === $('medio').value)); c.addEventListener('click', () => ponMedio(o.value)); return c; })); m.hidden = false; }, 420); });
+    b.addEventListener('pointermove', (e) => { if (Math.hypot(e.clientX - x0, e.clientY - y0) > 10) para(); });
+    ['pointerup', 'pointercancel', 'pointerleave'].forEach((n) => b.addEventListener(n, para)); b.addEventListener('contextmenu', (e) => e.preventDefault());
+    b.addEventListener('click', () => { if (largo) { largo = false; return; } ponMedio($('medio').value === 'visa' ? 'cuenta' : 'visa'); }); })();
+  const showAbono = () => { pintarMedio(); $('abonoRow').hidden = !!editing || tipo() !== 'gasto' || $('medio').value !== 'visa'; };
   const ent = () => (document.querySelector('input[name=ent]:checked') || {}).value;
   const esQuincena = () => !editing && tipo() === 'entrada' && ent() === 'quincena';
   let montoAuto = null, qAuto = '';
@@ -1269,12 +1299,14 @@ select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.o
     else if (cat === 'gasolina') { tx = 'Sale de la gasolina ' + (enPd ? 'de la quincena · ' : 'de otra quincena'); v = enPd ? round2(num(cfg.gasolina) - gastado('gasolina', pd.desde, pd.hasta)) : null; }
     else if (cat === 'previsto') { const p = previstos(); if (p && p.empezo) { tx = 'Sale de Previstos · '; v = p.saldo; } else tx = 'Sale de tu cuenta' + (p ? ': Previstos empieza el ' + short(p.desde) : ''); }
     else { h.hidden = true; return; }
-    h.replaceChildren(document.createTextNode(tx)); if (v != null) { if (v > 0.004) h.append(document.createTextNode('te quedan '), el('b', null, fmt(v))); else h.append(document.createTextNode('ya no queda')); }
+    const va = parseMonto($('monto').value) || 0; h.replaceChildren(document.createTextNode(tx)); h.classList.remove('pasa');
+    if (v != null) { const q = round2(v - va); if (va > 0 && q < -0.004) { h.classList.add('pasa'); h.append(document.createTextNode('te pasas '), el('b', null, fmt(-q))); }
+      else if (q > 0.004) h.append(document.createTextNode(va > 0 ? 'te quedarían ' : 'te quedan '), el('b', null, fmt(q))); else h.append(document.createTextNode(va > 0 ? 'lo dejas en cero' : 'ya no queda')); }
     h.hidden = false; }
   const showFields = () => {
     const t = tipo();
     $('gastoFields').hidden = t !== 'gasto'; $('pagoFields').hidden = t !== 'pago'; $('entradaFields').hidden = t !== 'entrada';
-    $('medioPill').hidden = t !== 'gasto'; $('entChips').hidden = !!editing;
+    $('medioPill').hidden = t !== 'gasto'; $('medioMas').hidden = true; $('entChips').hidden = !!editing;
     { const conD = t === 'gasto' && $('debeFilas').children.length > 0; $('debeRow').hidden = !conD; $('debeBtn').hidden = t !== 'gasto' || conD; }
     showAbono(); showQuincena(); pintarCatHint();
   };
@@ -1287,7 +1319,8 @@ select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.o
     i.style.width = Math.ceil(lienzo.measureText(t).width + Math.max(0, ls) * t.length + 12) + 'px';
   };
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(anchoMonto);
-  $('monto').addEventListener('input', anchoMonto);
+  $('monto').addEventListener('input', () => { anchoMonto(); pintarCatHint(); });
+  $('monto').addEventListener('focus', () => { if (editing) setTimeout(() => { if (editing && document.activeElement === $('monto')) $('monto').select(); }, 0); });
   $('medio').addEventListener('change', showAbono);
   $('qDesc2').addEventListener('change', showQuincena);
   $('fecha').addEventListener('change', () => { fechaLbl(); showQuincena(); pintarCatHint(); });
@@ -1509,15 +1542,17 @@ select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.o
   };
   const repartir = () => { const tot = parseMonto($('monto').value) || 0, fs = [...$('debeFilas').children]; if (!(tot > 0) || !fs.length) return;
     const cada = round2(tot / (fs.length + 1)); fs.forEach((f) => { const m = f.querySelector('.dm'); if (!m.dataset.tocado) m.value = cada.toFixed(2); }); };
-  const pintarDebeChips = () => {
-    const usados = new Set([...document.querySelectorAll('#debeFilas .dn')].map((i) => normNom(i.value)).filter(Boolean)), cuenta = new Map();
+  const nombresDebe = (usados) => { const cuenta = new Map();
     state.movs.forEach((m) => { const ns = esDev(m) ? [m.nota] : m.tipo === 'gasto' ? debeDe(m).map((p) => p.quien) : [];
       ns.forEach((n0) => { const n = String(n0 || '').trim(); if (!n || n.length > 20 || /[\d$]/.test(n) || n.split(' ').length > 2) return;
         const k = normNom(n); if (usados.has(k)) return; const c = cuenta.get(k) || { n, v: 0 }; c.v++; cuenta.set(k, c); }); });
-    $('debeChips').replaceChildren(...[...cuenta.values()].sort((a, b) => b.v - a.v).slice(0, 6).map((c) => { const b = el('button', null, c.n); b.type = 'button';
+    return [...cuenta.values()].sort((a, b) => b.v - a.v).map((c) => c.n); };
+  const pintarDebeChips = () => {
+    const usados = new Set([...document.querySelectorAll('#debeFilas .dn')].map((i) => normNom(i.value)).filter(Boolean));
+    $('debeChips').replaceChildren(...nombresDebe(usados).slice(0, 6).map((n) => { const b = el('button', null, n); b.type = 'button';
       b.addEventListener('click', () => { let i = [...document.querySelectorAll('#debeFilas .dn')].find((x) => !x.value.trim());
         if (!i) { $('debeFilas').append(debeFila()); repartir(); i = $('debeFilas').lastChild.querySelector('.dn'); }
-        i.value = c.n; pintarDebeChips(); }); return b; }));
+        i.value = n; pintarDebeChips(); }); return b; }));
   };
   const verDebe = (ps) => { const on = !!ps;
     $('debeFilas').replaceChildren(...(on ? (ps.length ? ps : [{}]).map((p) => debeFila(p.quien, p.monto)) : []));
@@ -1641,6 +1676,7 @@ select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.o
     { q: '#camino .cam-ver', z: '#camino', g: '#camino .cam-meses', flecha: '#camino .cam-ver i' },
     { q: '#debts .dcero', z: '#debts', filas: '.dcero' },
     { q: '#pagos .masad', z: '#pagos', filas: '.masad' },
+    { q: '#fijos .masad', z: '#fijos', filas: '.masad' },
     { q: '#hist .banda', z: '#hist', filas: '.banda' },
     { q: '#ahTile', z: '#ahTile', g: '#ahTile > .libre', sal: '#ahTile', fx: '#ahAdd' },
     { q: '#ajAdd, #ajClose', g: '#ajForm' },
@@ -1743,11 +1779,14 @@ select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.o
   let devDe = null;
   const devPreview = () => {
     if (!devDe) return;
-    const ya = state.movs.filter((d) => esDev(d) && d.a === devDe.id).reduce((s, d) => s + num(d.monto), 0);
-    const v = parseMonto($('devMonto').value) || 0;
-    const cat = (CATS.find((c) => c.id === devDe.categoria) || {}).label || 'la categoría';
-    $('devHint').textContent = 'Tu parte queda en ' + fmt(round2(num(devDe.monto) - ya - v)) + '. Entra a tu cuenta y se descuenta de ' + cat + '.';
+    const ya = state.movs.filter((d) => esDev(d) && d.a === devDe.id).reduce((s, d) => s + num(d.monto), 0), tot = num(devDe.monto), queda = round2(tot - ya), mitad = round2(tot / 2);
+    const chip = (tx, on, fn) => { const b = el('button', null, tx); b.type = 'button'; b.setAttribute('aria-pressed', String(on)); b.addEventListener('click', () => { fn(); devPreview(); anchoMonto($('devMonto')); }); return b; };
+    const v = parseMonto($('devMonto').value), pon = (x) => () => { $('devMonto').value = x.toFixed(2); };
+    $('devPartes').replaceChildren(...(mitad < queda - 0.004 ? [chip('Mitad ' + fmt(mitad), v === mitad, pon(mitad))] : []), ...(queda > 0.004 ? [chip((ya > 0.004 ? 'Lo que falta ' : 'Todo ') + fmt(queda), v === queda, pon(queda))] : []));
+    const deudores = debeDe(devDe).map((p) => p.quien), q = normNom($('devQuien').value), ns = [...new Map([...deudores, ...nombresDebe(new Set())].map((n) => [normNom(n), n])).values()].slice(0, 6);
+    $('devNombres').replaceChildren(...ns.map((n) => chip(n, normNom(n) === q, () => { $('devQuien').value = n; const p = debeDe(devDe).find((x) => x.quien === n); if (p && !$('devMonto').value) $('devMonto').value = Math.min(p.monto, queda).toFixed(2); })));
   };
+  $('devQuien').addEventListener('input', () => devPreview());
   let soloDev = false;
   const abrirDev = () => {
     devDe = editing; const D = desc(devDe);
@@ -1761,7 +1800,6 @@ select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.o
   $('dupBtn').addEventListener('click', () => { const m = editing; if (m) duplicarMov(m); });
   $('delBtn').addEventListener('click', () => { const m = editing; if (!m) return; closeSheet(); borrarMov(m); });
   $('devMonto').addEventListener('input', () => { devPreview(); anchoMonto($('devMonto')); });
-  $('devCancel').addEventListener('click', () => { if (soloDev) { soloDev = false; closeSheet(); return; } $('devForm').hidden = true; $('form').hidden = false; $('sheetTitle').textContent = 'Editar'; });
   $('devForm').addEventListener('submit', async (ev) => {
     ev.preventDefault();
     const msg = $('devMsg'); msg.className = 'msg'; msg.textContent = '';
@@ -1879,8 +1917,8 @@ select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.o
         const idN = nuevoId(); recien = idN; const q = await db.collection('movs').add(doc, idN);
         if (doc.tipo === 'gasto' && doc.medio === 'visa' && $('yaAbone').checked) {
           const q2 = await db.collection('movs').add({ tipo: 'pago', a: 'visa', monto, fecha: doc.fecha, nota: 'Abono de compras con Visa', concepto: 'abono:' + idN, creado: new Date().toISOString() });
-          avisoDeshacer('Anotado y abonado: ' + fmt(monto), [q, q2]);
-        } else avisoDeshacer('Anotado: ' + fmt(monto), [q]);
+          avisoDeshacer(resumen(doc) + ' · abonada', [q, q2], null, idN);
+        } else avisoDeshacer(resumen(doc), [q], null, idN);
       }
       closeSheet();
     } catch (e) {
@@ -1890,6 +1928,7 @@ select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.o
   });
 
   const esDev = (m) => m.tipo === 'ingreso' && m.concepto === 'Devolución';
+  const resumen = (doc) => (doc.tipo === 'gasto' ? nombreCat(doc.categoria) + ' · ' + fmt(doc.monto) + ' · ' + (MEDIO[doc.medio] || doc.medio) : desc(doc).what + ' · ' + fmt(doc.monto));
   let fechaPorId = new Map(), pagosHechos = new Map();
   const fechaDev = (d) => { const f = fechaPorId.get(d.a); return f !== undefined ? f : d.fecha; };
   const gastado = (cat, desde, hasta) => round2(state.movs.filter((m) => m.tipo === 'gasto' && m.categoria === cat && m.fecha >= desde && m.fecha < hasta).reduce((s, m) => s + num(m.monto), 0)
@@ -2156,21 +2195,44 @@ select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.o
   const notasAbiertas = new Set();
   let caminoAbierto = false;
   const conMonto = (s) => (/\$\s?\d/.test(s || '') ? 'conmonto' : null);
-  const notaPago = (p, n) => { const e = el('div', 'pn', whenTxt(n)), ab = round2((p.partes || []).reduce((s, x) => s + (parteHecha(p, x.a) ? 0 : abonado(p, x.a)), 0));
-    if (ab > 0) e.append(document.createTextNode(' · '), el('span', 'conmonto', 'llevas ' + fmt(ab)));
-    if (p.nota) e.append(document.createTextNode(' · '), el('span', conMonto(p.nota), p.nota)); return e; };
+  const corta = (s) => String(s || '').split(' · ')[0].replace(/\s*\(\$[\d.,]+\)/, '').trim();
+  const notaPago = (p, n) => { const e = el('div', 'pn'), ab = round2((p.partes || []).reduce((s, x) => s + (parteHecha(p, x.a) ? 0 : abonado(p, x.a)), 0)), breve = corta(p.nota), ps = [];
+    if (n <= 3) ps.push(el('span', 'pw', whenTxt(n)));
+    if (ab > 0) ps.push(el('span', 'conmonto', 'llevas ' + fmt(ab)));
+    if (breve) ps.push(el('span', 'pcorta', breve)); if (p.nota && breve !== p.nota) ps.push(el('span', 'plarga' + (conMonto(p.nota) ? ' conmonto' : ''), p.nota));
+    ps.forEach((x, i) => { if (i && !x.classList.contains('plarga')) e.append(el('span', 'pp', ' · ')); e.append(x); }); return e; };
+  const mesMas = (ms, k) => iso(new Date(+ms.slice(0, 4), +ms.slice(5, 7) - 1 + k, 1)).slice(0, 7);
+  const fijoVig = (f, ms) => (!f.desde || ms >= f.desde) && (!f.hasta || ms <= f.hasta) && (!state.cfg.fijos_desde || ms >= state.cfg.fijos_desde);
+  const marcaFijo = (f, ms) => 'fijo-' + f.id + '-' + ms;
+  const diaFijo = (f, ms) => ms + '-' + pad(Math.min(num(f.dia) || 31, lastDay(+ms.slice(0, 4), +ms.slice(5, 7) - 1)));
+  const fijosManuales = () => { const mes = today().slice(0, 7), out = [];
+    for (const ms of [mesMas(mes, -1), mes, mesMas(mes, 1)]) for (const f of (state.cfg.fijos || [])) if (!f.auto && fijoVig(f, ms) && !pagosHechos.has(marcaFijo(f, ms)))
+      out.push({ id: marcaFijo(f, ms), fijo: f, ms, fecha: diaFijo(f, ms), nombre: f.nombre, nota: (MEDIO[f.medio] || 'Débito') + (f.nota ? ' · ' + f.nota : ''), partes: [{ a: 'fijo', monto: num(f.monto) }] });
+    return out; };
+  const pagarFijo = async (f, ms, btn) => {
+    const mFijo = marcaFijo(f, ms), viejo = ms < today().slice(0, 7); if (!db || btn.disabled || marcandoFijo.has(mFijo) || !tocar()) return;
+    btn.disabled = true; marcandoFijo.add(mFijo);
+    try {
+      if (MOV() && btn.classList.contains('chk')) { btn.classList.add('an-pop'); await espera(260); }
+      const idF = nuevoId(), qs = [await db.collection('movs').add({ tipo: 'gasto', categoria: 'fijo', medio: f.medio || 'cuenta', monto: num(f.monto), fecha: viejo ? diaFijo(f, ms) : today(), pago_id: mFijo, nota: f.nombre, creado: new Date().toISOString() }, idF)];
+      if (f.medio === 'visa') qs.push(await db.collection('movs').add({ tipo: 'pago', a: 'visa', monto: num(f.monto), fecha: today(), nota: 'Abono de compras con Visa', concepto: 'abono:' + idF, creado: new Date().toISOString() }));
+      avisoDeshacer((f.medio === 'visa' ? 'Pagado y abonado: ' : 'Pagado: ') + f.nombre + ' ' + fmt(num(f.monto)), qs);
+    } finally { marcandoFijo.delete(mFijo); }
+  };
   function renderPagos() {
     const cfg = state.cfg; if (!cfg) return;
     const done = pagoHecho;
-    const list = (cfg.pagos || []).filter((p) => !done(p)).sort((a, b) => a.fecha.localeCompare(b.fecha));
-    const box = $('pagos');
+    const list = [...(cfg.pagos || []).filter((p) => !done(p)), ...fijosManuales()].sort((a, b) => a.fecha.localeCompare(b.fecha));
+    const box = $('pagos'), hoyP = today(), px = paydays(hoyP).next, corte = list.some((p) => p.fecha >= hoyP && p.fecha < px) ? px : paydays(px).next;
+    const prim = list.filter((p) => p.fecha < corte), resto = list.filter((p) => p.fecha >= corte);
+    $('pagosTit').textContent = prim.length ? 'Antes del ' + short(corte) : 'Próximos pagos'; $('pagosSum').textContent = prim.length ? fmt(prim.reduce((a, p) => a + partsSum(p), 0)) : '';
     if (!list.length) { box.replaceChildren(emptyP('No hay pagos próximos. Cuando lleguen tus estados de cuenta, pásamelos y los agrego.')); return; }
     const fila = (p) => {
       const n = daysTo(p.fecha);
       const row = el('div', 'pay' + (n < 0 ? ' late' : n <= 3 ? ' soon' : ''));
       const d = el('div', 'd'); d.append(el('b', null, String(parse(p.fecha).getDate())), el('span', null, MES3[parse(p.fecha).getMonth()]));
       const tx = el('div', 't'); tx.append(el('div', null, p.nombre), notaPago(p, n));
-      if (p.nota) {
+      if (p.nota && corta(p.nota) !== p.nota) {
         const vis = (v) => { row.classList.toggle('nota', v); tx.setAttribute('aria-expanded', String(v)); };
         tx.tabIndex = 0; tx.setAttribute('role', 'button'); vis(notasAbiertas.has(p.id));
         const tg = () => { const v = !notasAbiertas.has(p.id); if (v) notasAbiertas.add(p.id); else notasAbiertas.delete(p.id); vis(v); };
@@ -2178,7 +2240,9 @@ select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.o
       }
       const r = el('div', 'r'); r.append(el('b', null, fmt(partsSum(p))));
       const btn = el('button', 'mini', 'Pagué'); btn.type = 'button'; btn.setAttribute('aria-label', 'Pagué ' + p.nombre + ' ' + fmt(partsSum(p)));
+      if (p.fijo && marcandoFijo.has(p.id)) btn.disabled = true;
       btn.addEventListener('click', async () => {
+        if (p.fijo) { pagarFijo(p.fijo, p.ms, btn); return; }
         if (!db || !tocar()) return;
         const now = new Date().toISOString(); const qs = [];
         const pend = partesPend(p), tot = pend.reduce((s, x) => s + num(x.monto), 0);
@@ -2188,9 +2252,7 @@ select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.o
       r.append(btn);
       row.append(d, tx, r); return row;
     };
-    const vistos = new Set(), prim = [], resto = [];
-    list.forEach((p) => { if (vistos.has(p.nombre)) resto.push(p); else { vistos.add(p.nombre); prim.push(p); } });
-    const kids = prim.map(fila);
+    const kids = prim.length ? prim.map(fila) : [emptyP('Nada que pagar antes del ' + short(corte) + '.')];
     if (resto.length) {
       const b = el('button', 'masad'); b.type = 'button'; b.setAttribute('aria-expanded', String(masAbierto));
       b.append(el('span', null, 'Más adelante'), el('span', 'mq', resto.length + (resto.length === 1 ? ' pago · ' : ' pagos · ') + fmt(resto.reduce((a, p) => a + partsSum(p), 0))));
@@ -2250,15 +2312,14 @@ select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.o
     box.classList.toggle('neg', p.saldo < 0);
     const sub = $('pvSub');
     if (!p.empezo) sub.replaceChildren(document.createTextNode('+' + fmt0(p.monto) + ' cada quincena desde el ' + short(p.desde) + ' · hasta entonces sale de tu cuenta'));
-    else sub.replaceChildren(document.createTextNode('Llevas '), el('b', null, fmt0(p.q * p.monto)), document.createTextNode(' apartados'),
-      document.createTextNode(p.usado > 0 ? ' · usaste ' : ' · +' + fmt0(p.monto) + ' cada quincena'), ...(p.usado > 0 ? [el('b', null, fmt(p.usado))] : []));
+    else sub.replaceChildren(el('b', null, fmt(p.usado)), document.createTextNode(' de '), el('b', null, fmt0(p.q * p.monto)), document.createTextNode(' · se acumula'));
     const hoy = today(), vivos = p.fondos.filter((f) => hoy >= f.desde && hoy <= f.hasta), ap = $('pvAparte');
     ap.hidden = !vivos.length;
-    ap.replaceChildren(...vivos.flatMap((f, i) => [...(i ? [document.createTextNode(' · ')] : []), document.createTextNode(f.nombre + ' va aparte: '), el('b', null, fmt(f.usado)),
+    ap.replaceChildren(...vivos.flatMap((f, i) => [...(i ? [document.createTextNode(' · ')] : []), document.createTextNode(f.nombre + ': '), el('b', null, fmt(f.usado)),
       ...(f.monto > 0 ? [document.createTextNode(' de '), el('b', null, fmt0(f.monto))] : []),
       ...(f.monto > 0 && f.usado > f.monto ? [document.createTextNode(' · te pasaste '), el('b', null, fmt(f.usado - f.monto))] : [])]));
   }
-  { const tAh = $('ahAdd')?.closest('.tile'); if (tAh) tAh.after($('ajForm'), $('ahForm')); }
+  { const tAh = $('ahAdd')?.closest('.tile'); if (tAh) tAh.after($('ahForm')); $('ajAdd').closest('.tile').after($('ajForm')); }
   function renderCamino(c) {
     const cfg = state.cfg; let plan = null;
     try { plan = JSON.parse(cfg.plan_deuda || 'null'); } catch (e) { plan = null; }
@@ -2317,7 +2378,7 @@ select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.o
   function iniciarAjustes() {
     const foto = () => { const f = store.get('fj_foto'); $('avatar').hidden = !f; $('avatarIni').hidden = !!f; if (f) $('avatar').src = f; };
     foto();
-    const abrir = (v) => { if (v) quitarToast(); if (v) setTimeout(() => $('jotax').focus(), 30); else if (!$('ajustes').hidden) setTimeout(() => $('avatarBtn').focus(), 30); if (v) { salidas.delete($('ajustes')); mostrar($('ajustes')); mostrar($('scrim')); jota.va(true); } else { if (!jota.va(false)) { ocultar($('ajustes')); jota.fin(); } ocultar($('scrim')); } $('app').inert = v; $('tabs').inert = v; if (v) { $('discretoIn').checked = document.documentElement.classList.contains('discreto'); $('lockIn').checked = !!store.get('fj_lock'); $('claveMsg').textContent = ''; } };
+    const abrir = (v) => { if (v) quitarToast(); if (v) setTimeout(() => $('jotax').focus(), 30); else if (!$('ajustes').hidden) setTimeout(() => $('avatarBtn').focus(), 30); if (v) { salidas.delete($('ajustes')); mostrar($('ajustes')); mostrar($('scrim')); jota.va(true); } else { if (!jota.va(false)) { ocultar($('ajustes')); jota.fin(); } ocultar($('scrim')); } $('app').inert = v; $('tabs').inert = v; if (v) { $('lockIn').checked = !!store.get('fj_lock'); $('claveMsg').textContent = ''; } };
     $('avatarBtn').addEventListener('click', () => abrir(true));
     $('ajustesClose').addEventListener('click', () => abrir(false));
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('ajustes').hidden) abrir(false); });
@@ -2336,14 +2397,13 @@ select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.o
       const r = $('eyeBtn').getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2, st = document.documentElement.style;
       st.setProperty('--ox', x + 'px'); st.setProperty('--oy', y + 'px'); st.setProperty('--or', Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y)) + 'px');
       const vt = document.startViewTransition(() => disc(!document.documentElement.classList.contains('discreto'))); [vt.ready, vt.finished, vt.updateCallbackDone].forEach((q) => q.catch(() => {})); });
-    $('discretoIn').addEventListener('change', () => disc($('discretoIn').checked));
     const b64 = (buf) => btoa(String.fromCharCode(...new Uint8Array(buf)));
     const deb64 = (s) => Uint8Array.from(atob(s), (ch) => ch.charCodeAt(0));
     const rnd = (n) => crypto.getRandomValues(new Uint8Array(n));
     const puede = !!(window.PublicKeyCredential && navigator.credentials);
     if (!puede) $('lockInfo').textContent = 'Este navegador no permite Face ID aquí.';
     $('lockIn').addEventListener('change', async () => {
-      if (!$('lockIn').checked) { store.set('fj_lock', ''); $('lockInfo').textContent = 'Pide Face ID (o tu código) al abrir la app.'; return; }
+      if (!$('lockIn').checked) { store.set('fj_lock', ''); $('lockInfo').textContent = ''; return; }
       if (!puede) { $('lockIn').checked = false; return; }
       try {
         const cred = await navigator.credentials.create({ publicKey: { challenge: rnd(32), rp: { name: 'Finanzas' }, user: { id: rnd(16), name: 'finanzas', displayName: 'Finanzas' },
@@ -2363,6 +2423,7 @@ select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.o
     let oculto = 0;
     document.addEventListener('visibilitychange', () => { const t = !!store.get('fj_lock'); if (document.hidden) { oculto = Date.now(); document.documentElement.classList.toggle('tapa', t); } else { if (oculto && Date.now() - oculto > 120000) bloquear(); document.documentElement.classList.remove('tapa'); } });
     bloquear();
+    $('claveVer').addEventListener('click', () => { const v = $('claveAct').hidden; $('claveAct').hidden = !v; $('claveVer').setAttribute('aria-expanded', String(v)); $('claveVer').textContent = v ? 'Cancelar' : 'Cambiar'; $('claveMsg').textContent = ''; $('claveIn').value = ''; if (v) $('claveIn').focus(); });
     $('claveForm').addEventListener('submit', (e) => {
       e.preventDefault(); const v = $('claveIn').value.trim();
       if (v.length < 8) { $('claveMsg').textContent = 'Pega la clave completa.'; return; }
@@ -2467,7 +2528,7 @@ select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.o
     const x = el('button', 'x', '×'); x.type = 'button'; x.setAttribute('aria-label', 'Cerrar el aviso de ' + k.n.largo);
     x.addEventListener('click', () => { visto(); $('wMore').focus({ preventScroll: true }); });
     const ver = el('button', 'cver'), sub = el('span', 'cs'); ver.type = 'button';
-    sub.append(document.createTextNode('Gastaste '), el('b', null, fmt(k.total)));
+    sub.append(document.createTextNode('Gastaste '), el('b', null, fmt(k.total))); { const g = ganadoMes(state.movs, k.mes); if (g > 0.004) sub.append(document.createTextNode(' · ganaste '), el('b', null, fmt(g))); }
     ver.append(el('strong', null, k.N + ' cerró'), sub);
     ver.addEventListener('click', () => { repSel = k.mes; visto(); document.querySelector('#tabs [data-go=reportes]').click(); });
     box.replaceChildren(ver, x); }
@@ -2554,7 +2615,7 @@ select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.o
           const doc = limpiar({ tipo: 'gasto', categoria: id, medio, monto, fecha: m.fecha, nota: m._comercio || m.nota, creado: m.creado, editado: new Date().toISOString() });
           const qs = [await db.doc('movs/' + m.id).set(doc)];
           if (medio === 'visa' && abonoCb && abonoCb.checked) qs.push(await db.collection('movs').add({ tipo: 'pago', a: 'visa', monto, fecha: today(), nota: 'Abono de compras con Visa', concepto: 'abono:' + m.id, creado: new Date().toISOString() }));
-          avisoDeshacer(lbl + ': ' + (m._comercio || '') + ' ' + fmt(monto) + (qs.length > 1 ? ' · abonado' : ''), qs);
+          avisoDeshacer(lbl + ' · ' + (m._comercio ? nombreCom(m._comercio) + ' ' : '') + fmt(monto) + (qs.length > 1 ? ' · abonado' : ''), qs, null, m.id);
         });
         chips.append(b);
       }
@@ -2633,81 +2694,41 @@ select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.o
     const pd = periodo(), usado = gastado('gasolina', pd.desde, pd.hasta), queda = round2(gLim - usado);
     box.classList.toggle('neg', queda < 0);
     $('gasVal').textContent = queda < 0 ? '−' + fmt(-queda) : fmt(queda);
-    const tope = el('b', null, fmt0(gLim)), libera = document.createTextNode(' · se libera el ' + short(pd.hasta));
+    const tope = el('b', null, fmt0(gLim));
     $('gasSub').replaceChildren(
-      document.createTextNode('Usaste '), el('b', null, fmt(usado)), document.createTextNode(' de '), tope, libera);
+      el('b', null, fmt(usado)), document.createTextNode(' de '), tope);
     dolares(box);
   }
+  let pagadosAbiertos = false;
   function renderFijos() {
     const cfg = state.cfg; if (!cfg) return;
-    const mes = today().slice(0, 7);
-    const vigente = (f) => (!f.desde || mes >= f.desde) && (!f.hasta || mes <= f.hasta);
-    const activos = (!cfg.fijos_desde || mes >= cfg.fijos_desde) ? (cfg.fijos || []).filter(vigente) : [];
-    const marca = (f, ms) => 'fijo-' + f.id + '-' + (ms || mes);
-    const hecho = (f) => pagosHechos.has(marca(f));
-    const pend = activos.filter((f) => !hecho(f)).sort((a, b) => (num(a.dia) || 99) - (num(b.dia) || 99));
-    const d0 = parse(today()), mesAnt = iso(new Date(d0.getFullYear(), d0.getMonth() - 1, 1)).slice(0, 7);
-    const vigAnt = (f) => (!f.desde || mesAnt >= f.desde) && (!f.hasta || mesAnt <= f.hasta);
-    const atras = (!cfg.fijos_desde || mesAnt >= cfg.fijos_desde) ? (cfg.fijos || []).filter((f) => vigAnt(f) && !pagosHechos.has(marca(f, mesAnt))).sort((a, b) => (num(a.dia) || 99) - (num(b.dia) || 99)) : [];
-    const listos = activos.filter(hecho);
-    const cobro = (f, ms) => state.movs.find((m) => m.pago_id === marca(f, ms));
-    const total = activos.reduce((s, f) => s + num(hecho(f) ? cobro(f).monto : f.monto), 0);
-    const pagado = listos.reduce((s, f) => s + num(cobro(f).monto), 0);
-    if (!activos.length && !atras.length) { $('fijosHead').hidden = $('fijos').hidden = true; return; }
-    $('fijosHead').hidden = $('fijos').hidden = false;
-    $('fijosSub').textContent = MESES[parse(today()).getMonth()].replace(/^./, (c) => c.toUpperCase());
-    const out = [];
-
-    if (activos.length) {
-      const big = el('div', 'fbig'); const v = el('span');
-      v.append(el('b', null, fmt(pagado)), el('small', null, ' de ' + fmt(total)));
-      big.append(el('span', null, pend.length ? 'Pagado este mes' : 'Todo pagado este mes ✓'), v);
-      const bar = el('div', 'fprog'); const fill = el('span'); fill.style.width = (total > 0 ? Math.min(100, pagado / total * 100) : 0) + '%'; bar.append(fill);
-      out.push(big, bar);
-    }
-
-    for (const [f, ms] of [...atras.map((x) => [x, mesAnt]), ...pend.map((x) => [x, mes])]) {
-      const viejo = ms !== mes;
-      const row = el('div', 'fx' + (viejo ? ' atras' : ''));
-      const t = el('div', 't'); const n = el('div');
-      n.append(el('span', 'badge ' + (f.auto ? 'b-auto' : 'b-yo'), f.auto ? 'Se cobra solo' : 'Lo pagas tú'), document.createTextNode(f.nombre));
-      const fsub = el('div', 'fsub');
-      if (viejo) fsub.append(el('span', 'smr', 'Sin marcar de ' + MESES[parse(ms + '-01').getMonth()] + ' · '));
-      fsub.append(el('span', 'sub', (MEDIO[f.medio] || 'Débito') + (f.dia ? (f.auto ? ' · se cobra el ' : ' · el ') + f.dia : '') + (f.nota ? ' · ' + f.nota : '')));
-      t.append(n, fsub);
-      const r = el('div', 'r'); r.append(el('b', null, fmt(num(f.monto))));
-      const btn = el('button', 'mini chk', '✓'); btn.type = 'button'; btn.setAttribute('aria-label', 'Marcar ' + f.nombre + (viejo ? ' de ' + MESES[parse(ms + '-01').getMonth()] : '') + ' como pagado');
-      const mFijo = marca(f, ms); if (marcandoFijo.has(mFijo)) btn.disabled = true;
-      btn.addEventListener('click', async () => {
-        if (!db || btn.disabled || marcandoFijo.has(mFijo) || !tocar()) return;
-        btn.disabled = true;
-        marcandoFijo.add(mFijo);
-        try {
-        if (MOV()) { btn.classList.add('an-pop'); await espera(260); }
-        const fm = parse(ms + '-01'), fechaF = viejo ? ms + '-' + pad(Math.min(num(f.dia) || 31, lastDay(fm.getFullYear(), fm.getMonth()))) : today();
-        const idF = nuevoId(), q = await db.collection('movs').add({ tipo: 'gasto', categoria: 'fijo', medio: f.medio || 'cuenta', monto: num(f.monto), fecha: fechaF, pago_id: marca(f, ms), nota: f.nombre, creado: new Date().toISOString() }, idF);
-        const qs = [q];
-        if (f.medio === 'visa') qs.push(await db.collection('movs').add({ tipo: 'pago', a: 'visa', monto: num(f.monto), fecha: today(), nota: 'Abono de compras con Visa', concepto: 'abono:' + idF, creado: new Date().toISOString() }));
-        avisoDeshacer((f.medio === 'visa' ? 'Pagado y abonado: ' : 'Pagado: ') + f.nombre + ' ' + fmt(num(f.monto)), qs);
-        } finally { marcandoFijo.delete(mFijo); }
-      });
-      r.append(btn);
-      row.append(icon('fijo'), t, r); out.push(row);
-    }
-
+    const hoy = today(), mes = hoy.slice(0, 7), mesAnt = mesMas(mes, -1), porDia = (a, b) => (num(a.dia) || 99) - (num(b.dia) || 99);
+    const cobro = (f, ms) => state.movs.find((m) => m.pago_id === marcaFijo(f, ms));
+    const falta = (ms) => (cfg.fijos || []).filter((f) => f.auto && fijoVig(f, ms) && !pagosHechos.has(marcaFijo(f, ms))).sort(porDia).map((f) => [f, ms]);
+    const filas = [...falta(mesAnt), ...falta(mes)], listos = (cfg.fijos || []).filter((f) => fijoVig(f, mes) && cobro(f, mes)).sort(porDia);
+    $('fijosHead').hidden = $('fijos').hidden = !filas.length && !listos.length; if ($('fijos').hidden) return;
+    $('fijosSub').textContent = 'Se cobran solos';
+    const out = filas.map(([f, ms]) => {
+      const viejo = ms !== mes, cae = diaFijo(f, ms), row = el('div', 'fx' + (viejo ? ' atras' : '')), t = el('div', 't'), fsub = el('div', 'fsub'), r = el('div', 'r');
+      if (viejo) fsub.append(el('span', 'smr', 'Sin marcar de ' + MESES[+ms.slice(5, 7) - 1] + ' · '));
+      fsub.append(el('span', 'sub', (MEDIO[f.medio] || 'Débito') + (f.dia ? ' · el ' + short(cae) : '')));
+      t.append(el('div', null, f.nombre), fsub); r.append(el('b', null, fmt(num(f.monto))));
+      if (daysTo(cae) <= -3) { const btn = el('button', 'mini chk', '✓'); btn.type = 'button'; btn.setAttribute('aria-label', 'Marcar ' + f.nombre + (viejo ? ' de ' + MESES[+ms.slice(5, 7) - 1] : '') + ' como pagado');
+        btn.disabled = marcandoFijo.has(marcaFijo(f, ms)); btn.addEventListener('click', () => pagarFijo(f, ms, btn)); r.append(btn); }
+      row.append(icon('fijo'), t, r); return row;
+    });
     if (listos.length) {
-      out.push(el('div', 'fpag', 'Ya cobrados'));
-      const mesAntTx = MESES[parse(mesAnt + '-01').getMonth()].slice(0, 3);
-      for (const f of listos.slice().sort((a, b) => (num(a.dia) || 99) - (num(b.dia) || 99))) {
-        const m = cobro(f), va = num(m.monto), ant = cobro(f, mesAnt), vb = ant ? num(ant.monto) : 0, dif = round2(va - vb);
-        const cambio = vb > 0 && Math.abs(dif) / vb > 0.05;
-        const row = el('div', 'fx fhecho'), t = el('div', 't'), fsub = el('div', 'fsub');
-        fsub.append(el('span', 'sub' + (cambio ? (dif > 0 ? ' sube' : ' baja') : ''), cambio ? (dif > 0 ? 'Subió ' : 'Bajó ') + fmt(Math.abs(dif)) + ' desde ' + mesAntTx : 'Se cobró el ' + short(m.fecha)));
-        t.append(el('div', null, f.nombre), fsub);
-        const r = el('div', 'r'), ok = el('span', 'ok', '✓'); ok.setAttribute('role', 'img'); ok.setAttribute('aria-label', 'Cobrado');
-        r.append(el('b', null, fmt(va)), ok);
-        row.append(icon('fijo'), t, r); out.push(row);
-      }
+      const b = el('button', 'masad'); b.type = 'button'; b.setAttribute('aria-expanded', String(pagadosAbiertos));
+      b.append(el('span', null, 'Pagados'), el('span', 'mq', listos.length + ' · ' + fmt(listos.reduce((a, f) => a + num(cobro(f, mes).monto), 0))));
+      b.addEventListener('click', () => { pagadosAbiertos = !pagadosAbiertos; renderFijos(); dolares($('fijos')); const x = $('fijos').querySelector('.masad'); if (x) x.focus({ preventScroll: true }); });
+      out.push(b);
+      if (pagadosAbiertos) listos.forEach((f) => {
+        const m = cobro(f, mes), va = num(m.monto), ant = cobro(f, mesAnt), vb = ant ? num(ant.monto) : 0, dif = round2(va - vb), cambio = vb > 0 && Math.abs(dif) / vb > 0.05;
+        const row = el('div', 'fx fhecho'), t = el('div', 't'), fsub = el('div', 'fsub'), r = el('div', 'r'), q = el('button', 'mini', 'Quitar');
+        fsub.append(el('span', 'sub' + (cambio ? (dif > 0 ? ' sube' : ' baja') : ''), cambio ? (dif > 0 ? 'Subió ' : 'Bajó ') + fmt(Math.abs(dif)) + ' desde ' + MESES[+mesAnt.slice(5, 7) - 1].slice(0, 3) : 'El ' + short(m.fecha)));
+        t.append(el('div', null, f.nombre), fsub); q.type = 'button'; q.setAttribute('aria-label', 'Quitar el pago de ' + f.nombre); q.addEventListener('click', () => { if (tocar()) borrarMov(m); });
+        r.append(el('b', null, fmt(va)), q); row.append(icon('fijo'), t, r); out.push(row);
+      });
     }
     $('fijos').replaceChildren(...out);
   }
@@ -2733,7 +2754,8 @@ select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.o
     return { key, what, tipoLbl, medio, nota: [auto, notaM].filter(Boolean).join(' · '), sign, inClass, editable: m.tipo !== 'ajuste' };
   }
   const editMov = (m) => {
-    if (m.tipo === 'ahorro' && (m.destino === 'vacaciones' || m.destino === 'retiro')) { if (document.body.dataset.tab !== 'inicio') { ahVolver = document.body.dataset.tab; setTab('inicio'); } ahToggle(true, m); }
+    if (m.categoria === 'pendiente') { setTab('inicio'); requestAnimationFrame(() => { const b = $('bandHead').hidden ? $('dup') : $('bandHead'); if (!b.hidden) window.scrollTo(0, Math.max(0, b.getBoundingClientRect().top + scrollY - 70)); }); }
+    else if (m.tipo === 'ahorro' && (m.destino === 'vacaciones' || m.destino === 'retiro')) { if (document.body.dataset.tab !== 'inicio') { ahVolver = document.body.dataset.tab; setTab('inicio'); } ahToggle(true, m); }
     else if (m.tipo === 'gasto' && m.categoria === 'fijo') { openSheet(m); soloDev = true; abrirDev(); }
     else openSheet(m);
   };
@@ -2788,15 +2810,22 @@ select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.o
 
   const filaMov = new WeakMap();
   let recien = null;
+  const COMERCIOS = [[/^AMAZON/i, 'Amazon'], [/^PEDIDOSYA/i, 'PedidosYa'], [/TEMU/i, 'Temu'], [/^AIRBNB/i, 'Airbnb'], [/^APPLE\.COM/i, 'Apple'], [/^UBER/i, 'Uber'], [/^(LA )?DESP(ENSA)? DE DON JUAN/i, 'Despensa de Don Juan'], [/^SUPER ?SELECTOS|^SELECTOS/i, 'Selectos'], [/^PX CABLE COLOR/i, 'Cable Color'], [/^TELECOM PERSONAL|^TELEFONO CLARO/i, 'Claro']];
+  const MENORES = new Set(['de', 'del', 'la', 'las', 'el', 'los', 'y', 'and', 'to', 'para', 'en']);
+  const nombreCom = (s0) => { const s = String(s0 || '').trim(); for (const [re, n] of COMERCIOS) if (re.test(s)) return n;
+    const s1 = s.replace(/^(WOMPI|PAYPAL|DLOCAL|BOLD|PWS|SQ|SUMUP|STRIPE|MP)\s*\*\s*/i, '').trim() || s; if (/[a-záéíóúñ]/.test(s1)) return s1.replace(/^./, (c) => c.toUpperCase());
+    return s1.toLowerCase().split(/\s+/).map((p, i) => (i && MENORES.has(p) ? p : p.replace(/^[^a-záéíóúñ]*[a-záéíóúñ]/, (c) => c.toUpperCase()))).join(' '); };
   function rowFor(m) {
-    const D = desc(m); const what = D.what, key = D.key, sign = D.sign, inClass = D.inClass;
-    let sub = D.medio; if (m.tipo === 'gasto' && ligas().abonoDe.has(m.id)) sub = (sub || 'Visa') + ' · abonada';
+    const D = desc(m), key = D.key, sign = D.sign, inClass = D.inClass, conCom = m.tipo === 'gasto' && !!m.nota && CATS.some((c) => c.id === m.categoria && !c.oculto), trozos = conCom ? String(m.nota).split(' · ') : [];
+    const what = conCom ? nombreCom(trozos[0]) : D.what, abonada = m.tipo === 'gasto' && ligas().abonoDe.has(m.id);
+    if (conCom) { D.nota = ''; D.medio = [trozos.slice(1).join(' · ').replace(/^./, (c) => c.toUpperCase()), D.medio].filter(Boolean).join(' · '); }
+    let sub = D.medio; if (abonada) sub = (sub || 'Visa') + ' ✓';
     if (m.tipo === 'gasto' && debenMap().has(m.id)) sub = (sub ? sub + ' · ' : '') + 'te debe ' + debenMap().get(m.id).map((p) => p.quien).join(' y ');
     if (D.nota) sub = sub ? sub + ' · ' + D.nota : D.nota;
     const info = el('div'); info.append(el('div', 'what', what)); if (sub) info.append(el('div', /\$\s?\d/.test(sub) ? 'sub conmonto' : 'sub', sub));
-    const editable = D.editable;
+    const porClas = m.categoria === 'pendiente', editable = D.editable || porClas;
     if (editable) {
-      info.className = 'info'; info.tabIndex = 0; info.setAttribute('role', 'button'); info.setAttribute('aria-label', (D.soloDev ? 'Anotar devolución de ' : 'Editar ') + what);
+      info.className = 'info'; info.tabIndex = 0; info.setAttribute('role', 'button'); info.setAttribute('aria-label', (porClas ? 'Clasificar ' : D.soloDev ? 'Anotar devolución de ' : 'Editar ') + what + (conCom ? ', ' + nombreCat(m.categoria) + (abonada ? ', abonada' : '') : ''));
       const go = () => editMov(m);
       info.addEventListener('click', go);
       info.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
@@ -2954,19 +2983,9 @@ select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.o
     Object.keys(t).forEach((k) => { if (t[k] < 0.005) delete t[k]; });
     return t;
   }
-  function flujoMes(movs, mes) {
-    const credito = new Set(((state.cfg && state.cfg.deudas) || []).map((d) => d.id));
-    let ing = 0, pag = 0, ret = 0, sal = 0, cont = 0, aho = 0;
-    movs.forEach((m) => {
-      const v = num(m.monto);
-      if (repMes(m.fecha) !== mes) return;
-      if (m.tipo === 'ahorro') { if (m.destino === 'retiro') ret += v; else if (m.destino === 'salida') sal += v; else if (m.desde !== 'externo') aho += v; return; }
-      if (m.tipo === 'gasto') { if (!credito.has(m.medio) && m.medio !== 'sms') cont += v; }
-      else if (m.tipo === 'ingreso') ing += v;
-      else if (m.tipo === 'pago' && !(m.desde && credito.has(m.desde))) pag += v;
-    });
-    return { ing: round2(ing + ret), sale: round2(cont + pag + sal + aho), quedo: round2(ing + ret - cont - pag - sal - aho) };
-  }
+  const noGanado = (m) => m.concepto !== 'Quincena' && /pr[eé]stamo|extrafinanciamiento|\bventa\b|\bvend[ií]|devolvi/i.test((m.concepto || '') + ' ' + (m.nota || ''));
+  const ganadoMes = (movs, mes) => round2(movs.reduce((a, m) => a + (m.tipo === 'ingreso' && !esDev(m) && repMes(m.fecha) === mes && !noGanado(m) ? num(m.monto) : 0), 0));
+  const gastadoMes = (movs, mes) => round2(Object.values(gastosPorCategoria(movs, mes)).reduce((a, v) => a + v, 0));
   const repDl = (v, dec) => '<span class="dl">' + (v < 0 ? '−$' : '$') + '</span>' + Math.abs(v).toLocaleString('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec }).replace(/(\.\d\d)$/, '<span class="ct">$1</span>');
   let repSel = null;
   let repFoco = null;
@@ -2991,39 +3010,31 @@ select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.o
     sig.addEventListener('click', () => { repSel = repSuma(sel, 1); repFoco = 'sig'; renderReportes(); crecerBarras(); anunciarMes(); });
     cab.append(ant, tt, sig);
 
-    const total = round2(Object.values(gastosPorCategoria(movs, sel)).reduce((a, v) => a + v, 0));
+    const total = gastadoMes(movs, sel), gan = ganadoMes(movs, sel);
     const titulo = (t) => { const p = mk('p', 'rtit'); p.textContent = t; return p; };
-    const fl = flujoMes(movs, sel);
     const card = mk('div', 'rcard');
     const gr = mk('div', 'rgr'); gr.innerHTML = repDl(total, 2).replace(/,/g, '');
     const lab = mk('p', 'rlab'); lab.textContent = total ? 'Gastado en ' + n.largo : 'Sin gastos en ' + n.largo;
-    const sub = mk('p', 'rsub'); sub.textContent = 'entró ' + fmt0(fl.ing) + ' y salió ' + fmt0(fl.sale);
+    const sub = mk('p', 'rsub'); sub.textContent = gan > 0.004 ? 'ganaste ' + fmt0(gan) : '';
     card.append(cab, gr, lab, sub);
 
     const hist = mk('div', 'rhist');
     const fin = sel > repSuma(mesHoy, -6) ? mesHoy : repSuma(sel, 5);
     const meses = []; for (let k = 5; k >= 0; k--) { const m = repSuma(fin, -k); if (m >= primero) meses.push(m); }
-    const datos = meses.map((m) => ({ m, ...flujoMes(movs, m) }));
-    const hcab = mk('div', 'rhcab'); hcab.append(titulo('Historial')); hist.append(hcab);
     const cojo = fechas.length && +fechas[0].slice(8, 10) > 5 ? primero : null;
-    const llenos = datos.filter((d) => d.m !== mesHoy && d.m !== cojo);
-    if (llenos.length) {
-      const pi = llenos.reduce((a, d) => a + d.ing, 0) / llenos.length, ps = llenos.reduce((a, d) => a + d.sale, 0) / llenos.length;
-      const pr = mk('small'); pr.textContent = llenos.length > 1 ? 'promedio al mes' : 'en ' + repNombre(llenos[0].m).largo; hcab.append(pr);
-      const prom = mk('div', 'rprom');
-      prom.innerHTML = '<span><em><i class="li"></i>Entra</em><b>' + repDl(pi, 0).replace(/,/g, '') + '</b></span><span><em><i class="lg"></i>Sale</em><b>' + repDl(ps, 0).replace(/,/g, '') + '</b></span>';
-      hist.append(prom);
-    } else { const ley = mk('div', 'rley'); ley.innerHTML = '<span><i class="li"></i>Entró</span><span><i class="lg"></i>Salió</span>'; hist.append(ley); }
+    const datos = meses.filter((m) => m !== cojo || m === mesHoy).map((m) => { const g = ganadoMes(movs, m), s = gastadoMes(movs, m); return { m, ing: g, sale: s, quedo: round2(g - s) }; });
+    const hcab = mk('div', 'rhcab'); hcab.append(titulo('Historial')); hist.append(hcab);
+    const ley = mk('div', 'rley'); ley.innerHTML = '<span><i class="li"></i>Ganado</span><span><i class="lg"></i>Gastado</span>'; hcab.append(ley);
     const bars = mk('div', 'rbars');
     const max = Math.max(1, ...datos.map((d) => Math.max(d.ing, d.sale)));
     datos.forEach((d) => {
       const b = mk('button', 'rm' + (d.m === mesHoy ? ' curso' : '')); b.type = 'button';
       b.setAttribute('aria-pressed', d.m === sel);
-      b.setAttribute('aria-label', repNombre(d.m).largo + ': entró ' + fmt0(d.ing) + ', salió ' + fmt0(d.sale) + ', quedó ' + fmt0(d.quedo));
+      b.setAttribute('aria-label', repNombre(d.m).largo + ': ganaste ' + fmt0(d.ing) + ', gastaste ' + fmt0(d.sale) + ', diferencia ' + fmt0(d.quedo));
       const col = mk('div', 'col');
       [['in', d.ing], ['ga', d.sale]].forEach(([k, v]) => { const f = mk('i', 'rb rb2 ' + k); f.style.height = Math.max(2, Math.max(0, v) / max * 110) + 'px'; col.append(f); });
       const lb = mk('span', 'lb'); lb.textContent = d.m === mesHoy ? 'en curso' : repNombre(d.m).corto;
-      const q = mk('span', 'rq' + (d.quedo < 0 ? ' neg' : '')); q.textContent = (d.quedo < 0 ? '−' : '+') + fmt0(Math.abs(d.quedo));
+      const q = mk('span', 'rq' + (d.quedo < 0 ? ' neg' : '')); q.textContent = d.ing || d.sale ? (d.quedo < 0 ? '−' : '+') + fmt0(Math.abs(d.quedo)) : '';
       b.append(col, lb, q);
       b.dataset.f = 'mes:' + d.m;
       b.addEventListener('click', () => { if (repSel !== d.m) { repSel = d.m; repFoco = 'mes:' + d.m; renderReportes(); crecerBarras(); anunciarMes(); } });
@@ -3060,7 +3071,7 @@ select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.o
     hero.classList.toggle('ritmo', left >= 0 && c.weekSpent > ritmo + 0.004);
     $('weekLeft').textContent = left < 0 ? fmt(-left) : fmt(left);
     renderSemana(c);
-    $('wSub').textContent = 'gastado ' + fmt(c.weekSpent) + ' de ' + fmt0(num(state.cfg.limite_semana) || 55) + ' en comida y otros';
+    $('wSub').textContent = fmt(c.weekSpent) + ' de ' + fmt0(num(state.cfg.limite_semana) || 55) + ' en comida y otros' + (left < 0 ? '' : left < lim * 0.25 ? ' · queda poco' : hero.classList.contains('ritmo') ? ' · vas rápido' : '');
     const t = today();
     const vb = $('visaBanner'); vb.hidden = !(c.visaPend > 0.004);
     $('visaTxt').textContent = 'Abona ' + fmt(c.visaPend) + ' a la Visa: son compras que aún no cubres.';
@@ -3077,13 +3088,15 @@ select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.o
       $('eFill').style.width = (eu * 100) + '%';
       $('eVal').textContent = eLeft < 0 ? '−' + fmt(-eLeft) : fmt(eLeft);
       $('emerg').setAttribute('aria-label', 'Gastos varios: ' + (eLeft < 0 ? 'te pasaste por ' + fmt(-eLeft) : 'te quedan ' + fmt(eLeft)));
-      $('eLib').replaceChildren(document.createTextNode('Usaste '), el('b', null, fmt(c.emergUsed)), document.createTextNode(' de '), el('b', null, fmt0(eLim)), document.createTextNode(' · se libera el ' + short(c.emergNext)));
+      $('eLib').replaceChildren(el('b', null, fmt(c.emergUsed)), document.createTextNode(' de '), el('b', null, fmt0(eLim)));
     }
-    renderGas(); renderPrevistos();
+    $('qHasta').textContent = ' · hasta el ' + short(c.emergNext); renderGas(); renderPrevistos();
 
+    const proxima = (d) => { let x = null; for (const p of (cfg.pagos || [])) { const v = (partesPend(p).find((y) => y.a === d.id) || {}).monto; if (v > 0 && (!x || p.fecha < x.f)) x = { f: p.fecha, v }; } return x; };
     const filaDeuda = (d) => {
-      const w = el('div', 'debt');
-      const left = el('div'); left.append(el('div', 'name', d.nombre), el('div', 'rate det' + (conMonto(d.detalle) ? ' conmonto' : ''), d.detalle || ''));
+      const w = el('div', 'debt'), px = d.saldo > 0.004 ? proxima(d) : null, tarde = px && px.f < t;
+      const left = el('div'); left.append(el('div', 'name', d.nombre), el('div', 'rate cuando' + (tarde ? ' tarde' : ''), px ? fmt(px.v) + (tarde ? ' · venció el ' : ' el ') + short(px.f) : corta(d.detalle)));
+      if (d.detalle && d.saldo > 0.004) left.append(el('div', 'rate det' + (conMonto(d.detalle) ? ' conmonto' : ''), d.detalle));
       if (d.detalle && d.saldo > 0.004) {
         const vis = (v) => { w.classList.toggle('detab', v); left.setAttribute('aria-expanded', String(v)); };
         left.className = 'dleft'; left.tabIndex = 0; left.setAttribute('role', 'button'); vis(detAbiertos.has(d.id));
@@ -3094,7 +3107,7 @@ select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.o
         const tx = falta || (d.ultimo && !d.ultimo.real) ? (falta ? (d.cortesFalta.length > 1 ? 'Falta anotar el interés de ' + d.cortesFalta.length + ' cortes (' + d.cortesFalta.map((f) => short(f)).join(', ') + ')' : 'Falta anotar el interés del ' + short(d.cortesFalta[0])) + ' · ~' + fmt(d.estimado) + ' estimado' : 'Interés del ' + short(d.ultimo.fecha) + ': ' + fmt(0))
           : d.proximo ? 'Próximo corte ' + short(d.proximo.fecha) + ': ~' + fmt(d.proximo.monto) + ' de interés' + ((state.cfg.intereses || {})[d.id] && (num(state.cfg.intereses[d.id].seguro) || num(state.cfg.intereses[d.id].cargo)) ? ' y seguros' : '')
           : 'Interés del ' + short(d.ultimo.fecha) + ': ' + fmt(d.ultimo.monto);
-        const it = el(falta ? 'button' : 'div', 'rate int' + (falta ? ' falta' : ''), tx); left.append(it);
+        const it = el(falta ? 'button' : 'div', 'rate int' + (falta ? ' falta' : d.detalle ? ' prox' : ''), tx); left.append(it);
         if (falta) { it.type = 'button'; it.addEventListener('click', (e) => { e.stopPropagation(); if (tocar()) abrirInt(d); }); it.addEventListener('keydown', (e) => e.stopPropagation()); }
       }
       const right = el('div', 'right'); right.append(el('div', 'amt', fmt(Math.max(0, d.saldo))));
@@ -3106,14 +3119,14 @@ select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.o
         right.append(ck); w.classList.add('encero');
         if (f && CERRABLES.includes(d.id)) { const rt = left.querySelector('.rate'); rt.textContent = 'Pagada · ' + short(f); rt.classList.add('pagada'); }
       }
-      else if (d.prioridad) right.append(el('span', 'prio', String(d.prioridad).replace(/^\s*\d+\s*·\s*/, '')));
+      if (!CERRABLES.includes(d.id)) { w.append(left, right); return w; }
       const ref = Math.max(num(d.saldo_base), d.saldo, 0.01);
       const bar = el('div', 'prog'); const s = el('span'); s.style.width = Math.max(0, Math.min(100, (1 - Math.max(0, d.saldo) / ref) * 100)) + '%'; bar.append(s);
       w.append(left, right, bar); return w;
     };
     if (ioCero) ioCero.disconnect();
-    const dOrd = c.debts.slice().sort((a, b) => (a.orden || 9) - (b.orden || 9));
-    const enCero = (d) => d.saldo <= 0.004 && CERRABLES.includes(d.id), ceros = dOrd.filter(enCero), juntar = ceros.length >= 2;
+    const cuandoD = new Map(c.debts.map((d) => [d.id, (proxima(d) || { f: '9' }).f])), dOrd = c.debts.slice().sort((a, b) => cuandoD.get(a.id).localeCompare(cuandoD.get(b.id)) || (a.orden || 9) - (b.orden || 9));
+    const enCero = (d) => d.saldo <= 0.004, ceros = dOrd.filter(enCero), juntar = ceros.length >= 2;
     const filas = dOrd.filter((d) => !juntar || !enCero(d)).map(filaDeuda);
     if (juntar) {
       const b = el('button', 'dcero'); b.type = 'button'; b.setAttribute('aria-expanded', String(cerosAbiertos));
@@ -3175,10 +3188,12 @@ select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.o
     const lunes = (f) => addDays(f, -((parse(f).getDay() + 6) % 7)), ws0 = weekStart(), wsAnt = addDays(ws0, -7);
     const cuantos = new Map(); list.forEach((m) => cuantos.set(m.fecha, (cuantos.get(m.fecha) || 0) + 1));
     const diaTxt = (f) => (f === t ? 'Hoy' : f === ayer ? 'Ayer' : DIAS[parse(f).getDay()].slice(0, 3) + ' ' + short(f)) + (f.slice(0, 4) !== t.slice(0, 4) && f < wsAnt ? ' ' + f.slice(0, 4) : '');
-    const hq = $('hQ').value.trim().toLowerCase(); $('hQx').hidden = !hq;
+    const hq = normNom($('hQ').value); $('hQx').hidden = !hq;
     if (hq) {
       const qn = hq.replace(/[$\s]/g, '').replace(/,(\d{1,2})$/, '.$1').replace(/,/g, ''), esNum = /^\d+(\.\d*)?$/.test(qn);
-      const hall = list.filter((m) => { const D = desc(m); return [D.what, D.tipoLbl, D.medio, D.nota, m._comercio, m.concepto].join(' ').toLowerCase().includes(hq) || (esNum && (qn.includes('.') ? num(m.monto).toFixed(2).startsWith(qn) : String(Math.trunc(num(m.monto))) === qn)); });
+      const pal = hq.split(' '), hebra = (m) => { const D = desc(m); return ' ' + normNom([D.what, D.tipoLbl, D.medio, D.nota, m._comercio, m.concepto].join(' ')).replace(/[^a-z0-9ñ.$]+/g, ' '); };
+      const hebras = new Map(list.map((m) => [m, hebra(m)])), alInicio = list.some((m) => pal.every((x) => hebras.get(m).includes(' ' + x)));
+      const hall = list.filter((m) => { const s = hebras.get(m); return pal.every((x) => s.includes((alInicio ? ' ' : '') + x)) || (esNum && (qn.includes('.') ? num(m.monto).toFixed(2).startsWith(qn) : String(Math.trunc(num(m.monto))) === qn)); });
       const gastado = round2(hall.filter((m) => m.tipo === 'gasto').reduce((a, m) => a + num(m.monto), 0) - hall.filter(esDev).reduce((a, m) => a + num(m.monto), 0));
       const res = el('p', 'hres'); res.append(el('span', null, hall.length ? hall.length + (hall.length === 1 ? ' resultado' : ' resultados') : 'Nada coincide con «' + $('hQ').value.trim() + '»'));
       if (gastado > 0) { const g = el('span', null, 'Gastado '); g.append(el('b', null, fmt(gastado))); res.append(g); }
@@ -3205,8 +3220,8 @@ select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.o
       return { sm, txt: n + (n === 1 ? ' movimiento' : ' movimientos') + (g > 0.004 ? ', gastado ' + fmt(g) : ', sin gastos') + (pg > 0.004 ? ', pagos ' + fmt(pg) : '') }; };
     const tramo = (fs) => { const de = fs[fs.length - 1], a = fs[0]; if (de === a) return may(DIAS[parse(a).getDay()]) + ' ' + short(a);
       return (parse(de).getMonth() === parse(a).getMonth() ? parse(de).getDate() : short(de)) + ' – ' + short(a); };
-    const out = [], hh = el('div', 'hoyh'), hs = el('span', 'st'), d0 = parse(t);
-    hs.append(el('b', 'bt', 'Hoy'), el('span', null, may(DIAS[d0.getDay()]) + ' ' + d0.getDate() + ' de ' + MESES[d0.getMonth()]));
+    const out = [], hh = el('div', 'hoyh'), hs = el('span', 'st');
+    hs.append(el('b', 'bt', 'Hoy'));
     hh.append(hs); if (cuantos.has(t)) hh.append(totales('hoy').sm); out.push(hh);
     if (!cuantos.has(t)) out.push(el('p', 'hhoy', 'Todavía no anotas nada hoy.'));
     const filas = list.filter((m) => !conPadre.has(m.id));
@@ -3528,20 +3543,21 @@ select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.o
     }; }
   } : null;
 
-  let toastT = null, toastQ = null, toastFin = null;
-  function avisoDeshacer(txt, qids, alDeshacer) {
-    $('toastTxt').textContent = txt; toastQ = qids; toastFin = alDeshacer || null;
+  let toastT = null, toastQ = null, toastFin = null, toastVa = null;
+  function avisoDeshacer(txt, qids, alDeshacer, va) {
+    $('toastTxt').textContent = txt; toastQ = qids; toastFin = alDeshacer || null; toastVa = va || null; $('toastTxt').classList.toggle('va', !!va);
     const t = $('toast'); mostrar(t); t.classList.remove('in'); void t.offsetWidth; t.classList.add('in');
     clearTimeout(toastT); toastT = setTimeout(cerrarToast, 9000);
   }
   const quitarToast = () => { clearTimeout(toastT); toastQ = null; toastFin = null; ocultar($('toast')); };
   function cerrarToast() { if ($('toast').contains(document.activeElement)) { toastT = setTimeout(cerrarToast, 3000); return; } ocultar($('toast')); toastQ = null; }
+  $('toastTxt').addEventListener('click', () => { const m = toastVa && state.movs.find((x) => x.id === toastVa); if (m && tocar()) editMov(m); });
   $('toastBtn').addEventListener('click', () => {
     if (toastQ) { deshacer(toastQ); if (toastFin) toastFin(); }
     ocultar($('toast')); toastQ = null; clearTimeout(toastT);
   });
 
-  const VERSION = '2026-11-03.140';
+  const VERSION = '2026-11-03.141';
   $('ver').textContent = 'Versión ' + VERSION;
   (() => { try {
     const d = Math.min(3, Math.max(1, Math.round(window.devicePixelRatio || 1))), n = 160 * d;
