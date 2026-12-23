@@ -116,7 +116,7 @@ html.discreto :is(#weekLeft, #wSub, .tile b, .fx .r b, .fbig b, .pay .r b, .mov 
 .msg { font-size: 13px; padding-inline: 4px; }
 .msg:empty { display: none; }
 .msg.err { color: var(--bad); } .msg.ok { color: var(--ok); }
-#qMsg { margin-block: -8px; }
+:is(#ajForm, #ahForm, #qForm) > .btn.block { order: 1; }
 .msg.notice { white-space: pre-line;  color: var(--ok); border: 1px solid var(--green); border-radius: 14px; padding: 12px 14px; font-size: 14px; font-weight: 600; margin-block: 0; }
 
 .qcard b { flex: 1; min-width: 0; }
@@ -153,6 +153,8 @@ html.discreto :is(#weekLeft, #wSub, .tile b, .fx .r b, .fbig b, .pay .r b, .mov 
 .debt .name { font-weight: 600; }
 .debt .rate { font-size: 12px; color: var(--muted); }
 .debt .rate.int.falta { color: var(--warn); }
+.debt button.int { display: block; border: 0; background: none; font-family: inherit; text-align: left; cursor: pointer; padding: 12px 0; margin: -4px 0 -8px; }
+.debt button.int::after { content: ' ›'; }
 .tabs button i { position: relative; }
 .tabs::before { content: ""; position: absolute; z-index: -1; left: 0; right: 0; bottom: 0; height: calc(100% + 36px); pointer-events: none; background: linear-gradient(to top, var(--m-bg) 0%, var(--m-bg) 45%, rgb(11 11 12 / .85) 65%, rgb(11 11 12 / 0) 100%); }
 .tabs button.aviso i::after { content: ""; position: absolute; top: -1px; right: -7px; width: 7px; height: 7px; border-radius: 50%; background: var(--warn); }
@@ -226,6 +228,8 @@ form.stack { display: flex; flex-direction: column; gap: 16px; }
 .bchips button { font: inherit; font-size: 12px; font-weight: 700; line-height: 1.2; padding: 9px 4px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface-2); color: var(--ink); cursor: pointer; }
 
 .bx .pie { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.bx .pie:has(input[type=text]) { flex-wrap: wrap; }
+.bx .pie input[type=text] { flex: 1 1 100%; min-width: 0; font: inherit; font-size: 16px; color: var(--ink); background: var(--surface-2); border: 0; border-radius: 12px; padding: 10px 12px; }
 .bx .pie .abono { flex: 1; padding: 6px 10px; font-size: 13px; }
 .bx .pie select { font: inherit; font-size: 13px; color: var(--ink); background: var(--surface-2); border: 1px solid var(--line); border-radius: 10px; padding: 6px 8px; }
 .bx .del { font: inherit; font-size: 12px; color: var(--muted); background: none; border: 0; cursor: pointer; text-decoration: underline; }
@@ -384,7 +388,8 @@ body[data-tab="reportes"] .app [data-t]:not([data-t~="reportes"]) { display: non
 
 .rm.curso .lb { font-style: italic; font-size: 10.5px; }
 .rb { width: 100%; min-height: 0; border-radius: 99px; }
-html.discreto :is(.rgr, .rprom b, .rm .rq, .cerr .intv) { filter: blur(7px); }
+html.discreto :is(.rgr, .rsub, .rprom b, .rm .rq, .cerr .intv, .conmonto) { filter: blur(7px); }
+html.discreto :is(#hero #weekLeft, #rep .rgr) { filter: blur(.14em); }
 .rm .rq { transition: filter .25s; }
 
 .card, .tile, .hero, .pay, .abono, .visa-alert, .msg.notice, .sync, .pill, .chip, .qchips span, .bchips button, select, input[type=text], input[type=date], input[type=password], .bx .pie select { border-color: transparent !important; }
@@ -466,7 +471,7 @@ html { min-height: calc(100% + env(safe-area-inset-top, 0px)); }
 :root[data-paleta="tinta"] #tabs .fab, :root[data-paleta="tinta"] #tabs .fab:is(*) { width: 46px; height: 46px; margin-top: -2px; background: #1B1B1D !important; color: #F2F2F0 !important; }
 .ct { font-size: .6em; letter-spacing: 0; }
 :root[data-paleta="tinta"] .pie .sello { background: #1B1B1D; color: var(--ink); opacity: 1; }
-html.discreto :is(#qSub, #qMsg, #visaTxt, .mov .sub.conmonto, .tuparte, .devln .v, .fbig small, .debt .rate.int, #pvSub, #toastTxt) { filter: blur(7px); }
+html.discreto :is(#qSub, #visaTxt, .mov .sub.conmonto, .tuparte, .devln .v, .fbig small, .debt .rate.int, #pvSub, #toastTxt) { filter: blur(7px); }
 :root[data-paleta="tinta"] .lock-sello { background: #1B1B1D; color: var(--ink); }
 
 :root[data-paleta="tinta"] .mini:not(.ghost) { color: var(--ink); font-weight: 500; padding: 12px 0; margin: -12px 0; }
@@ -944,15 +949,14 @@ html.discreto :is(.ptsl .v, .ptsl small) { filter: blur(7px); }
   </section>
   <form class="card" id="qForm" data-t="inicio" hidden novalidate>
     <div class="row"><h2>¿Cuánto te cayó?</h2><button class="close" type="button" id="qCancel" aria-label="Cerrar">×</button></div>
-    <p class="small muted" style="margin:0">Lo que entró a tu cuenta. Ya viene con lo de siempre.</p>
     <div class="fields">
       <div class="field"><label for="qMonto">Monto exacto</label><input type="text" id="qMonto" inputmode="decimal" autocomplete="off"></div>
       <div class="field"><label for="qFecha">Fecha</label><input type="date" id="qFecha"></div>
     </div>
+    <label class="abono absw" id="qDescRow" hidden><input type="checkbox" class="sw" switch id="qDesc" checked><span></span></label>
     <button class="btn block" type="submit" id="qSave">Guardar quincena</button>
     <div class="msg" id="qFormMsg" role="status"></div>
   </form>
-  <div class="msg" id="qMsg" role="status" data-t="inicio"></div>
 
   <section class="duo" aria-label="Saldos" data-t="inicio deudas">
     <h2 data-kanji="残" class="glabel" data-t="inicio">Tu dinero</h2>
@@ -1089,6 +1093,7 @@ html.discreto :is(.ptsl .v, .ptsl small) { filter: blur(7px); }
           <label><input type="radio" name="ent" value="quincena"><span><svg aria-hidden="true"><use href="#i-ingreso"/></svg>Quincena</span></label>
           <label><input type="radio" name="ent" value="otra" checked><span>Otra entrada</span></label>
         </div>
+        <label class="abono absw" id="qDesc2Row" hidden><input type="checkbox" class="sw" switch id="qDesc2" checked><span></span></label>
         <p class="qhint" id="qHint" hidden></p>
       </div>
 
@@ -1114,6 +1119,12 @@ html.discreto :is(.ptsl .v, .ptsl small) { filter: blur(7px); }
       <button class="btn block" type="submit">Guardar devolución</button>
       <button class="btn block ghost" type="button" id="devCancel">Volver</button>
       <div class="msg" id="devMsg" role="status"></div>
+    </form>
+    <form id="intForm" class="stack" novalidate hidden>
+      <p class="small muted" id="intTit" style="margin:0"></p>
+      <div class="amount"><span>$</span><input id="intMonto" inputmode="decimal" autocomplete="off" placeholder="0.00" aria-label="Cuánto cobró el banco"></div>
+      <button class="btn block" type="submit">Guardar</button>
+      <div class="msg" id="intMsg" role="status"></div>
     </form>
   </div>
   <button type="button" id="fabx" aria-label="Cerrar"><span aria-hidden="true"></span><svg aria-hidden="true"><use href="#i-plus"/></svg></button>
@@ -1148,7 +1159,9 @@ html.discreto :is(.ptsl .v, .ptsl small) { filter: blur(7px); }
   const addDays = (s, n) => { const d = parse(s); d.setDate(d.getDate() + n); return iso(d); };
   const weekStart = () => { const d = new Date(); d.setDate(d.getDate() - (d.getDay() + 6) % 7); return iso(d); };
   const daysTo = (s) => Math.round((parse(s) - parse(today())) / 864e5);
-  const parteHecha = (p, a) => { const l = pagosHechos.get(p.id); return !!l && (!a || l.some((x) => !x || x === a)); };
+  const abonado = (p, a) => round2((pagosHechos.get(p.id) || []).reduce((s, x) => s + (x.n && x.a === a ? x.v : 0), 0));
+  const parteHecha = (p, a) => { const l = pagosHechos.get(p.id); if (!l) return false; if (l.some((x) => !x.n && (!a || !x.a || x.a === a))) return true;
+    const pt = a && (p.partes || []).find((x) => x.a === a); return !!pt && abonado(p, a) >= num(pt.monto) - 0.005; };
   const pagoHecho = (p) => (p.partes && p.partes.length ? p.partes.every((x) => parteHecha(p, x.a)) : parteHecha(p));
   const whenTxt = (n) => n === 0 ? 'Hoy' : n === 1 ? 'Mañana' : n > 1 ? 'En ' + n + ' días' : 'Venció hace ' + (-n) + (n === -1 ? ' día' : ' días');
   const num = (x) => +x || 0;
@@ -1192,17 +1205,20 @@ html.discreto :is(.ptsl .v, .ptsl small) { filter: blur(7px); }
   const showAbono = () => { $('abonoRow').hidden = !!editing || tipo() !== 'gasto' || $('medio').value !== 'visa'; };
   const ent = () => (document.querySelector('input[name=ent]:checked') || {}).value;
   const esQuincena = () => !editing && tipo() === 'entrada' && ent() === 'quincena';
-  let montoAuto = null;
+  let montoAuto = null, qAuto = '';
+  const pintarDesc = (id, f) => { const d = f ? descuentoQ(f) : null, row = $(id + 'Row'); row.hidden = !d; if (d) row.querySelector('span').textContent = 'Ya te descontaron ' + fmt(d.monto) + ' del préstamo'; return d; };
+  const netaQ = (f, con) => { const d = con ? descuentoQ(f) : null; return Math.max(0, round2(ingresoQ(f) - (d ? d.monto : 0))); };
   const fechaLbl = () => { const f = $('fecha').value || today(); $('fechaTxt').textContent = f === today() ? 'Hoy' : f === addDays(today(), -1) ? 'Ayer' : short(f); };
   const showQuincena = () => {
     const q = esQuincena();
-    if (q && !$('monto').value) { montoAuto = ingresoQ().toFixed(2); $('monto').value = montoAuto; }
+    const fq = $('fecha').value || today(), dq = q ? pintarDesc('qDesc2', fq) : pintarDesc('qDesc2', null);
+    if (q && (!$('monto').value || $('monto').value === montoAuto)) { montoAuto = netaQ(fq, dq && $('qDesc2').checked).toFixed(2); $('monto').value = montoAuto; }
     if (!q && montoAuto !== null && $('monto').value === montoAuto) $('monto').value = '';
     anchoMonto();
     if (!q) montoAuto = null;
     const vac = q ? vacEn($('fecha').value || today()) : 0;
-    $('qHint').hidden = !q;
-    $('qHint').textContent = 'Ya viene lleno con lo de siempre. ' + (vac > 0 ? 'Se apartan ' + fmt0(vac) + ' a tu ahorro.' : 'Esta quincena el ahorro está en pausa.');
+    $('qHint').hidden = !(vac > 0);
+    $('qHint').textContent = vac > 0 ? 'Se apartan ' + fmt0(vac) + ' a tu ahorro.' : '';
     $('save').textContent = editing ? 'Guardar cambios' : q ? 'Guardar quincena' : 'Guardar';
   };
   function pintarCatHint() { const h = $('catHint'), r = document.querySelector('input[name=cat]:checked');
@@ -1239,6 +1255,7 @@ html.discreto :is(.ptsl .v, .ptsl small) { filter: blur(7px); }
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(anchoMonto);
   $('monto').addEventListener('input', anchoMonto);
   $('medio').addEventListener('change', showAbono);
+  $('qDesc2').addEventListener('change', showQuincena);
   $('fecha').addEventListener('change', () => { fechaLbl(); showQuincena(); pintarCatHint(); });
   const verNota = (v) => { $('notaRow').hidden = !v; $('notaBtn').hidden = v; $('notaBtn').setAttribute('aria-expanded', String(v)); };
   $('notaBtn').addEventListener('click', () => { verNota(true); $('nota').focus(); });
@@ -1476,9 +1493,9 @@ html.discreto :is(.ptsl .v, .ptsl small) { filter: blur(7px); }
   $('debeMas').addEventListener('click', () => { $('debeFilas').append(debeFila()); repartir(); pintarDebeChips(); $('debeFilas').lastChild.querySelector('.dn').focus(); });
   $('monto').addEventListener('input', () => { if (!$('debeRow').hidden) repartir(); });
   const openSheet = (m, desde) => {
-    editing = m && m.id ? m : null; montoAuto = null; soloDev = false;
+    quitarToast(); editing = m && m.id ? m : null; montoAuto = null; soloDev = false;
     $('fecha').value = editing ? m.fecha : today();
-    $('msg').textContent = ''; $('msg').className = 'msg';
+    $('msg').textContent = ''; $('msg').className = 'msg'; llenarDestinos();
     if (editing) {
       $('monto').value = num(m.monto).toFixed(2); $('nota').value = m.nota || '';
       if (m.tipo === 'gasto') { setTipo('gasto'); const c = [...document.querySelectorAll('input[name=cat]')].find((r) => r.value === m.categoria) || document.querySelector('input[name=cat][value="otros"]'); c.checked = true; { const sm = $('medio'), mv = m.medio || 'visa'; if (![...sm.options].some((o) => o.value === mv)) sm.add(new Option(MEDIO[mv] || mv, mv)); sm.value = mv; } }
@@ -1490,15 +1507,13 @@ html.discreto :is(.ptsl .v, .ptsl small) { filter: blur(7px); }
       $('cat-' + CATS[0].id).checked = true; medioTocado = false; ponerMedio(medioDe(CATS[0].id) || 'visa');
       setTipo('gasto');
       $('sheetTitle').textContent = 'Anotar';
-      { const dd = state.last ? state.last.debts : [], sel = $('destinoPago');
-        const o = [...sel.options].find((x) => { const d = dd.find((y) => y.id === x.value); return d && d.saldo > 0.004; }); if (o) sel.value = o.value; }
     }
     verNota(!!$('nota').value); fechaLbl(); anchoMonto();
     verDebe(editing && editing.tipo === 'gasto' && debeDe(editing).length ? debeDe(editing) : null);
     $('yaAbone').checked = true; showFields();
     $('devBtn').hidden = !(editing && editing.tipo === 'gasto' && ['comida', 'gasolina', 'otros', 'varios', 'previsto'].includes(editing.categoria));
     $('edAcc').hidden = !editing; $('dupBtn').hidden = !(editing && editing.tipo === 'gasto' && !['fijo', 'interes', 'pendiente'].includes(editing.categoria));
-    $('form').hidden = false; $('devForm').hidden = true;
+    $('form').hidden = false; $('devForm').hidden = $('intForm').hidden = true;
     const ae = document.activeElement; if (ae && ae !== document.body && !$('sheet').contains(ae)) volverA = ae;
     { const sh = $('sheet'), era = sh.dataset.desde === 'fab' && salidas.has(sh), flota = !!desde && (era || !salidas.has(sh));
       if (era) salidas.delete(sh);
@@ -1510,9 +1525,9 @@ html.discreto :is(.ptsl .v, .ptsl small) { filter: blur(7px); }
   let volverA = null;
   let cerrandoArrastre = false;
   const closeSheet = (como) => { if ($('sheet').hidden) return; if (salidas.has($('sheet')) || (cerrandoArrastre && como !== 'arrastre')) return; cerrandoArrastre = false; $('app').inert = false; $('tabs').inert = false; finHoja(); ocultar($('scrim'), como === 'arrastre'); if (como === 'arrastre' || !gota.va(false)) { ocultar($('sheet'), como === 'arrastre'); if ($('sheet').hidden) gota.fin(); } $('sheet').style.transform = ''; $('scrim').style.opacity = ''; $('scrim').style.transition = ''; editing = null;
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('sheet').hidden) closeSheet(); });
     const v = volverA; volverA = null; (v && v.isConnected && !v.closest('[inert]') ? v : $('fab')).focus({ preventScroll: true }); };
   let finHoja = () => {};
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('sheet').hidden) closeSheet(); });
   (() => {
     const sh = $('sheet'); let antes = null, f = null;
     const piezas = () => [...sh.querySelectorAll('.sheet-inner > :not(form), .sheet-inner > form:not([hidden]) > *')].filter((e) => e.getClientRects().length);
@@ -1725,6 +1740,16 @@ html.discreto :is(.ptsl .v, .ptsl small) { filter: blur(7px); }
     avisoDeshacer(($('devQuien').value.trim() || 'Devolución') + ': +' + fmt(monto), [q]);
     devDe = null; closeSheet();
   });
+  let intDe = null;
+  const abrirInt = (d) => { const [f, m] = d.faltan[0]; openSheet(null); intDe = { d, f };
+    $('sheetTitle').textContent = 'Interés del ' + short(f); $('intTit').textContent = d.nombre + ' · corrígelo con lo que cobró el banco'; $('intMsg').textContent = '';
+    $('intMonto').value = round2(m).toFixed(2); $('form').hidden = true; $('intForm').hidden = false; anchoMonto($('intMonto')); setTimeout(() => { $('intMonto').focus(); $('intMonto').select(); }, 50); };
+  $('intMonto').addEventListener('input', () => anchoMonto($('intMonto')));
+  $('intForm').addEventListener('submit', async (ev) => { ev.preventDefault(); const msg = $('intMsg'); msg.className = 'msg'; msg.textContent = ''; if (!db || !intDe) return;
+    const monto = parseMonto($('intMonto').value); if (!(monto > 0)) { msg.className = 'msg err'; msg.textContent = 'Escribe un monto mayor que cero.'; $('intMonto').focus(); return; }
+    const { d, f } = intDe; intDe = null;
+    const q = await db.collection('movs').add({ tipo: 'gasto', categoria: 'interes', medio: d.id, monto, fecha: f, pago_id: 'int-' + d.id + '-' + f.slice(0, 7), nota: 'Interés ' + d.nombre + ' · corte del ' + short(f), creado: new Date().toISOString() });
+    avisoDeshacer('Interés del ' + short(f) + ': ' + fmt(monto), [q]); closeSheet(); });
   let subPD = 'pagos';
   const setTab = (t) => {
     if (t === 'pagos' || t === 'deudas') subPD = t;
@@ -1752,7 +1777,7 @@ html.discreto :is(.ptsl .v, .ptsl small) { filter: blur(7px); }
     const t = tipo(), f = $('fecha').value || today();
     if (esQuincena()) {
       const btn = $('save'); btn.disabled = true; btn.textContent = 'Guardando…';
-      try { await guardarQuincena(monto, f); closeSheet(); }
+      try { await guardarQuincena(monto, f, !$('qDesc2Row').hidden && $('qDesc2').checked); closeSheet(); }
       catch (e) { msg.className = 'msg err'; msg.textContent = 'No se guardó. Revisa tu conexión e intenta de nuevo.'; }
       finally { btn.disabled = false; showQuincena(); }
       return;
@@ -1775,7 +1800,7 @@ html.discreto :is(.ptsl .v, .ptsl small) { filter: blur(7px); }
     }
     if (t === 'pago') {
       doc.a = $('destinoPago').value;
-      if (!doc.a) { msg.className = 'msg err'; msg.textContent = 'Elige a qué tarjeta va el pago.'; return; }
+      if (!doc.a) { msg.className = 'msg err'; msg.textContent = 'Elige a quién va el pago.'; return; }
       if (!editing) { const pid = pagoDelCalendario(doc.a, monto); if (pid) doc.pago_id = pid; }
     }
     if (t === 'entrada') { doc.tipo = 'ingreso'; doc.concepto = 'Entrada'; }
@@ -1797,13 +1822,15 @@ html.discreto :is(.ptsl .v, .ptsl small) { filter: blur(7px); }
     try {
       if (editing) {
         const keep = {};
-        ['creado', 'pago_id', 'desde'].concat(esDev(editing) ? ['a', 'categoria'] : []).forEach((k) => { if (editing[k] != null) keep[k] = editing[k]; });
+        { const pid = pagoIdEditado(editing, doc); if (pid !== undefined) doc.pago_id = pid; }
+        ['creado', 'desde'].concat(esDev(editing) ? ['a', 'categoria'] : []).forEach((k) => { if (editing[k] != null) keep[k] = editing[k]; });
         if (doc.tipo === 'ingreso' && editing.tipo === 'ingreso' && editing.concepto) doc.concepto = editing.concepto;
         if (editing.concepto != null && doc.tipo === editing.tipo && doc.concepto == null) keep.concepto = editing.concepto;
         if (doc.tipo === 'ahorro' && editing.tipo === 'ahorro' && editing.destino) doc.destino = editing.destino;
         const abLig0 = editing.tipo === 'gasto' ? ligas().abonoDe.get(editing.id) : null, abLig = abLig0 && ligas().cuantas.get(abLig0.id) === 1 ? abLig0 : null;
         const q = await db.doc('movs/' + editing.id).set({ ...keep, ...doc, creado: keep.creado || doc.creado, editado: new Date().toISOString() });
         const qs = [q];
+        if (doc.fecha !== editing.fecha) for (const x of deQuincena(editing)) qs.push(await db.doc('movs/' + x.id).set({ ...x, fecha: doc.fecha, editado: new Date().toISOString() }));
         if (editing.tipo === 'gasto' && doc.tipo === 'gasto' && doc.categoria && doc.categoria !== editing.categoria) {
           for (const d of state.movs.filter((m) => esDev(m) && m.a === editing.id && m.categoria !== doc.categoria)) {
             qs.push(await db.doc('movs/' + d.id).set({ ...d, categoria: doc.categoria, editado: new Date().toISOString() }));
@@ -1872,7 +1899,7 @@ html.discreto :is(.ptsl .v, .ptsl small) { filter: blur(7px); }
         }
         estimado = round2(est); saldo += estimado;
       }
-      return { ...d, saldo: round2(saldo), estimado, ultimo, proximo, cortesFalta: estF.map((e) => e[0]), saldoEn: (f) => round2(saldoAl(f) + estF.filter((e) => e[0] <= f).reduce((a, e) => a + e[1], 0)) };
+      return { ...d, saldo: round2(saldo), estimado, ultimo, proximo, cortesFalta: estF.map((e) => e[0]), faltan: estF };
     });
 
     const conTarjeta = new Set((cfg.deudas || []).map((d) => d.id));
@@ -1911,7 +1938,7 @@ html.discreto :is(.ptsl .v, .ptsl small) { filter: blur(7px); }
     const pd = periodo();
     const emergUsed = gastado('varios', pd.desde, pd.hasta);
 
-    return { debts, cuenta: round2(cuenta), ahorro: round2(ahorro), weekSpent, visaPend: Math.max(0, round2(visaPend - parecidos().filter((p) => p.s.medio === 'visa').reduce((a, p) => a + num(p.s.monto), 0))), emergUsed, emergNext: pd.hasta };
+    return { debts, cuenta: round2(cuenta), ahorro: round2(ahorro), weekSpent, visaPend: Math.max(0, round2(visaPend - parecidos().filter((p) => p.s.medio === 'visa' && !ligas().abonoDe.has(p.s.id)).reduce((a, p) => a + num(p.s.monto), 0))), emergUsed, emergNext: pd.hasta };
   }
 
   const lastDay = (y, m) => new Date(y, m + 1, 0).getDate();
@@ -1924,7 +1951,7 @@ html.discreto :is(.ptsl .v, .ptsl small) { filter: blur(7px); }
   }
   function diasCobrados() {
     const t = today(), dias = new Map();
-    state.movs.filter((m) => m.tipo === 'ingreso' && m.concepto === 'Quincena' && m.fecha <= t).map((m) => m.fecha).sort().forEach((f) => {
+    state.movs.filter((m) => m.tipo === 'ingreso' && m.concepto === 'Quincena' && m.fecha <= t).map((m) => m.fecha).sort().filter((f, i, l) => f !== l[i - 1]).forEach((f) => {
       const p = paydays(f);
       const dia = f >= addDays(p.next, -4) ? p.next : !dias.has(p.prev) ? p.prev : p.next;
       if (dia && !dias.has(dia)) dias.set(dia, f);
@@ -1959,33 +1986,31 @@ html.discreto :is(.ptsl .v, .ptsl small) { filter: blur(7px); }
     $('qLbl').textContent = got ? 'Ya cayó ✓' : 'Cayó la rata';
     const diaPago = antes ? viernes : (finde(qd.pd.prev) || qd.pd.prev);
     $('qTitle').textContent = got ? 'La quincena ya está anotada' : pend ? (diaPago === t ? 'Hoy es día de pago' : 'Día de pago: ' + short(diaPago)) : 'Anotar la quincena';
-    $('qSub').textContent = got ? '' : (antes ? 'El ' + parse(qd.pd.next).getDate() + ' cae ' + DIAS[dn] + ' · lo de siempre: ' : 'Lo de siempre: ') + fmt(ingresoQ());
+    $('qSub').textContent = got ? '' : (antes ? 'El ' + parse(qd.pd.next).getDate() + ' cae ' + DIAS[dn] + ' · lo de siempre: ' : 'Lo de siempre: ') + fmt(netaQ(antes ? qd.pd.next : t, true));
   }
   qArmed = () => !$('qForm').hidden;
   const qToggle = (open) => {
     $('qForm').hidden = !open; $('qBtn').setAttribute('aria-expanded', String(open));
     if (open) {
       $('qFormMsg').textContent = ''; $('qFormMsg').className = 'msg';
-      $('qMonto').value = ingresoQ().toFixed(2);
-      $('qFecha').value = today();
+      quitarToast(); $('qFecha').value = today(); $('qDesc').checked = true; $('qMonto').value = qAuto = ''; llenarQ();
       $('qMonto').focus(); $('qMonto').select();
     } else renderQuincena();
   };
+  const llenarQ = () => { const f = $('qFecha').value || today(), d = pintarDesc('qDesc', f);
+    if (!$('qMonto').value || $('qMonto').value === qAuto) $('qMonto').value = qAuto = netaQ(f, d && $('qDesc').checked).toFixed(2); };
+  ['qFecha', 'qDesc'].forEach((id) => $(id).addEventListener('change', llenarQ));
   $('qBtn').addEventListener('click', () => qToggle($('qForm').hidden));
   $('qCancel').addEventListener('click', () => { qToggle(false); $('qBtn').focus({ preventScroll: true }); });
-  async function guardarQuincena(monto, f) {
-    const qp = state.cfg.quincena_plan || {};
-    const now = new Date().toISOString();
-    const vac = vacEn(f);
-    const qs = [await db.collection('movs').add({ tipo: 'ingreso', concepto: 'Quincena', monto, fecha: f, nota: '', creado: now })];
+  const deQuincena = (m) => (m.tipo !== 'ingreso' || m.concepto !== 'Quincena' || !m.creado ? [] : state.movs.filter((x) => x.creado === m.creado && x.id !== m.id
+    && ((x.tipo === 'ahorro' && x.destino === 'vacaciones' && x.nota === 'Apartado de la quincena') || (x.tipo === 'pago' && DESC_Q.test(x.nota || '')))));
+  async function guardarQuincena(monto, f, conDesc) {
+    const now = new Date().toISOString(), vac = vacEn(f), d = conDesc ? descuentoQ(f) : null, total = round2(monto + (d ? d.monto : 0)), pend = d ? partesPend(d.p) : [];
+    const qs = [await db.collection('movs').add({ tipo: 'ingreso', concepto: 'Quincena', monto: total, fecha: f, nota: d ? 'Llegaron ' + fmt(monto) + ' · ' + fmt(d.monto) + ' del préstamo ya descontados' : '', creado: now })];
+    for (const x of pend) qs.push(await db.collection('movs').add({ tipo: 'pago', a: x.a, monto: x.monto, fecha: f, pago_id: d.p.id, nota: d.p.nombre + ' · descontado de la quincena', creado: now }));
     if (vac > 0) qs.push(await db.collection('movs').add({ tipo: 'ahorro', destino: 'vacaciones', monto: vac, fecha: f, nota: 'Apartado de la quincena', creado: now }));
-    avisoDeshacer('Quincena anotada', qs, () => { $('qMsg').textContent = ''; $('qMsg').className = 'msg'; });
+    avisoDeshacer('Quincena: ' + fmt(total) + (pend.length ? ' · préstamo pagado' : '') + (vac > 0 ? ' · ' + fmt0(vac) + ' al ahorro' : ''), qs);
     $('qForm').hidden = true; $('qBtn').setAttribute('aria-expanded', 'false');
-    const msg = $('qMsg'); msg.className = 'msg notice';
-    const deu = num(qp.deuda), var_ = num(state.cfg.varios);
-    msg.textContent = 'Entraron ' + fmt(monto) + '. ' + (vac > 0 ? 'Abona ' + fmt0(vac) + ' a tu ahorro' : 'Esta quincena el ahorro está en pausa y se queda en tu cuenta' + ((state.cfg.ahorro_pausa || {}).motivo ? ' (' + String(state.cfg.ahorro_pausa.motivo).toLowerCase() + ')' : '')) + (deu > 0 ? ' y aparta ' + fmt(deu) + ' para deuda' : '') + '.' +
-      (var_ > 0 ? ' Tienes ' + fmt0(var_) + ' para gastos varios.' : '') + (qp.nota_deuda ? '\n' + qp.nota_deuda : '');
-    clearTimeout(guardarQuincena.t); guardarQuincena.t = setTimeout(() => { msg.textContent = ''; msg.className = 'msg'; }, 12000);
     renderQuincena();
   }
   $('qForm').addEventListener('submit', async (ev) => {
@@ -1995,7 +2020,7 @@ html.discreto :is(.ptsl .v, .ptsl small) { filter: blur(7px); }
     const monto = parseMonto($('qMonto').value);
     if (!(monto > 0)) { fm.className = 'msg err'; fm.textContent = 'Escribe cuánto te cayó exactamente.'; $('qMonto').focus(); return; }
     const btn = $('qSave'); btn.disabled = true; btn.textContent = 'Guardando…';
-    try { await guardarQuincena(monto, $('qFecha').value || today()); }
+    try { await guardarQuincena(monto, $('qFecha').value || today(), !$('qDescRow').hidden && $('qDesc').checked); }
     catch (e) { fm.className = 'msg err'; fm.textContent = 'No se guardó. Intenta de nuevo.'; }
     finally { btn.disabled = false; btn.textContent = 'Guardar quincena'; renderQuincena(); }
   });
@@ -2009,6 +2034,7 @@ html.discreto :is(.ptsl .v, .ptsl small) { filter: blur(7px); }
     ahEditing = open && m ? m : null;
     if (!open && ahVolver) { const v = ahVolver; ahVolver = null; setTab(v); }
     if (open) {
+      quitarToast(); if (!m) ahVolver = null;
       $('ahMsg').textContent = '';
       $('ahFecha').value = ahEditing ? ahEditing.fecha : today();
       $('ahMonto').value = ahEditing ? num(ahEditing.monto).toFixed(2) : '';
@@ -2046,7 +2072,7 @@ html.discreto :is(.ptsl .v, .ptsl small) { filter: blur(7px); }
 
   const ajToggle = (open) => {
     $('ajForm').hidden = !open; $('ajAdd').setAttribute('aria-expanded', String(open));
-    if (open) { $('ajMsg').textContent = ''; $('ajMonto').value = ''; $('ajMonto').focus(); }
+    clearTimeout(ajToggle.t); if (open) { quitarToast(); $('ajMsg').textContent = ''; $('ajMonto').value = ''; $('ajMonto').focus(); }
   };
   $('ajAdd').addEventListener('click', () => ajToggle($('ajForm').hidden));
   $('ajClose').addEventListener('click', () => { ajToggle(false); $('ajAdd').focus({ preventScroll: true }); });
@@ -2059,7 +2085,7 @@ html.discreto :is(.ptsl .v, .ptsl small) { filter: blur(7px); }
     const real = parseMonto($('ajMonto').value);
     if (!(real >= 0)) { msg.className = 'msg err'; msg.textContent = 'Escribe el saldo de tu banco.'; $('ajMonto').focus(); return; }
     const diff = round2(real - state.last.cuenta);
-    if (Math.abs(diff) < 0.005) { msg.className = 'msg ok'; msg.textContent = 'Todo cuadra, no hace falta ajuste.'; setTimeout(() => ajToggle(false), 1200); return; }
+    if (Math.abs(diff) < 0.005) { msg.className = 'msg ok'; msg.textContent = 'Todo cuadra, no hace falta ajuste.'; ajToggle.t = setTimeout(() => ajToggle(false), 1200); return; }
     const btn = $('ajSave'); btn.disabled = true;
     try {
       const q = await db.collection('movs').add({ tipo: 'ajuste', monto: diff, fecha: today(), nota: 'Ajuste con el banco', creado: new Date().toISOString() });
@@ -2088,13 +2114,17 @@ html.discreto :is(.ptsl .v, .ptsl small) { filter: blur(7px); }
     } finally { btn.disabled = false; }
   });
 
-  const partesPend = (p) => (p.partes || []).filter((x) => !parteHecha(p, x.a));
+  const partesPend = (p) => (p.partes || []).filter((x) => !parteHecha(p, x.a)).map((x) => ({ a: x.a, monto: round2(num(x.monto) - abonado(p, x.a)) }));
   const partsSum = (p) => partesPend(p).reduce((s, x) => s + num(x.monto), 0);
   const partsTotal = (p) => (p.partes || []).reduce((s, x) => s + num(x.monto), 0);
   const esPlan = (p) => String(p.id || '').startsWith('plan-');
   let masAbierto = false;
   const notasAbiertas = new Set();
   let caminoAbierto = false;
+  const conMonto = (s) => (/\$\s?\d/.test(s || '') ? 'conmonto' : null);
+  const notaPago = (p, n) => { const e = el('div', 'pn', whenTxt(n)), ab = round2((p.partes || []).reduce((s, x) => s + (parteHecha(p, x.a) ? 0 : abonado(p, x.a)), 0));
+    if (ab > 0) e.append(document.createTextNode(' · '), el('span', 'conmonto', 'llevas ' + fmt(ab)));
+    if (p.nota) e.append(document.createTextNode(' · '), el('span', conMonto(p.nota), p.nota)); return e; };
   function renderPagos() {
     const cfg = state.cfg; if (!cfg) return;
     const done = pagoHecho;
@@ -2105,7 +2135,7 @@ html.discreto :is(.ptsl .v, .ptsl small) { filter: blur(7px); }
       const n = daysTo(p.fecha);
       const row = el('div', 'pay' + (n < 0 ? ' late' : n <= 3 ? ' soon' : ''));
       const d = el('div', 'd'); d.append(el('b', null, String(parse(p.fecha).getDate())), el('span', null, MES3[parse(p.fecha).getMonth()]));
-      const tx = el('div', 't'); tx.append(el('div', null, p.nombre), el('div', 'pn', whenTxt(n) + (p.nota ? ' · ' + p.nota : '')));
+      const tx = el('div', 't'); tx.append(el('div', null, p.nombre), notaPago(p, n));
       if (p.nota) {
         const vis = (v) => { row.classList.toggle('nota', v); tx.setAttribute('aria-expanded', String(v)); };
         tx.tabIndex = 0; tx.setAttribute('role', 'button'); vis(notasAbiertas.has(p.id));
@@ -2136,10 +2166,15 @@ html.discreto :is(.ptsl .v, .ptsl small) { filter: blur(7px); }
     box.replaceChildren(...kids);
   }
 
-  function ingresoQ() {
-    const qs = state.movs.filter((m) => m.tipo === 'ingreso' && m.concepto === 'Quincena').sort((a, b) => (a.fecha || '').localeCompare(b.fecha || ''));
-    const u = qs.slice(-3).map((m) => num(m.monto)).sort((a, b) => a - b);
-    return u.length ? (u.length === 2 ? Math.min(u[0], u[1]) : u[Math.floor(u.length / 2)]) : num(state.cfg && state.cfg.ingreso_quincena);
+  const DESC_Q = /descontad[ao] de la quincena/i;
+  const diaPagoDe = (f) => { const p = paydays(f); return f >= addDays(p.next, -4) ? p.next : p.prev; };
+  const descuentoQ = (f) => { const dia = diaPagoDe(f); if (diasCobrados().has(dia)) return null;
+    const p = ((state.cfg && state.cfg.pagos) || []).find((x) => x.fecha === dia && esPlan(x) && DESC_Q.test(x.nota || '')); return p ? { p, monto: round2(partsTotal(p)) } : null; };
+  function ingresoQ(f) {
+    const es15 = (x) => diaPagoDe(x).slice(8) === '15', cual = es15(f || today());
+    const qs = state.movs.filter((m) => m.tipo === 'ingreso' && m.concepto === 'Quincena').sort((a, b) => (a.fecha || '').localeCompare(b.fecha || '')), mias = qs.filter((m) => es15(m.fecha) === cual);
+    const u = (mias.length ? mias : qs).slice(-3).map((m) => num(m.monto)).sort((a, b) => a - b);
+    return u.length ? u[Math.floor(u.length / 2)] : num(state.cfg && state.cfg.ingreso_quincena);
   }
   function vacEn(f) {
     const cfg = state.cfg, pz = cfg && cfg.ahorro_pausa;
@@ -2248,7 +2283,7 @@ html.discreto :is(.ptsl .v, .ptsl small) { filter: blur(7px); }
   function iniciarAjustes() {
     const foto = () => { const f = store.get('fj_foto'); $('avatar').hidden = !f; $('avatarIni').hidden = !!f; if (f) $('avatar').src = f; };
     foto();
-    const abrir = (v) => { if (v) setTimeout(() => $('jotax').focus(), 30); else if (!$('ajustes').hidden) setTimeout(() => $('avatarBtn').focus(), 30); if (v) { salidas.delete($('ajustes')); mostrar($('ajustes')); mostrar($('scrim')); jota.va(true); } else { if (!jota.va(false)) { ocultar($('ajustes')); jota.fin(); } ocultar($('scrim')); } $('app').inert = v; $('tabs').inert = v; if (v) { $('discretoIn').checked = document.documentElement.classList.contains('discreto'); $('lockIn').checked = !!store.get('fj_lock'); $('claveMsg').textContent = ''; } };
+    const abrir = (v) => { if (v) quitarToast(); if (v) setTimeout(() => $('jotax').focus(), 30); else if (!$('ajustes').hidden) setTimeout(() => $('avatarBtn').focus(), 30); if (v) { salidas.delete($('ajustes')); mostrar($('ajustes')); mostrar($('scrim')); jota.va(true); } else { if (!jota.va(false)) { ocultar($('ajustes')); jota.fin(); } ocultar($('scrim')); } $('app').inert = v; $('tabs').inert = v; if (v) { $('discretoIn').checked = document.documentElement.classList.contains('discreto'); $('lockIn').checked = !!store.get('fj_lock'); $('claveMsg').textContent = ''; } };
     $('avatarBtn').addEventListener('click', () => abrir(true));
     $('ajustesClose').addEventListener('click', () => abrir(false));
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('ajustes').hidden) abrir(false); });
@@ -2303,7 +2338,9 @@ html.discreto :is(.ptsl .v, .ptsl small) { filter: blur(7px); }
     });
   }
 
-  const normCom = (x) => String(x || '').toUpperCase().replace(/[^A-Z0-9Ñ ]/g, ' ').replace(/\s+/g, ' ').trim();
+  const PROCESADORES = ['DLOCAL', 'DLC', 'BOLD', 'PWS', 'PAYPAL', 'SQ', 'SUMUP', 'STRIPE', 'MP', 'PX'];
+  const normCom = (x) => { const p = String(x || '').toUpperCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^A-Z0-9]+/g, ' ').trim().split(' ');
+    let i = 0; while (i < p.length - 1 && PROCESADORES.includes(p[i])) i++; return p.slice(i).join(' '); };
   function sugerir(comercio) {
     const k = normCom(comercio); if (!k) return null;
     const clave = k.split(' ').slice(0, 2).join(' ');
@@ -2317,7 +2354,18 @@ html.discreto :is(.ptsl .v, .ptsl small) { filter: blur(7px); }
     return null;
   }
   const deudaDeComercio = (com) => { const c = String(com || '').toUpperCase(), m = (state.cfg && state.cfg.pagos_sms) || {}; const k = Object.keys(m).find((x) => c.includes(x.toUpperCase())); return k ? m[k] : null; };
-  const pagoDelCalendario = (deuda, monto) => (((state.cfg && state.cfg.pagos) || []).find((p) => (p.partes || []).some((x) => x.a === deuda && !parteHecha(p, x.a) && Math.abs(num(x.monto) - monto) < 0.01)) || {}).id;
+  const idParcial = (p, a) => p.id + '~' + (1 + Math.max(0, ...(pagosHechos.get(p.id) || []).filter((x) => x.a === a).map((x) => x.n)));
+  const pagoDelCalendario = (deuda, monto) => {
+    const falta = (p) => (partesPend(p).find((x) => x.a === deuda) || {}).monto || 0;
+    const ps = ((state.cfg && state.cfg.pagos) || []).filter((p) => falta(p) > 0.004).sort((a, b) => a.fecha.localeCompare(b.fecha)), igual = ps.find((p) => Math.abs(falta(p) - monto) < 0.01);
+    if (igual) return igual.id;
+    const p = ps.find((x) => !esPlan(x)); if (!p || (deuda === 'visa' && state.last && state.last.visaPend > 0.004)) return undefined;
+    return monto < falta(p) ? idParcial(p, deuda) : (state.cfg.deudas || []).some((d) => d.id === deuda) ? undefined : p.id; };
+  const pagoIdEditado = (m, doc) => { if (!m.pago_id) return doc.tipo === 'pago' && m.tipo !== 'pago' ? pagoDelCalendario(doc.a, doc.monto) : undefined;
+    if (doc.tipo !== m.tipo) return doc.tipo === 'pago' ? pagoDelCalendario(doc.a, doc.monto) || '' : '';
+    if (m.tipo !== 'pago') return m.pago_id; if (doc.a !== m.a) return pagoDelCalendario(doc.a, doc.monto) || '';
+    const [id, n] = String(m.pago_id).split('~'), p = ((state.cfg && state.cfg.pagos) || []).find((x) => x.id === id), pt = p && (p.partes || []).find((x) => x.a === m.a);
+    return !pt || n || doc.monto > num(pt.monto) - abonado(p, m.a) - 0.005 ? m.pago_id : idParcial(p, m.a); };
   const fijoDelCobro = (m) => { const cfg = state.cfg || {}, d = parse(m.fecha || today());
     for (const k of [0, -1]) { const ms = iso(new Date(d.getFullYear(), d.getMonth() + k, 1)).slice(0, 7);
       if (cfg.fijos_desde && ms < cfg.fijos_desde) continue;
@@ -2338,7 +2386,7 @@ html.discreto :is(.ptsl .v, .ptsl small) { filter: blur(7px); }
   })) : null;
   const fechaCero = (id) => state.movs.filter((m) => m.tipo === 'pago' && m.a === id).reduce((f, m) => ((m.fecha || '') > f ? m.fecha : f), '');
   const bandejaMedio = new Map();
-  const bandejaAbono = new Map();
+  const bandejaAbono = new Map(), bandejaMonto = new Map();
   let distintos = null;
   const yaDistintos = () => { if (!distintos) { try { distintos = new Set(JSON.parse(localStorage.getItem('fj_distintos') || '[]')); } catch (e) { distintos = new Set(); } } return distintos; };
   const esSms = (m) => String(m.id || '').startsWith('sms');
@@ -2352,15 +2400,15 @@ html.discreto :is(.ptsl .v, .ptsl small) { filter: blur(7px); }
     sms.forEach((s) => { const m = man.find((x) => !usados.has(x.id) && !no.has(s.id + '|' + x.id) && Math.abs(num(x.monto) - num(s.monto)) < 0.005 && Math.abs(parse(x.fecha) - parse(s.fecha)) <= (fijoAMano(x) ? 7 : 2) * 864e5 && (!fijoAMano(x) || s.categoria === 'pendiente'));
       if (m) { usados.add(m.id); out.push({ s, m }); } });
     return out; };
-  const esElMismo = async ({ s, m }) => { if (!db || !tocar()) return; const qs = [], ahora = new Date().toISOString();
-    if (s.categoria === 'pendiente' || s.medio === 'sms') qs.push(await db.doc('movs/' + s.id).set(limpiar({ tipo: 'gasto', categoria: m.categoria, pago_id: m.pago_id || undefined, medio: s.medio && s.medio !== 'sms' ? s.medio : m.medio, monto: num(s.monto), fecha: s.fecha, nota: s._comercio || s.nota, creado: s.creado, editado: ahora })));
-    for (const d of state.movs.filter((x) => esDev(x) && x.a === m.id)) qs.push(await db.doc('movs/' + d.id).set({ ...d, a: s.id, editado: ahora }));
-    { const ab0 = ligas().abonoDe.get(m.id), ab = ab0 && ligas().cuantas.get(ab0.id) === 1 ? (crudos.get(ab0.id) || ab0) : null;
-      const queda = s.categoria === 'pendiente' || s.medio === 'sms' ? (s.medio && s.medio !== 'sms' ? s.medio : m.medio) : s.medio;
-      if (ab && queda !== 'visa') qs.push(await db.doc('movs/' + ab.id).delete());
-      else if (ab) qs.push(await db.doc('movs/' + ab.id).set({ ...ab, concepto: 'abono:' + s.id, editado: ahora })); }
-    qs.push(await db.doc('movs/' + m.id).delete());
-    avisoDeshacer('Quedó uno solo: ' + (s._comercio || s.nota) + ' ' + fmt(num(s.monto)), qs); };
+  const esElMismo = async ({ s, m }) => { if (!db || !tocar()) return; const ahora = new Date().toISOString(), com = s._comercio || s.nota || '', medio = s.medio && s.medio !== 'sms' ? s.medio : m.medio;
+    const devs = state.movs.filter((x) => esDev(x) && (x.a === m.id || x.a === s.id)), ab0 = ligas().abonoDe.get(m.id), ab = ab0 && ligas().cuantas.get(ab0.id) === 1 ? (crudos.get(ab0.id) || ab0) : null, abS = ligas().abonoDe.has(s.id);
+    const nota = m.nota && !normNom(com).includes(normNom(m.nota)) ? com + ' · ' + m.nota : com;
+    const qs = [await db.doc('movs/' + m.id).delete()];
+    qs.push(await db.doc('movs/' + s.id).set(limpiar({ tipo: 'gasto', categoria: m.categoria, pago_id: m.pago_id || s.pago_id || undefined, destino: m.destino || s.destino || undefined, concepto: s.concepto || undefined, medio, monto: num(s.monto), fecha: s.fecha, nota, creado: s.creado, editado: ahora })));
+    for (const d of devs) if (d.a !== s.id || d.categoria !== m.categoria) qs.push(await db.doc('movs/' + d.id).set({ ...d, a: s.id, categoria: m.categoria, editado: ahora }));
+    if (ab && (medio !== 'visa' || abS)) qs.push(await db.doc('movs/' + ab.id).delete());
+    else if (ab) qs.push(await db.doc('movs/' + ab.id).set({ ...ab, concepto: 'abono:' + s.id, editado: ahora }));
+    avisoDeshacer('Quedó uno solo: ' + com + ' ' + fmt(num(s.monto)), qs); };
   const sonDos = ({ s, m }) => { if (!tocar()) return; const no = yaDistintos(), clave = s.id + '|' + m.id; no.add(clave);
     const guardar = () => { try { localStorage.setItem('fj_distintos', JSON.stringify([...no].slice(-60))); } catch (e) {} };
     guardar(); render(); avisoDeshacer('Quedaron los dos', [], () => { no.delete(clave); guardar(); render(); }); };
@@ -2371,24 +2419,23 @@ html.discreto :is(.ptsl .v, .ptsl small) { filter: blur(7px); }
     si.addEventListener('click', () => esElMismo(p)); no.addEventListener('click', () => sonDos(p)); acc.append(si, no);
     box.replaceChildren(el('h3', null, '¿Es el mismo gasto?' + (ps.length > 1 ? ' (1 de ' + ps.length + ')' : '')), fila('Anotaste', p.m, p.m.nota || nombreCat(p.m.categoria)),
       fila('Llegó del banco', p.s, p.s._comercio || p.s.nota || 'Cobro'), acc, el('p', 'exp', 'Si es el mismo, se borra el que anotaste a mano y queda el del banco.')); }
-  function cierreDe(mes, c) {
+  function cierreDe(mes) {
     const porCat = gastosPorCategoria(state.movs, mes), total = round2(Object.values(porCat).reduce((a, x) => a + x, 0)); if (!(total > 0.004)) return null;
-    const f0 = addDays(mes + '-01', -1), f1 = addDays(repSuma(mes, 1) + '-01', -1), ds = c.debts || [];
-    const d0 = round2(ds.reduce((a, d) => a + d.saldoEn(f0), 0)), d1 = round2(ds.reduce((a, d) => a + d.saldoEn(f1), 0));
+    if (!diasCobrados().has(paydays(addDays(repSuma(mes, 1) + '-01', -1)).prev)) return null;
     const n = repNombre(mes);
-    return { mes, n, N: n.largo[0].toUpperCase() + n.largo.slice(1), total, baja: round2(d0 - d1) };
+    return { mes, n, N: n.largo[0].toUpperCase() + n.largo.slice(1), total };
   }
   function renderCierre(c) { const box = $('cierre');
     let listo = ''; try { listo = localStorage.getItem('fj_cierre') || ''; } catch (e) {}
-    const mes = c && +today().slice(8, 10) <= 10 ? repSuma(today().slice(0, 7), -1) : null, k = mes && mes !== listo ? cierreDe(mes, c) : null;
+    const mes = c && +today().slice(8, 10) <= 10 ? repSuma(today().slice(0, 7), -1) : null, k = mes && mes !== listo ? cierreDe(mes) : null;
     box.hidden = !k; if (!k) { box.replaceChildren(); return; }
+    const visto = () => { try { localStorage.setItem('fj_cierre', k.mes); } catch (e) {} renderCierre(c); };
     const x = el('button', 'x', '×'); x.type = 'button'; x.setAttribute('aria-label', 'Cerrar el aviso de ' + k.n.largo);
-    x.addEventListener('click', () => { try { localStorage.setItem('fj_cierre', k.mes); } catch (e) {} renderCierre(c); $('wMore').focus({ preventScroll: true }); });
+    x.addEventListener('click', () => { visto(); $('wMore').focus({ preventScroll: true }); });
     const ver = el('button', 'cver'), sub = el('span', 'cs'); ver.type = 'button';
     sub.append(document.createTextNode('Gastaste '), el('b', null, fmt(k.total)));
-    if (Math.abs(k.baja) > 0.005) sub.append(document.createTextNode(' · las deudas ' + (k.baja > 0 ? 'bajaron ' : 'subieron ')), el('b', null, fmt(Math.abs(k.baja))));
     ver.append(el('strong', null, k.N + ' cerró'), sub);
-    ver.addEventListener('click', () => { repSel = k.mes; document.querySelector('#tabs [data-go=reportes]').click(); });
+    ver.addEventListener('click', () => { repSel = k.mes; visto(); document.querySelector('#tabs [data-go=reportes]').click(); });
     box.replaceChildren(ver, x); }
   function renderBandeja() {
     const dudas = new Set(parecidos().map((p) => p.s.id));
@@ -2401,11 +2448,14 @@ html.discreto :is(.ptsl .v, .ptsl small) { filter: blur(7px); }
       const box = el('div', 'bx');
       const top = el('div', 'top'); const t = el('div', 't');
       t.append(el('div', null, m._comercio || m.nota || 'Cobro'), el('div', null, (MEDIO[m.medio] || 'Tarjeta sin identificar') + (m._tarjeta ? ' (' + m._tarjeta + ')' : '') + ' · ' + (m.fecha === today() ? 'hoy' : short(m.fecha))));
-      top.append(icon('pago'), t, el('b', null, fmt(num(m.monto))));
+      top.append(icon('pago'), t, el('b', null, !(num(m.monto) > 0) && m._otra ? m._otra : fmt(num(m.monto))));
       const sug = m.categoria !== 'pendiente' ? m.categoria : sugerir(m._comercio);
       const chips = el('div', 'bchips');
       let medioSel = null, abonoCb = null;
       const pie = el('div', 'pie');
+      let montoIn = null; const leerMonto = () => { if (!montoIn) return num(m.monto); const v = parseMonto(montoIn.value); if (v > 0) return v; toqueLibre = 0; montoIn.focus(); return 0; };
+      if (!(num(m.monto) > 0)) { montoIn = el('input'); montoIn.type = 'text'; montoIn.inputMode = 'decimal'; montoIn.autocomplete = 'off'; montoIn.placeholder = '¿Cuánto fue en dólares?'; montoIn.setAttribute('aria-label', 'Monto en dólares'); montoIn.value = bandejaMonto.get(m.id) || '';
+        montoIn.addEventListener('input', () => bandejaMonto.set(m.id, montoIn.value)); pie.append(montoIn); }
       if (m.medio === 'sms') {
         medioSel = el('select'); medioSel.setAttribute('aria-label', '¿Con qué tarjeta?');
         [['', '¿Qué tarjeta?'], ['visa', 'Visa'], ['cuenta', 'Débito'], ['atl', 'Atlántida'], ['siman', 'Simán'], ['amex_rev', 'AMEX']].forEach(([v, l]) => medioSel.append(new Option(l, v)));
@@ -2435,7 +2485,7 @@ html.discreto :is(.ptsl .v, .ptsl small) { filter: blur(7px); }
           if (!db || !tocar()) return;
           const medio = medioSel ? medioSel.value : m.medio;
           if (!medio || medio === 'sms') { medioSel.focus(); return; }
-          const monto = num(m.monto);
+          const monto = leerMonto(); if (!monto) return;
           const doc = limpiar({ tipo: 'pago', a: deuda, desde: medio && medio !== 'cuenta' && (state.cfg.deudas || []).some((d) => d.id === medio) ? medio : undefined, monto, fecha: m.fecha, nota: 'Pago por SMS · ' + (m._comercio || ''), pago_id: pagoDelCalendario(deuda, monto), creado: m.creado, editado: new Date().toISOString() });
           const qs = [await db.doc('movs/' + m.id).set(doc)];
           if (medio === 'visa' && abonoCb && abonoCb.checked) qs.push(await db.collection('movs').add({ tipo: 'pago', a: 'visa', monto, fecha: today(), nota: 'Abono de compras con Visa', creado: new Date().toISOString() }));
@@ -2452,10 +2502,11 @@ html.discreto :is(.ptsl .v, .ptsl small) { filter: blur(7px); }
           if (!db || !tocar()) return;
           const medio = medioSel ? (medioSel.value || fc.f.medio || '') : m.medio;
           if (!medio || medio === 'sms') { medioSel.focus(); return; }
-          const doc = limpiar({ tipo: 'gasto', categoria: 'fijo', medio, monto: num(m.monto), fecha: m.fecha, pago_id: 'fijo-' + fc.f.id + '-' + fc.ms, nota: fc.f.nombre, creado: m.creado, editado: new Date().toISOString() });
+          const monto = leerMonto(); if (!monto) return;
+          const doc = limpiar({ tipo: 'gasto', categoria: 'fijo', medio, monto, fecha: m.fecha, pago_id: 'fijo-' + fc.f.id + '-' + fc.ms, nota: fc.f.nombre, creado: m.creado, editado: new Date().toISOString() });
           const qs = [await db.doc('movs/' + m.id).set(doc)];
-          if (medio === 'visa' && abonoCb && abonoCb.checked) qs.push(await db.collection('movs').add({ tipo: 'pago', a: 'visa', monto: num(m.monto), fecha: today(), nota: 'Abono de compras con Visa', concepto: 'abono:' + m.id, creado: new Date().toISOString() }));
-          avisoDeshacer(fc.f.nombre + ': cobro fijo ' + fmt(num(m.monto)) + (qs.length > 1 ? ' · abonado' : ''), qs);
+          if (medio === 'visa' && abonoCb && abonoCb.checked) qs.push(await db.collection('movs').add({ tipo: 'pago', a: 'visa', monto, fecha: today(), nota: 'Abono de compras con Visa', concepto: 'abono:' + m.id, creado: new Date().toISOString() }));
+          avisoDeshacer(fc.f.nombre + ': cobro fijo ' + fmt(monto) + (qs.length > 1 ? ' · abonado' : ''), qs);
         });
         fq.append(el('span', null, '¿Es ' + fc.f.nombre + ' de ' + mesF + '?'), bf);
       }
@@ -2465,10 +2516,11 @@ html.discreto :is(.ptsl .v, .ptsl small) { filter: blur(7px); }
           if (!db || !tocar()) return;
           const medio = medioSel ? medioSel.value : m.medio;
           if (!medio || medio === 'sms') { medioSel.focus(); return; }
-          const doc = limpiar({ tipo: 'gasto', categoria: id, medio, monto: num(m.monto), fecha: m.fecha, nota: m._comercio || m.nota, creado: m.creado, editado: new Date().toISOString() });
+          const monto = leerMonto(); if (!monto) return;
+          const doc = limpiar({ tipo: 'gasto', categoria: id, medio, monto, fecha: m.fecha, nota: m._comercio || m.nota, creado: m.creado, editado: new Date().toISOString() });
           const qs = [await db.doc('movs/' + m.id).set(doc)];
-          if (medio === 'visa' && abonoCb && abonoCb.checked) qs.push(await db.collection('movs').add({ tipo: 'pago', a: 'visa', monto: num(m.monto), fecha: today(), nota: 'Abono de compras con Visa', concepto: 'abono:' + m.id, creado: new Date().toISOString() }));
-          avisoDeshacer(lbl + ': ' + (m._comercio || '') + ' ' + fmt(num(m.monto)) + (qs.length > 1 ? ' · abonado' : ''), qs);
+          if (medio === 'visa' && abonoCb && abonoCb.checked) qs.push(await db.collection('movs').add({ tipo: 'pago', a: 'visa', monto, fecha: today(), nota: 'Abono de compras con Visa', concepto: 'abono:' + m.id, creado: new Date().toISOString() }));
+          avisoDeshacer(lbl + ': ' + (m._comercio || '') + ' ' + fmt(monto) + (qs.length > 1 ? ' · abonado' : ''), qs);
         });
         chips.append(b);
       }
@@ -2481,8 +2533,9 @@ html.discreto :is(.ptsl .v, .ptsl small) { filter: blur(7px); }
     const out = [];
     state.movs.forEach((g) => { if (g.tipo !== 'gasto' || !/^debe:/.test(g.destino || '')) return;
       const devs = state.movs.filter((d) => esDev(d) && d.a === g.id), resto = round2(num(g.monto) - devs.reduce((a, d) => a + num(d.monto), 0));
+      const ns = debeDe(g).map((p) => normNom(p.quien)), deQuien = (d) => { const x = normNom(d.nota); return ns.filter((n) => x === n || x.startsWith(n + ' ')).sort((a, b) => b.length - a.length)[0]; };
       debeDe(g).forEach((p) => { const n = normNom(p.quien);
-        const pag = devs.filter((d) => { const x = normNom(d.nota); return x === n || x.startsWith(n + ' '); }).reduce((a, d) => a + num(d.monto), 0);
+        const pag = devs.filter((d) => deQuien(d) === n).reduce((a, d) => a + num(d.monto), 0);
         const q = round2(Math.min(Math.max(0, p.monto - pag), Math.max(0, resto))); if (q > 0.004) out.push({ g, quien: p.quien, queda: q }); }); });
     debenDe0 = state.movs; debenRes = out.sort((a, b) => (b.g.fecha || '').localeCompare(a.g.fecha || '') || a.quien.localeCompare(b.quien)); return debenRes;
   };
@@ -2525,7 +2578,7 @@ html.discreto :is(.ptsl .v, .ptsl small) { filter: blur(7px); }
     $('tPts').textContent = con.length ? fmt(round2(con.reduce((a, v) => a + v, 0))) : '—';
     const conDet = ps.find((p) => p.est && p.est.l.length);
     const fila = (x) => { const r = el('div', 'pdr' + (x.pct > 0 ? '' : ' no'));
-      r.append(el('span', null, short(x.m.fecha)), el('span', 'pdn', x.m.nota || desc(x.m).what), el('span', 'pdp', x.pct + ' %'), el('span', 'v', x.pct > 0 ? fmt(round2(x.v)) : '—')); return r; };
+      r.append(el('span', null, short(x.m.fecha)), el('span', 'pdn' + (conMonto(x.m._comercio || x.m.nota) ? ' conmonto' : ''), x.m._comercio || x.m.nota || desc(x.m).what), el('span', 'pdp', x.pct + ' %'), el('span', 'v', x.pct > 0 ? fmt(round2(x.v)) : '—')); return r; };
     $('ptsList').replaceChildren(...ps.flatMap((p) => {
       const v = usd(p), dt = p === conDet, r = el(dt ? 'button' : 'div', dt ? 'pr pdet' : 'pr'), n = el('span', 'pn', p.nombre);
       const sub = [p.puntos != null ? p.puntos.toLocaleString('en-US', { maximumFractionDigits: 2 }) + ' ' + p.unidad : p.unidad];
@@ -2693,10 +2746,10 @@ html.discreto :is(.ptsl .v, .ptsl small) { filter: blur(7px); }
     const qs = [await db.doc('movs/' + m.id).delete()];
     for (const d of devs) qs.push(await db.doc('movs/' + d.id).delete());
     if (ab) qs.push(await db.doc('movs/' + ab.id).delete());
-    const apa = m.tipo === 'ingreso' && m.concepto === 'Quincena' && m.creado ? state.movs.filter((x) => x.tipo === 'ahorro' && x.destino === 'vacaciones' && x.nota === 'Apartado de la quincena' && x.fecha === m.fecha && x.creado === m.creado) : [];
+    const apa = deQuincena(m);
     for (const x of apa) qs.push(await db.doc('movs/' + x.id).delete());
     if (pre) { if (rPend) { clearTimeout(rPend); rPend = 0; render(); } plegar(pre); }
-    avisoDeshacer('Borrado: ' + desc(m).what + ' ' + fmt(Math.abs(num(m.monto))) + (devs.length ? (devs.length === 1 ? ' y su devolución' : ' y sus devoluciones') : '') + (ab ? ' y su abono' : '') + (apa.length ? ' y su apartado al ahorro' : ''), qs);
+    avisoDeshacer('Borrado: ' + desc(m).what + ' ' + fmt(Math.abs(num(m.monto))) + (devs.length ? (devs.length === 1 ? ' y su devolución' : ' y sus devoluciones') : '') + (ab ? ' y su abono' : '') + (apa.some((x) => x.tipo === 'pago') ? ' y su pago del préstamo' : '') + (apa.some((x) => x.tipo === 'ahorro') ? ' y su apartado al ahorro' : ''), qs);
   };
 
   const filaMov = new WeakMap();
@@ -2721,14 +2774,15 @@ html.discreto :is(.ptsl .v, .ptsl small) { filter: blur(7px); }
     const d = el('div', 'mov'); d.append(icon(key), info, r);
     if (editable) d.addEventListener('click', (e) => { if (!e.target.closest('.info, .sr') && !w.classList.contains('abierto')) editMov(m); });
     const slot = el('button', 'mvdel', 'Borrar'); slot.type = 'button'; slot.tabIndex = -1; slot.setAttribute('aria-hidden', 'true');
-    slot.addEventListener('click', () => { cerrarMov(); borrarMov(m); });
+    slot.addEventListener('click', () => { if (!tocar()) return; borradoEn = Date.now(); cerrarMov(); borrarMov(m); });
     w.append(slot, d); deslizable(w, d); filaMov.set(w, m); return w;
   }
   let movAbierto = null;
   let lpCerrar = null;
   const ANCHO_DEL = 92;
   function cerrarMov() { if (!movAbierto) return; movAbierto.classList.remove('abierto'); movAbierto.querySelector('.mov').style.transform = ''; movAbierto = null; }
-  let tragarClic = 0;
+  let tragarClic = 0, borradoEn = 0;
+  document.addEventListener('click', (e) => { if (Date.now() - borradoEn < 450 && e.target.closest('.mvw')) { e.stopPropagation(); e.preventDefault(); } }, true);
   document.addEventListener('pointerdown', (e) => { if (movAbierto && !movAbierto.isConnected) movAbierto = null;
     if (movAbierto && !movAbierto.contains(e.target)) { cerrarMov(); tragarClic = Date.now(); } }, true);
   document.addEventListener('pointercancel', () => { tragarClic = 0; }, true);
@@ -2772,7 +2826,7 @@ html.discreto :is(.ptsl .v, .ptsl small) { filter: blur(7px); }
       if (m.tipo === 'gasto' && !['fijo', 'interes', 'pendiente'].includes(m.categoria)) out.push(['Duplicar', 'dup', () => duplicarMov(m)]);
       out.push(['Borrar', 'del', () => borrarMov(m)]); return out; };
     const abrir = (w, m) => {
-      cerrar(); cerrarMov();
+      cerrar(); cerrarMov(); quitarToast();
       const r = w.getBoundingClientRect(), capa = el('div', 'lpa');
       const copia = w.querySelector('.mov').cloneNode(true); copia.className = 'mov lpcopia'; copia.setAttribute('aria-hidden', 'true');
       copia.style.cssText = 'top:' + r.top + 'px;left:' + r.left + 'px;width:' + r.width + 'px';
@@ -2949,16 +3003,16 @@ html.discreto :is(.ptsl .v, .ptsl small) { filter: blur(7px); }
       if (f && !f.disabled) f.focus({ preventScroll: true }); else { const o = box.querySelector('.rmes button:not(:disabled)'); if (o) o.focus({ preventScroll: true }); } }
   }
 
-  const opcionDestino = (a) => { const sel = $('destinoPago'); if (!a || [...sel.options].some((o) => o.value === a)) return;
-    const pg = ((state.cfg && state.cfg.pagos) || []).find((x) => (x.partes || []).some((q) => q.a === a)); sel.append(new Option(pg ? pg.nombre : a, a)); };
+  const opcionDestino = (a) => { const sel = $('destinoPago'); if (!a) return; const pg = ((state.cfg && state.cfg.pagos) || []).find((x) => (x.partes || []).some((q) => q.a === a)), dd = ((state.cfg && state.cfg.deudas) || []).find((d) => d.id === a), nombre = dd ? dd.nombre : pg ? pg.nombre : a;
+    const o = [...sel.options].find((x) => x.value === a); if (o) o.textContent = nombre; else sel.append(new Option(nombre, a)); };
+  const llenarDestinos = () => { const cfg = state.cfg, sel = $('destinoPago'); if (!cfg) return;
+    const ds = state.last ? state.last.debts : (cfg.deudas || []), nom = new Map(ds.map((d) => [d.id, d.nombre])), ops = new Map();
+    (cfg.pagos || []).slice().sort((a, b) => a.fecha.localeCompare(b.fecha)).forEach((p) => partesPend(p).forEach((x) => { if (!ops.has(x.a)) ops.set(x.a, (nom.get(x.a) || p.nombre) + ' · ' + fmt(x.monto) + ' el ' + short(p.fecha)); }));
+    ds.filter((d) => num(d.saldo) > 0.004 && !ops.has(d.id)).sort((a, b) => (a.orden || 9) - (b.orden || 9)).forEach((d) => ops.set(d.id, d.nombre));
+    if (!ops.size) ds.forEach((d) => ops.set(d.id, d.nombre));
+    sel.replaceChildren(...[...ops].map(([v, l]) => new Option(l, v))); if (ops.has('visa')) sel.value = 'visa'; };
   function render() {
     const cfg = state.cfg;
-    const sel = $('destinoPago');
-    if (cfg && sel.options.length !== (cfg.deudas || []).length) {
-      const keep = sel.value;
-      sel.replaceChildren(...(cfg.deudas || []).slice().sort((a, b) => (a.orden || 9) - (b.orden || 9)).map((d) => new Option(d.nombre, d.id)));
-      if (keep) { opcionDestino(keep); sel.value = keep; }
-    }
     renderQuincena(); renderPagos(); renderFijos(); renderBandeja(); renderDup(); if (document.body.dataset.tab === 'reportes') renderReportes();
     const c = compute();
     state.last = c; renderCierre(c);
@@ -2995,7 +3049,7 @@ html.discreto :is(.ptsl .v, .ptsl small) { filter: blur(7px); }
 
     const filaDeuda = (d) => {
       const w = el('div', 'debt');
-      const left = el('div'); left.append(el('div', 'name', d.nombre), el('div', 'rate det', d.detalle || ''));
+      const left = el('div'); left.append(el('div', 'name', d.nombre), el('div', 'rate det' + (conMonto(d.detalle) ? ' conmonto' : ''), d.detalle || ''));
       if (d.detalle && d.saldo > 0.004) {
         const vis = (v) => { w.classList.toggle('detab', v); left.setAttribute('aria-expanded', String(v)); };
         left.className = 'dleft'; left.tabIndex = 0; left.setAttribute('role', 'button'); vis(detAbiertos.has(d.id));
@@ -3006,7 +3060,8 @@ html.discreto :is(.ptsl .v, .ptsl small) { filter: blur(7px); }
         const tx = falta || (d.ultimo && !d.ultimo.real) ? (falta ? (d.cortesFalta.length > 1 ? 'Falta anotar el interés de ' + d.cortesFalta.length + ' cortes (' + d.cortesFalta.map((f) => short(f)).join(', ') + ')' : 'Falta anotar el interés del ' + short(d.cortesFalta[0])) + ' · ~' + fmt(d.estimado) + ' estimado' : 'Interés del ' + short(d.ultimo.fecha) + ': ' + fmt(0))
           : d.proximo ? 'Próximo corte ' + short(d.proximo.fecha) + ': ~' + fmt(d.proximo.monto) + ' de interés' + ((state.cfg.intereses || {})[d.id] && (num(state.cfg.intereses[d.id].seguro) || num(state.cfg.intereses[d.id].cargo)) ? ' y seguros' : '')
           : 'Interés del ' + short(d.ultimo.fecha) + ': ' + fmt(d.ultimo.monto);
-        left.append(el('div', 'rate int' + (falta ? ' falta' : ''), tx));
+        const it = el(falta ? 'button' : 'div', 'rate int' + (falta ? ' falta' : ''), tx); left.append(it);
+        if (falta) { it.type = 'button'; it.addEventListener('click', (e) => { e.stopPropagation(); if (tocar()) abrirInt(d); }); it.addEventListener('keydown', (e) => e.stopPropagation()); }
       }
       const right = el('div', 'right'); right.append(el('div', 'amt', fmt(Math.max(0, d.saldo))));
       if (d.saldo <= 0.004) {
@@ -3320,14 +3375,16 @@ html.discreto :is(.ptsl .v, .ptsl small) { filter: blur(7px); }
     if (!(m.tipo === 'gasto' && (m.categoria === 'pendiente' || m.medio === 'sms'))) return m;
     const txt = String(m.nota || '').slice(0, 1000).replace(/\s+/g, ' ');
     const tj = txt.match(/\b(VISA|AMEX|MASTERCARD|MC|D[ÉE]BITO)\s*(\d{4})\b/i);
-    const mo = txt.match(/USD\s*([\d,]+(?:\.\d{1,2})?)/i);
-    const co = txt.match(/comercio:\s*(.+?)\s+(\d{4})\/(\d{2})\/(\d{2})/i);
+    const cab = txt.split(/comercio:/i)[0], reUsd = /USD\s*(\d[\d.,]*\d|\d|[.,]\d{1,2}(?!\d))/i;
+    const mo = cab.match(reUsd) || (/\bpor\s+(?!USD)[A-Z]{3}\s*\d/i.test(cab) ? null : txt.match(reUsd));
+    const co = txt.match(/comercio:\s*(.+)\s+(\d{4})\/(\d{2})\/(\d{2})\s+\d{1,2}:\d{2}(?::\d{2})?/i) || txt.match(/comercio:\s*(.+?)\s+(\d{4})\/(\d{2})\/(\d{2})/i);
     const mapa = (state.cfg && state.cfg.tarjetas) || {};
     let medio = m.medio;
     const conocida = !tj ? Object.keys(mapa).find((d) => new RegExp('\\b' + String(d).replace(/[^0-9A-Za-z]/g, '') + '\\b').test(txt)) : null;
     if (medio === 'sms' || !medio) medio = tj ? (mapa[tj[2]] || (/D[ÉE]BITO/i.test(tj[1]) ? 'cuenta' : 'sms')) : (conocida ? mapa[conocida] : 'sms');
     return { ...m, medio, monto: mo && parseMonto(mo[1]) >= 0 ? parseMonto(mo[1]) : num(m.monto), fecha: co ? co[2] + '-' + co[3] + '-' + co[4] : m.fecha,
       nota: co && m.categoria !== 'pendiente' ? co[1].trim() : m.nota,
+      _otra: mo ? '' : ((x) => (x ? x[1].toUpperCase() + ' ' + x[2] : ''))(txt.match(/\b(?!USD)([A-Z]{3})\s*(\d[\d.,]*\d|\d)(?=\s)/)),
       _comercio: co ? co[1].trim() : (txt.slice(0, 40) || 'Cobro'), _tarjeta: tj ? tj[1].toUpperCase() + ' ' + tj[2] : '' };
   }
   let crudos = new Map();
@@ -3343,7 +3400,7 @@ html.discreto :is(.ptsl .v, .ptsl small) { filter: blur(7px); }
     state.movs = todos.filter((m) => /^\d{4}-\d{2}-\d{2}/.test(String(m.fecha || '')));
     state.sinFecha = todos.length - state.movs.length;
     fechaPorId = new Map(); pagosHechos = new Map();
-    state.movs.forEach((m) => { if (!fechaPorId.has(m.id)) fechaPorId.set(m.id, m.fecha); if (m.pago_id) { if (!pagosHechos.has(m.pago_id)) pagosHechos.set(m.pago_id, []); pagosHechos.get(m.pago_id).push(m.a || ''); } });
+    state.movs.forEach((m) => { if (!fechaPorId.has(m.id)) fechaPorId.set(m.id, m.fecha); if (m.pago_id) { const [id, n] = String(m.pago_id).split('~'); if (!pagosHechos.has(id)) pagosHechos.set(id, []); pagosHechos.get(id).push({ a: m.a || '', v: num(m.monto), n: +n || 0 }); } });
   }
   function estadoCola() {
     const n = cola.get().length; const e = $('sync');
@@ -3408,9 +3465,9 @@ html.discreto :is(.ptsl .v, .ptsl small) { filter: blur(7px); }
       if (!j.ok && j.error === 'columnas') { fallo = true; errorHoja = true; avisar('Las columnas de Movimientos en tu hoja cambiaron de orden: tus cambios esperan en el teléfono hasta que vuelvan a su lugar.'); return; }
       fallo = false; errorHoja = false; version++;
       cola.set(cola.get().filter((x) => x.qid !== op.qid));
-      if (!j.ok && j.error === 'repetido' && op.accion === 'agregar') cola.set(cola.get().filter((x) => !(x.accion === 'agregar' && x.mov && x.mov.concepto === 'abono:' + op.mov.id)));
+      if (!j.ok && (j.error === 'repetido' || j.error === 'invalido') && op.accion === 'agregar') cola.set(cola.get().filter((x) => !(x.accion === 'agregar' && x.mov && x.mov.concepto === 'abono:' + op.mov.id)));
       if (!j.ok && !(op.accion === 'borrar' && j.error === 'no_encontrado')) { rechazo = 'Tu hoja no aceptó un cambio' + (j.error === 'no_encontrado' ? ': ese movimiento ya no está en la hoja' : j.error === 'repetido' ? ': eso ya estaba marcado en tu hoja' : '') + '. Revisa Movimientos.'; rechazoHasta = Date.now() + 120000; avisar(rechazo); }
-      if (j.datos) { aplicar(j.datos); guardarFirma(j, cache.set(j.datos)); } else { mezclar(); render(); }
+      if (j.datos) { aplicar(j.datos); guardarFirma(j, cache.set(j.datos)); } else { if (j.ok) base = op.accion === 'agregar' ? base.concat(op.mov) : op.accion === 'editar' ? base.map((m) => (m.id === op.mov.id ? op.mov : m)) : base.filter((m) => m.id !== op.mov.id); mezclar(); render(); }
     }
     estadoCola();
   }
@@ -3441,13 +3498,14 @@ html.discreto :is(.ptsl .v, .ptsl small) { filter: blur(7px); }
     const t = $('toast'); mostrar(t); t.classList.remove('in'); void t.offsetWidth; t.classList.add('in');
     clearTimeout(toastT); toastT = setTimeout(cerrarToast, 9000);
   }
+  const quitarToast = () => { clearTimeout(toastT); toastQ = null; toastFin = null; ocultar($('toast')); };
   function cerrarToast() { if ($('toast').contains(document.activeElement)) { toastT = setTimeout(cerrarToast, 3000); return; } ocultar($('toast')); toastQ = null; }
   $('toastBtn').addEventListener('click', () => {
     if (toastQ) { deshacer(toastQ); if (toastFin) toastFin(); }
     ocultar($('toast')); toastQ = null; clearTimeout(toastT);
   });
 
-  const VERSION = '2026-11-03.138';
+  const VERSION = '2026-11-03.139';
   $('ver').textContent = 'Versión ' + VERSION;
   (() => { try {
     const d = Math.min(3, Math.max(1, Math.round(window.devicePixelRatio || 1))), n = 160 * d;
